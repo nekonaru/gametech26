@@ -16,7 +16,7 @@ export interface PhoneMessage {
 export interface PhoneCall {
   id: string;
   from: string;
-  duration: number;
+  duration?: number;
   answered: boolean;
   transcript?: string[];
 }
@@ -251,6 +251,17 @@ export class PhoneScreen implements UIElement {
     this.renderMessages();
   }
 
+  /** Sinkron penuh dari PhoneManager tiap ponsel dibuka. */
+  setMessages(messages: PhoneMessage[]): void {
+    this.messages = [...messages];
+    this.renderMessages();
+  }
+
+  setCalls(calls: PhoneCall[]): void {
+    this.calls = [...calls];
+    this.renderCalls();
+  }
+
   addCall(call: PhoneCall): void {
     this.calls.unshift(call);
     this.renderCalls();
@@ -429,7 +440,7 @@ export class PhoneScreen implements UIElement {
       list.innerHTML = this.calls.map(call => `
         <div class="call-item ${call.answered ? 'answered' : 'missed'}">
           <span class="call-from">${call.from}</span>
-          <span class="call-time">${this.formatTime(call.duration * 1000)}</span>
+          <span class="call-time">${this.formatTime((call.duration ?? 0) * 1000)}</span>
           <span class="call-status">${call.answered ? t('ui.accept') : t('ui.decline')}</span>
         </div>
       `).join('');

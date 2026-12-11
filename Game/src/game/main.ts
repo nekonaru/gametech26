@@ -16,7 +16,7 @@ import { gameState } from './state.js';
 import { scriptRunner } from './scriptRunner.js';
 import { interactionManager } from './interaction.js';
 import { journalManager } from './journal.js';
-import { phoneManager } from './phone.js';
+import { phoneManager, PhoneMessage } from './phone.js';
 import { chapterManager } from './chapter.js';
 import { tensionDirector } from './tension.js';
 import { ChaseDirector, ChaseStartData } from './chase.js';
@@ -433,6 +433,12 @@ export class Game {
       if (this.flashlight) this.flashlight.castShadow = !!data?.remaster;
     });
     eventBus.on('phone:capture', () => this.capturePhoto());
+    eventBus.on<{ message: PhoneMessage }>('ui:phoneMessage', (data) => {
+      if (data?.message) {
+        this.phoneScreen?.addMessage(data.message);
+        this.showToast(t('phone.title'), data.message.text ?? '', 3500);
+      }
+    });
     eventBus.on('engine:contextLost', () => {      this.showToast(t('ui.contextLost'), t('ui.contextLostDesc'), 8000);
     });
     eventBus.on('engine:contextRestored', () => {
@@ -1493,6 +1499,8 @@ export class Game {
   private showPhone(): void {
     this.refreshPhoneEchoes();
     this.phoneScreen?.setPhotos(gameState.get('photos'));
+    this.phoneScreen?.setMessages(phoneManager.getMessages());
+    this.phoneScreen?.setCalls(phoneManager.getCalls());
     this.showScreen(this.phoneScreen!);
   }
 
