@@ -388,6 +388,11 @@ export class Game {
     eventBus.on<{ id: string; enabled: boolean }>('hidezone:set', (data) => {
       if (data?.id) this.stealthDirector?.setHideZone(data.id, !!data.enabled);
     });
+    eventBus.on<{ pos?: [number, number, number]; radius?: number }>('stealth:noise', (data) => {
+      const pos = data?.pos ?? [0, 0, 0];
+      this.stealthDirector?.makeNoise(pos[0], pos[2], data?.radius ?? 6);
+      audioManager.playProcedural('static', { category: 'sfx', volume: 0.25 });
+    });
     eventBus.on('stealth:spotted', () => {
       this.hud?.flashHorror(0.6, 900);
       audioManager.playProcedural('whisper', { category: 'ambience', volume: 0.28 });
