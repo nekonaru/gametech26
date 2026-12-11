@@ -245,11 +245,12 @@ export class ScriptRunner {
     ]);
 
     const conditions: string[] = [];
-    const gatherConditions = (node: any): void => {
+    const gatherConditions = (node: unknown): void => {
       if (Array.isArray(node)) { node.forEach(gatherConditions); return; }
       if (!node || typeof node !== 'object') return;
-      if (typeof node.condition === 'string') conditions.push(node.condition);
-      for (const value of Object.values(node)) gatherConditions(value);
+      const obj = node as Record<string, unknown>;
+      if (typeof obj.condition === 'string') conditions.push(obj.condition);
+      for (const value of Object.values(obj)) gatherConditions(value);
     };
     gatherConditions(script);
     for (const cond of conditions) {
