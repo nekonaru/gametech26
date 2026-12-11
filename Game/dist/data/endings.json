@@ -239,6 +239,22 @@
       "cukongInvestigated": false,
       "epilog_id": "Radio balai berhenti tengah malam. Dimas menyimpan kertas berisi empat tanda sampai hari ini.",
       "epilog_en": "The hall radio stops at midnight. Dimas still keeps the paper with four marks."
+    },
+    {
+      "id": "ending_16",
+      "name_id": "Pantulan Terlambat",
+      "name_en": "Late Reflection",
+      "description_id": "Raka melewati pintu cermin dan membiarkan bayangannya tertinggal di kedai.",
+      "description_en": "Raka passes through the mirror door and leaves his reflection behind in the shop.",
+      "requirements": { "chapter": "b25" },
+      "dimasFate_id": "Melihat Raka pergi tanpa menjawab",
+      "dimasFate_en": "Watches Raka leave without answering",
+      "rudiFate_id": "Tidak pernah menemukan rekaman itu",
+      "rudiFate_en": "Never finds the recordings",
+      "joyFound": false,
+      "cukongInvestigated": false,
+      "epilog_id": "Cermin di kedai tetap menyala sampai siang. Pantulan di dalamnya selalu datang setengah detik lebih lambat.",
+      "epilog_en": "The shop mirror stays lit until noon. Its reflection always arrives half a second late."
     }
   ]
 }
