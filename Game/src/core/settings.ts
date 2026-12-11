@@ -245,7 +245,10 @@ export class SettingsManager {
   importSettings(json: string): boolean {
     try {
       const imported = JSON.parse(json);
-      const merged = this.mergeDeep(DEFAULT_SETTINGS, imported);
+      const merged = this.mergeDeep(
+        DEFAULT_SETTINGS as unknown as Record<string, unknown>,
+        imported as Record<string, unknown>
+      ) as unknown as GameSettings;
       // Wajib sanitize seperti load(): data impor bisa valid-JSON tapi
       // salah bentuk (graphics berupa string, language bukan id/en) dan
       // langsung meracuni kamera/audio saat notify dipanggil.
@@ -259,8 +262,8 @@ export class SettingsManager {
     }
   }
 
-  private mergeDeep(target: any, source: any): any {
-    const result = { ...target };
+  private mergeDeep(target: Record<string, unknown>, source: Record<string, unknown>): Record<string, unknown> {
+    const result: Record<string, unknown> = { ...target };
     for (const key of Object.keys(source)) {
       const src = source[key];
       const tgt = target[key];
@@ -268,7 +271,10 @@ export class SettingsManager {
       const tgtIsObject = !!tgt && typeof tgt === 'object' && !Array.isArray(tgt);
       if (srcIsObject) {
         if (tgtIsObject) {
-          result[key] = this.mergeDeep(tgt, src);
+          result[key] = this.mergeDeep(
+            tgt as Record<string, unknown>,
+            src as Record<string, unknown>
+          );
         } else if (tgt === undefined) {
           result[key] = src;
         }
@@ -297,7 +303,10 @@ export class SettingsManager {
       const stored = localStorage.getItem(this.storageKey);
       if (stored) {
         const raw = JSON.parse(stored);
-        const merged = this.mergeDeep(DEFAULT_SETTINGS, raw);
+        const merged = this.mergeDeep(
+          DEFAULT_SETTINGS as unknown as Record<string, unknown>,
+          raw as Record<string, unknown>
+        ) as unknown as GameSettings;
         this.sanitize(merged);
         // `mergeDeep` mengisi nilai default untuk semua field yang hilang, jadi
         // versi harus dibaca dari data mentah. Kalau tidak, setelan lama otomatis
@@ -341,7 +350,7 @@ export class SettingsManager {
         : (typeof fallback === 'string' || typeof fallback === 'number' || typeof fallback === 'boolean') &&
           typeof value !== typeof fallback;
       if (typeMismatch || value === null || value === undefined) {
-        (settings as any)[key] = fallback;
+        (settings as unknown as Record<string, unknown>)[key] = fallback;
       }
     }
     if (settings.language !== 'id' && settings.language !== 'en') {

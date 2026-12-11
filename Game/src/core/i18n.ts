@@ -94,10 +94,10 @@ export class I18nManager {
 
   private getNestedValue(obj: LocalizationData, key: string): string | undefined {
     const keys = key.split('.');
-    let current: any = obj;
+    let current: unknown = obj;
     for (const k of keys) {
       if (current && typeof current === 'object' && k in current) {
-        current = current[k];
+        current = (current as Record<string, unknown>)[k];
       } else {
         return undefined;
       }
