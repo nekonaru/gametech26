@@ -64,6 +64,8 @@ export interface TextSettings {
 export interface AccessibilitySettings {
   reduceFlashing: boolean;
   reduceCameraShake: boolean;
+  /** Matikan gerak antarmuka dan guncangan kamera dari Pengaturan. */
+  reduceMotion: boolean;
   softHorror: boolean;
   highContrast: boolean;
   colorBlindFriendly: boolean;
@@ -162,6 +164,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   accessibility: {
     reduceFlashing: false,
     reduceCameraShake: false,
+    reduceMotion: false,
     softHorror: false,
     highContrast: false,
     colorBlindFriendly: false,

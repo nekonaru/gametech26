@@ -490,6 +490,10 @@ export class SettingsScreen implements UIElement {
         <label data-i18n="settings.uiScale"></label>
         <div class="setting-control"></div>
       </div>
+      <div class="setting-group">
+        <label data-i18n="settings.reduceMotion"></label>
+        <div class="setting-control"></div>
+      </div>
     `;
 
     const groups = panel.querySelectorAll<HTMLElement>('.setting-group');
@@ -520,6 +524,9 @@ export class SettingsScreen implements UIElement {
 
     const uiScaleSlider = createSlider(0.85, 1.4, 0.05, acc.uiScale, (v) => settingsManager.update('accessibility', { uiScale: v }));
     groups[7].querySelector('.setting-control')!.appendChild(uiScaleSlider);
+
+    const motionCheck = createCheckbox(acc.reduceMotion ?? false, (v) => settingsManager.update('accessibility', { reduceMotion: v }));
+    groups[8].querySelector('.setting-control')!.appendChild(motionCheck);
   }
 
   private renderDataTab(): void {

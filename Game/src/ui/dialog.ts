@@ -71,8 +71,7 @@ export class DialogScreen implements UIElement {
       this.show();
     }
 
-    const speakerEl = this.element.querySelector('#dialog-speaker') as HTMLElement;
-    if (speakerEl) speakerEl.textContent = data.speaker ?? '';
+    this.setSpeaker(data.speaker ?? '');
 
     this.currentNode = 'script';
     this.startTyping(data.text);
@@ -99,9 +98,27 @@ export class DialogScreen implements UIElement {
     this.hideChoices();
     const textEl = this.element.querySelector('#dialog-text') as HTMLElement;
     if (textEl) textEl.textContent = '';
-    const speakerEl = this.element.querySelector('#dialog-speaker') as HTMLElement;
-    if (speakerEl) speakerEl.textContent = '';
+    this.setSpeaker('');
     this.hide();
+  }
+
+  /** Nama pembicara plus avatar inisial berwana dari hash nama (deterministik). */
+  private setSpeaker(name: string): void {
+    const speakerEl = this.element.querySelector('#dialog-speaker') as HTMLElement;
+    if (speakerEl) speakerEl.textContent = name;
+    const avatar = this.element.querySelector('#dialog-avatar') as HTMLElement | null;
+    if (!avatar) return;
+    if (!name) {
+      avatar.textContent = '';
+      avatar.classList.add('hidden');
+      return;
+    }
+    const palette = ['#8a4a3a', '#3a5a7a', '#5a7a4a', '#7a5a8a', '#a37a2c', '#4a7a78'];
+    let hash = 0;
+    for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    avatar.textContent = name.trim().charAt(0).toUpperCase() || '?';
+    avatar.style.background = palette[hash % palette.length];
+    avatar.classList.remove('hidden');
   }
 
   private createElement(): HTMLElement {
@@ -112,6 +129,7 @@ export class DialogScreen implements UIElement {
       <div class="dialog-container">
         <div class="dialog-box">
           <div class="dialog-header">
+            <span class="speaker-avatar hidden" id="dialog-avatar" aria-hidden="true"></span>
             <span class="speaker-name" id="dialog-speaker"></span>
             <button id="dialog-history-btn" class="ui-btn small" data-i18n="dialog.history"></button>
           </div>
@@ -336,8 +354,7 @@ export class DialogScreen implements UIElement {
     node.onEnter?.();
 
     if (node.speaker) {
-      const speakerEl = this.element.querySelector('#dialog-speaker') as HTMLElement;
-      if (speakerEl) speakerEl.textContent = node.speaker;
+      this.setSpeaker(node.speaker);
     }
 
     this.targetText = node.text;
@@ -543,8 +560,7 @@ export class DialogScreen implements UIElement {
     this.hideChoices();
     const textEl = this.element.querySelector('#dialog-text') as HTMLElement;
     if (textEl) textEl.textContent = '';
-    const speakerEl = this.element.querySelector('#dialog-speaker') as HTMLElement;
-    if (speakerEl) speakerEl.textContent = '';
+    this.setSpeaker('');
     this.onClose();
   }
 

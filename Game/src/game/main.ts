@@ -450,11 +450,14 @@ export class Game {
       audioManager.playProcedural('whisper', { category: 'ambience', volume: 0.28 });
     });
     eventBus.on<{ id: string }>('craft:run', (data) => {
-      if (data?.id) this.craftingDirector?.craft(data.id);
+      if (data?.id && this.craftingDirector?.craft(data.id)) {
+        achievementManager.unlock('craft_first');
+      }
     });
     eventBus.on<{ id: string }>('echo:give', (data) => {
       if (!data?.id) return;
       gameState.setEcho(data.id, true);
+      achievementManager.unlock('echo_first');
       this.refreshPhoneEchoes();
     });
     eventBus.on<{ key?: string; timeoutMs?: number }>('qte:request', (data) => {
@@ -674,6 +677,7 @@ export class Game {
     root.classList.toggle('no-text-bg', !text.textBackground);
     root.classList.toggle('high-contrast', !!acc.highContrast);
     root.classList.toggle('cb-friendly', !!acc.colorBlindFriendly);
+    root.classList.toggle('reduce-motion', !!acc.reduceMotion);
     // Skala UI: dikompensasi CSS (zoom + ukuran 1/zoom) supaya tepi viewport
     // tetap pas. Batasi 0.85-1.4 karena nilai ekstrem membuat tombol kecil
     // atau layout layar penuh terpotong.
@@ -1543,6 +1547,7 @@ export class Game {
       const photos = [...gameState.get('photos'), url].slice(-6);
       gameState.set('photos', photos);
       this.phoneScreen?.setPhotos(photos);
+      achievementManager.unlock('photo_first');
       this.showToast(t('ui.photo'), t('ui.photoSaved'), 2500);
     } catch (error) {
       console.warn('[phone] gagal mengambil foto:', error);

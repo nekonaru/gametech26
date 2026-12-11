@@ -186,7 +186,8 @@ export class FPSController {
     this.touchSensitivity = Number.isFinite(controls.touchSensitivity)
       ? controls.touchSensitivity
       : 1.0;
-    this.headBobActive = !this.settings.get('accessibility').reduceCameraShake;
+    this.headBobActive = !this.settings.get('accessibility').reduceCameraShake
+      && !this.settings.get('accessibility').reduceMotion;
   }
 
   getYawObject(): THREE.Object3D {

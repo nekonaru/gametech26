@@ -41,6 +41,7 @@
     "padInteract": "Gamepad: Interact",
     "padRun": "Gamepad: Run",
     "padPause": "Gamepad: Pause",
+    "reduceMotion": "Reduce Motion",
     "qualityClassic": "Classic PS1",
     "qualityRemaster": "Sharp Remaster",
     "masterVolume": "Master Volume",
@@ -315,6 +316,18 @@
     "detektif": {
       "name": "Detective",
       "desc": "Finish all six puzzles without using the Skip button."
+    },
+    "echo_first": {
+      "name": "First Echo",
+      "desc": "Collect your first echo recording."
+    },
+    "craft_first": {
+      "name": "Handy Hands",
+      "desc": "Craft your first item in the inventory."
+    },
+    "photo_first": {
+      "name": "Silent Witness",
+      "desc": "Take your first photo with the phone camera."
     }
   },
   "controls": {
