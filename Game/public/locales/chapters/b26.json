@@ -23,7 +23,8 @@
         "1": "Ujung jalan sudah dekat. Langkah patroli menjauh ke arah sebaliknya.",
         "2": "Aku tetap di jalan atau berhenti sejenak mendengarkan.",
         "cA": "Terus berjalan sampai ujung",
-        "cB": "Berhenti dan dengarkan"
+        "cB": "Berhenti dan dengarkan",
+        "cC": "Ambil jalan memutar lewat hutan"
       }
     }
   },
@@ -51,7 +52,8 @@
         "1": "The end of the road is near. The patrol steps move away in the other direction.",
         "2": "I keep walking or stop and listen.",
         "cA": "Walk to the very end",
-        "cB": "Stop and listen"
+        "cB": "Stop and listen",
+        "cC": "Take the detour through the forest"
       }
     }
   }

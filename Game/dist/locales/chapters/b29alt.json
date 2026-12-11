@@ -1,0 +1,30 @@
+{
+  "id": {
+    "b29alt": {
+      "tempat": { "tepi": "Tepi Hutan" },
+      "obj": { "tunggu": "Tunggu sampai langkah itu pergi, lalu kembali ke jalan" },
+      "pembuka": {
+        "1": "Aku menunggu di tepi hutan sampai langkah di lorong benar-benar hilang.",
+        "2": "Tidak ada yang mengejar lagi. Hanya angin pagi di antara pepohonan."
+      },
+      "jalan": {
+        "1": "Jalan desa terlihat lagi dari tepi hutan.",
+        "2": "Aku kembali sebelum tengah hari, dengan parit di belakang dan fajar di depan."
+      }
+    }
+  },
+  "en": {
+    "b29alt": {
+      "tempat": { "tepi": "Forest Edge" },
+      "obj": { "tunggu": "Wait until the steps leave, then return to the road" },
+      "pembuka": {
+        "1": "I wait at the forest edge until the steps in the lane are truly gone.",
+        "2": "Nothing chases me anymore. Only morning wind between the trees."
+      },
+      "jalan": {
+        "1": "The village road is visible again from the forest edge.",
+        "2": "I return before noon, with the ditch behind me and dawn ahead."
+      }
+    }
+  }
+}

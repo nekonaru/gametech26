@@ -1,3 +1,22 @@
+## v8.0.0
+
+Paket penguatan: bab cabang, dua belas view regresi visual, gerbang coverage, dan pengetikan inti yang lebih bersih.
+
+## Fitur baru
+
+- **Bab cabang.** B26 dan B29 mendapat rute alternatif lewat B26ALT dan B29ALT, dicapai dari pilihan dialog dan kembali ke alur linear.
+- **Gerbang coverage.** CI menjalankan coverage dengan ambang baris dan fungsi untuk modul stealth, crafting, jadwal, echo, events, dan settings.
+- **Dua belas view.** Regresi visual kini juga menjaga scene lorong, balai, kedai, jalan, dan penutup.
+
+## Peningkatan
+
+- **Tes unit.** Tiga belas tes baru mencakup jadwal, crafting, deteksi stealth, dan katalog echo dengan fetch yang dimock.
+- **Kebersihan lint.** Tipe any eksplisit dihapus dari event bus, i18n, dan lapisan settings, menurunkan warning dari 127 menjadi 119.
+
+## Perbaikan bug
+
+- **Gabungan settings.** Input deep merge kini bertipe record, bukan any, sehingga settings impor tetap tersanitasi.
+
 ## v7.0.0
 
 Pembaruan polish: kerucut pandang patrol yang terbaca, rantai Remaster sesungguhnya dengan SMAA dan kerucut volumetrik, rasa kamera, dan cakupan regresi visual lebih luas.

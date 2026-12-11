@@ -5,48 +5,187 @@
   "pov": "dimas",
   "scene": "jalan_desa",
   "scenes": {
-    "jalan_desa": { "spawn": [0, 0, 0], "yaw": 0, "label": "b26.tempat.jalan", "lighting": "pagi_desa" }
+    "jalan_desa": {
+      "spawn": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "label": "b26.tempat.jalan",
+      "lighting": "pagi_desa"
+    }
   },
   "onEnter": [
-    { "op": "objective", "id": "ketuk", "text": "b26.obj.ketuk" },
-    { "op": "checkpoint", "id": "b26" }
+    {
+      "op": "setLighting",
+      "preset": "pagi_desa",
+      "transition": 1.5
+    },
+    {
+      "op": "objective",
+      "id": "ketuk",
+      "text": "b26.obj.ketuk"
+    },
+    {
+      "op": "checkpoint",
+      "id": "b26"
+    }
   ],
   "interactables": [
-    { "id": "pos_ketukan", "prompt": "ui.interact", "position": [-2, 0, -3], "onUse": [
-      { "op": "dialog", "node": "b26.ketuk" },
-      { "op": "startPuzzle", "id": "p10", "config": {
-        "type": "knock",
-        "title": "b26.puzzle.title",
-        "description": "b26.puzzle.desc",
-        "data": { "sequence": [0, 2, 1, 2], "hints": ["b26.puzzle.hint"] },
-        "onSolve": [{ "op": "objective", "id": "patroli", "text": "b26.obj.patroli" }],
-        "onSkip": [{ "op": "objective", "id": "patroli", "text": "b26.obj.patroli" }],
-        "onHelp": [{ "op": "setEcho", "key": "help_p10", "value": true }]
-      } }
-    ] },
-    { "id": "patroli_pagi", "prompt": "ui.examine", "position": [2, 0, -5], "onUse": [
-      { "op": "startPatrol", "id": "patroli_pagi" },
-      { "op": "dialog", "node": "b26.patroli" }
-    ] },
-    { "id": "pintu_jalan", "prompt": "ui.interact", "position": [0, 0, -9], "once": true, "goalFor": ["patroli"], "onUse": [
-      { "op": "dialog", "node": "b26.pintu" }
-    ] }
+    {
+      "id": "pos_ketukan",
+      "prompt": "ui.interact",
+      "position": [
+        -2,
+        0,
+        -3
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b26.ketuk"
+        },
+        {
+          "op": "startPuzzle",
+          "id": "p10",
+          "config": {
+            "type": "knock",
+            "title": "b26.puzzle.title",
+            "description": "b26.puzzle.desc",
+            "data": {
+              "sequence": [
+                0,
+                2,
+                1,
+                2
+              ],
+              "hints": [
+                "b26.puzzle.hint"
+              ]
+            },
+            "onSolve": [
+              {
+                "op": "objective",
+                "id": "patroli",
+                "text": "b26.obj.patroli"
+              }
+            ],
+            "onSkip": [
+              {
+                "op": "objective",
+                "id": "patroli",
+                "text": "b26.obj.patroli"
+              }
+            ],
+            "onHelp": [
+              {
+                "op": "setEcho",
+                "key": "help_p10",
+                "value": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patroli_pagi",
+      "prompt": "ui.examine",
+      "position": [
+        2,
+        0,
+        -5
+      ],
+      "onUse": [
+        {
+          "op": "startPatrol",
+          "id": "patroli_pagi"
+        },
+        {
+          "op": "dialog",
+          "node": "b26.patroli"
+        }
+      ]
+    },
+    {
+      "id": "pintu_jalan",
+      "prompt": "ui.interact",
+      "position": [
+        0,
+        0,
+        -9
+      ],
+      "once": true,
+      "goalFor": [
+        "patroli"
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b26.pintu"
+        }
+      ]
+    }
   ],
   "dialogs": {
     "b26.ketuk": [
-      { "speaker": "Dimas", "text": "b26.ketuk.1" },
-      { "speaker": "Dimas", "text": "b26.ketuk.2" }
+      {
+        "speaker": "Dimas",
+        "text": "b26.ketuk.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b26.ketuk.2"
+      }
     ],
     "b26.patroli": [
-      { "speaker": "Dimas", "text": "b26.patroli.1" },
-      { "speaker": "Dimas", "text": "b26.patroli.2" }
+      {
+        "speaker": "Dimas",
+        "text": "b26.patroli.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b26.patroli.2"
+      }
     ],
     "b26.pintu": [
-      { "speaker": "Dimas", "text": "b26.pintu.1" },
-      { "speaker": "Dimas", "text": "b26.pintu.2", "choices": [
-        { "text": "b26.pintu.cA", "onSelect": [{ "op": "ending", "id": "ending_17" }] },
-        { "text": "b26.pintu.cB", "onSelect": [{ "op": "chapterEnd" }] }
-      ] }
+      {
+        "speaker": "Dimas",
+        "text": "b26.pintu.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b26.pintu.2",
+        "choices": [
+          {
+            "text": "b26.pintu.cA",
+            "onSelect": [
+              {
+                "op": "ending",
+                "id": "ending_17"
+              }
+            ]
+          },
+          {
+            "text": "b26.pintu.cB",
+            "onSelect": [
+              {
+                "op": "chapterEnd"
+              }
+            ]
+          },
+          {
+            "text": "b26.pintu.cC",
+            "onSelect": [
+              {
+                "op": "loadScene",
+                "scene": "b26alt"
+              }
+            ]
+          }
+        ]
+      }
     ]
   }
 }

@@ -42,7 +42,7 @@
 
 > _"Api bisa padam. Rasa bersalah tidak."_
 
-Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca dari JSON (34 berkas bab, dua bahasa), jadi penulis cerita bisa menambah bab tanpa menyentuh kode.
+Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca dari JSON (36 berkas bab, dua bahasa), jadi penulis cerita bisa menambah bab tanpa menyentuh kode.
 
 ---
 
@@ -52,7 +52,7 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 
 | Fitur | Keterangan |
 |-------|------------|
-| **34 bab JSON** | B1 sampai B30 plus B5B, B10ALT, B12B, dan B15-ALT; dua POV (Dimas/Raka), 2 bab cabang opsional |
+| **36 bab JSON** | B1 sampai B30 plus B5B, B10ALT, B12B, B15-ALT, B26ALT, dan B29ALT; dua POV (Dimas/Raka), 4 bab cabang opsional |
 | **20 ending + epilog** | Pohon keputusan diuji unit untuk semua cabang, termasuk true ending |
 | **Indonesia + English** | Seluruh teks lewat i18n, simetri ID/EN diaudit otomatis |
 | **Pilih Babak & galeri** | Ulangi babak terbuka dari menu utama; galeri ending + pencapaian Detektif |

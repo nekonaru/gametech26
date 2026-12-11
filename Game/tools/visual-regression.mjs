@@ -1,5 +1,5 @@
 /**
- * Regresi visual: foto 6 view kunci lalu bandingkan dengan baseline.
+ * Regresi visual: foto 12 view kunci lalu bandingkan dengan baseline.
  *
  * Menangkap error yang tidak terlihat auto-play: perubahan rendering
  * (mis. bump three.js), marker hilang/bergeser, tekstur rusak, figur lenyap.
@@ -46,7 +46,13 @@ const VIEWS = [
   { file: 'b01-sekring.jpg', chapter: 'b01', marker: 'kotak_sekring', dist: 1.9 },
   { file: 'b03-sopir.jpg', chapter: 'b03', marker: 'sopir', dist: 1.9 },
   { file: 'b22-lorong.jpg', chapter: 'b22', marker: 'tunggak_lilin', dist: 1.9 },
-  { file: 'b24-balai.jpg', chapter: 'b24', marker: 'radio_desawara', dist: 1.9 }
+  { file: 'b24-balai.jpg', chapter: 'b24', marker: 'radio_desawara', dist: 1.9 },
+  { file: 'b25-kedai.jpg', chapter: 'b25', marker: 'cermin_kabur', dist: 1.9 },
+  { file: 'b26-jalan.jpg', chapter: 'b26', marker: 'pos_ketukan', dist: 1.9 },
+  { file: 'b27-kedai.jpg', chapter: 'b27', marker: 'ponsel_lama', dist: 1.9 },
+  { file: 'b28-balai.jpg', chapter: 'b28', marker: 'panel_kabel', dist: 1.9 },
+  { file: 'b29-lorong.jpg', chapter: 'b29', marker: 'lompat_parit', dist: 1.9 },
+  { file: 'b30-jalan.jpg', chapter: 'b30', marker: 'gerbang_fajar', dist: 1.9 }
 ];
 
 const MIME = {
@@ -186,7 +192,11 @@ async function enterChapter(page, chapter) {
     await page.waitForTimeout(1500);
     await page.evaluate(() => window.__asap.game.endPrologue());
   } else {
-    await page.evaluate((ch) => window.__asap.game.startChapter(ch), chapter);
+    // Jangan await janji startChapter: bab dengan dialog di onEnter (b30)
+    // menunggu input pemain di dalamnya, dan evaluate yang menunggu janji
+    // itu tidak pernah sampai ke settle() yang memajukan dialog. Api-dan-lupa
+    // di sini aman karena alur sesudahnya menunggu currentChapter berubah.
+    await page.evaluate((ch) => { void window.__asap.game.startChapter(ch); }, chapter);
     await page.waitForTimeout(2600);
   }
   await page.waitForFunction(
@@ -288,8 +298,13 @@ try {
   }, null, { timeout: 120000 });
 
   let entered = '';
+  // VISUAL_ONLY memfilter view yang difoto (mis. generate baseline satu view
+  // baru). Indeks slot jam beku tetap dari array penuh supaya konsisten
+  // dengan run CI lengkap.
+  const onlyView = process.env.VISUAL_ONLY || '';
   for (let vi = 0; vi < VIEWS.length; vi++) {
     const view = VIEWS[vi];
+    if (onlyView && view.file !== onlyView) continue;
     if (view.chapter !== entered) {
       await enterChapter(page, view.chapter);
       entered = view.chapter;
@@ -345,6 +360,11 @@ try {
   }
   if (!UPDATE && !process.exitCode) console.log('Regresi visual LULUS: semua view dalam batas.');
 } finally {
-  await browser.close();
+  // Browser SwiftShader kadang menggantung saat ditutup: beri batas waktu
+  // supaya proses tidak menggantung selamanya setelah semua view selesai.
+  await Promise.race([
+    browser.close().catch(() => undefined),
+    new Promise(resolve => setTimeout(resolve, 10000))
+  ]);
   server.close();
 }

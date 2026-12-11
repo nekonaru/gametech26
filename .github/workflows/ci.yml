@@ -28,9 +28,13 @@ jobs:
         working-directory: Game
         run: npm run lint
 
-      - name: Unit test core (Vitest, 45 test)
+      - name: Unit test core (Vitest, 58 test)
         working-directory: Game
         run: npm test
+
+      - name: Coverage modul inti (ambang baris 70 persen)
+        working-directory: Game
+        run: npm run test:coverage
 
       - name: Audit validator (7 suite)
         working-directory: Game
@@ -72,6 +76,6 @@ jobs:
       # (tanpa instal tambahan) dan dep pngjs/pixelmatch/jpeg-js dari npm ci.
       # Baseline di tools/visual-regression/baseline; tulis ulang lokal via
       # UPDATE_BASELINE=1 bila perubahan visual memang disengaja.
-      - name: Regresi visual (6 view, banding baseline)
+      - name: Regresi visual (12 view, banding baseline)
         working-directory: Game
         run: node tools/visual-regression.mjs

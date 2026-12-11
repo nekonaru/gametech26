@@ -18,7 +18,8 @@
         "1": "Pintu terakhir lorong sudah terlihat. Cahayanya tidak bergerak sama sekali.",
         "2": "Aku bisa melewatinya sekarang atau menunggu sampai langkah itu pergi.",
         "cA": "Lewati pintu sekarang",
-        "cB": "Tunggu sampai aman"
+        "cB": "Tunggu sampai aman",
+        "cC": "Kembali menunggu di tepi hutan"
       }
     }
   },
@@ -41,7 +42,8 @@
         "1": "The last lane door is visible. Its light does not move at all.",
         "2": "I can pass through now or wait until the steps leave.",
         "cA": "Pass through now",
-        "cB": "Wait until it is safe"
+        "cB": "Wait until it is safe",
+        "cC": "Go back to waiting at the forest edge"
       }
     }
   }

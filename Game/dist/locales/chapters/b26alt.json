@@ -1,0 +1,30 @@
+{
+  "id": {
+    "b26alt": {
+      "tempat": { "hutan": "Hutan Kecil" },
+      "obj": { "keluar": "Cari jalan keluar dari hutan kecil" },
+      "pembuka": {
+        "1": "Jalan ini tidak ada di peta pagi. Pepohonannya terlalu rapat untuk jalan desa.",
+        "2": "Tapi ketukan pos masih terdengar dari belakang. Aku tetap berjalan."
+      },
+      "keluar": {
+        "1": "Cahaya pagi muncul di antara pepohonan. Jalan desa terlihat lagi.",
+        "2": "Aku keluar dari hutan dengan tanah di sepatu dan tidak ada jawaban."
+      }
+    }
+  },
+  "en": {
+    "b26alt": {
+      "tempat": { "hutan": "Small Forest" },
+      "obj": { "keluar": "Find a way out of the small forest" },
+      "pembuka": {
+        "1": "This path is not on any morning map. The trees are too dense for a village road.",
+        "2": "But the post knocking still sounds behind me. I keep walking."
+      },
+      "keluar": {
+        "1": "Morning light appears between the trees. The village road is visible again.",
+        "2": "I leave the forest with mud on my shoes and no answers."
+      }
+    }
+  }
+}

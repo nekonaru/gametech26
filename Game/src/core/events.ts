@@ -1,18 +1,18 @@
 export type EventCallback<T = unknown> = (data: T) => void;
 
 export class EventBus {
-  private events: Map<string, Set<EventCallback<any>>> = new Map();
+  private events: Map<string, Set<EventCallback<unknown>>> = new Map();
 
   on<T = unknown>(event: string, callback: EventCallback<T>): () => void {
     if (!this.events.has(event)) {
       this.events.set(event, new Set());
     }
-    this.events.get(event)!.add(callback as EventCallback<any>);
+    this.events.get(event)!.add(callback as EventCallback<unknown>);
     return () => this.off(event, callback);
   }
 
   off<T = unknown>(event: string, callback: EventCallback<T>): void {
-    this.events.get(event)?.delete(callback as EventCallback<any>);
+    this.events.get(event)?.delete(callback as EventCallback<unknown>);
   }
 
   emit<T = unknown>(event: string, data: T): void {
