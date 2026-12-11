@@ -428,6 +428,7 @@ export class Game {
     eventBus.on<{ remaster: boolean }>('engine:qualityTier', (data) => {
       if (this.flashlight) this.flashlight.castShadow = !!data?.remaster;
     });
+    eventBus.on('phone:capture', () => this.capturePhoto());
     eventBus.on('engine:contextLost', () => {      this.showToast(t('ui.contextLost'), t('ui.contextLostDesc'), 8000);
     });
     eventBus.on('engine:contextRestored', () => {
@@ -1449,6 +1450,34 @@ export class Game {
     });
   }
 
+  /**
+   * Tangkap frame saat ini. Render dipanggil sinkron tepat sebelum toDataURL
+   * supaya buffer kanvas belum dibersihkan browser (preserveDrawingBuffer
+   * mati demi performa), lalu diperkecil ke lebar 320 piksel.
+   */
+  private capturePhoto(): void {
+    if (!this.engine) return;
+    try {
+      this.engine.render(0);
+      const src = this.engine.canvas;
+      const width = 320;
+      const height = Math.max(1, Math.round((src.height / Math.max(1, src.width)) * width));
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.drawImage(src, 0, 0, width, height);
+      const url = canvas.toDataURL('image/jpeg', 0.72);
+      const photos = [...gameState.get('photos'), url].slice(-6);
+      gameState.set('photos', photos);
+      this.phoneScreen?.setPhotos(photos);
+      this.showToast(t('ui.photo'), t('ui.photoSaved'), 2500);
+    } catch (error) {
+      console.warn('[phone] gagal mengambil foto:', error);
+    }
+  }
+
   private refreshPhoneEchoes(): void {
     const collected = gameState.get('echo') ?? {};
     const entries = Object.entries(this.echoData)
@@ -1459,6 +1488,7 @@ export class Game {
 
   private showPhone(): void {
     this.refreshPhoneEchoes();
+    this.phoneScreen?.setPhotos(gameState.get('photos'));
     this.showScreen(this.phoneScreen!);
   }
 

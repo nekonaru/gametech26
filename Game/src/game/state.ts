@@ -25,6 +25,8 @@ export interface GameState {
   contentWarningAccepted: boolean;
   /** Apakah sesi ini memakai mode lanjutan dengan variabel bawaan terbawa. */
   newGamePlus: boolean;
+  /** Foto ponsel tersimpan sebagai dataURL JPEG kecil, maks 6 di main. */
+  photos: string[];
 }
 
 export interface GameVariables {
@@ -101,7 +103,8 @@ export class GameStateManager {
       inJournal: false,
       gameStarted: false,
       contentWarningAccepted: false,
-      newGamePlus: false
+      newGamePlus: false,
+      photos: []
     };
   }
 
@@ -263,7 +266,8 @@ export class GameStateManager {
       clues: [...(parsed.clues ?? [])],
       inventory: [...(parsed.inventory ?? [])],
       echo: { ...(parsed.echo ?? {}) },
-      endingsUnlocked: [...(parsed.endingsUnlocked ?? [])]
+      endingsUnlocked: [...(parsed.endingsUnlocked ?? [])],
+      photos: [...(parsed.photos ?? [])].slice(-6)
     };
     this.notify();
   }

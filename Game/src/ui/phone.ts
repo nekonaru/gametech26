@@ -24,7 +24,7 @@ export interface PhoneCall {
 export class PhoneScreen implements UIElement {
   element: HTMLElement;
   private onClose: () => void;
-  private currentTab: 'messages' | 'calls' | 'flashlight' | 'radio' | 'echo' = 'messages';
+  private currentTab: 'messages' | 'calls' | 'flashlight' | 'radio' | 'echo' | 'camera' = 'messages';
   private messages: PhoneMessage[] = [];
   private calls: PhoneCall[] = [];
   private echoes: Array<{ title: string; body: string }> = [];
@@ -65,6 +65,7 @@ export class PhoneScreen implements UIElement {
           <button class="tab-btn" data-tab="flashlight" data-i18n="phone.flashlight"></button>
           <button class="tab-btn" data-tab="radio" data-i18n="phone.radio"></button>
           <button class="tab-btn" data-tab="echo" data-i18n="phone.echo"></button>
+          <button class="tab-btn" data-tab="camera" data-i18n="phone.camera"></button>
         </nav>
         <div class="phone-content">
           <div id="tab-messages" class="tab-panel">
@@ -112,6 +113,10 @@ export class PhoneScreen implements UIElement {
           </div>
           <div id="tab-echo" class="tab-panel hidden">
             <div id="echo-list" class="echo-list"></div>
+          </div>
+          <div id="tab-camera" class="tab-panel hidden">
+            <button id="phone-capture" class="ui-btn" data-i18n="phone.capture"></button>
+            <div id="photo-grid" class="photo-grid"></div>
           </div>
         </div>
       </div>
@@ -207,6 +212,10 @@ export class PhoneScreen implements UIElement {
     const radioPower = this.element.querySelector('#radio-power');
     radioPower?.addEventListener('click', () => this.turnOffRadio(), { signal });
 
+    this.element.querySelector('#phone-capture')?.addEventListener('click', () => {
+      eventBus.emit('phone:capture', {});
+    }, { signal });
+
     // Sinkron dari manajer: senter bisa ditolak (barangnya belum ada di
     // inventaris) atau baterai berkurang selama layar ponsel terbuka -
     // tombol senter tidak boleh tertinggal dalam keadaan salah.
@@ -245,6 +254,15 @@ export class PhoneScreen implements UIElement {
   addCall(call: PhoneCall): void {
     this.calls.unshift(call);
     this.renderCalls();
+  }
+
+  /** Foto tersimpan dari gameState. Dipanggil main tiap ponsel dibuka. */
+  setPhotos(photos: string[]): void {
+    const grid = this.element.querySelector<HTMLElement>('#photo-grid');
+    if (!grid) return;
+    grid.innerHTML = photos.length
+      ? photos.map(src => `<img class="photo-thumb" src="${src}" alt="" />`).join('')
+      : `<p class="echo-empty">${escapeHtml(t('phone.cameraEmpty'))}</p>`;
   }
 
   /** Rekaman echo yang sudah dikumpulkan pemain. */
