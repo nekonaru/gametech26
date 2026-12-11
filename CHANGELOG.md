@@ -1,3 +1,25 @@
+## v7.0.0
+
+A polish update: readable patrol vision, a true Remaster chain with SMAA and a volumetric cone, camera feel, and broader visual regression coverage.
+
+## New features
+
+- **Vision cone.** Patrols project a ground cone that shifts from amber to red as detection rises.
+- **Hide rings.** Active hide zones show a pulsing ring in the scene.
+- **Remaster chain.** SMAA anti aliasing and an OutputPass join the existing ACES tone mapping and flashlight shadows.
+- **Volumetric cone.** A fading light cone follows the flashlight in Remaster mode.
+- **Six regression views.** Lorong and balai scenes join the visual baseline.
+
+## Improvements
+
+- **Camera feel.** Landing dip and a small sprint FOV kick are damped framerate independently.
+- **Detection feedback.** The HUD meter shifts colour at warning thresholds and a blip marks the halfway rise.
+- **Toast queue.** Toasts play one at a time instead of stacking.
+
+## Bug fixes
+
+- **Patrol facing.** The character walks toward its facing direction after a 180 degree yaw correction verified by screenshot.
+
 ## v6.0.0
 
 The completion update: five new chapters, three new puzzles, quick time events, phone camera, schedules, and the remaining interface polish.

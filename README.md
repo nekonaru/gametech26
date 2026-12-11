@@ -65,7 +65,7 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 | **Jurnal & papan petunjuk** | Clue, evidence board dengan penarikan kartu, ringkasan hari + daftar clue terlewat |
 | **6 puzzle unik** | Dial laci, struk robek, kalender dinding, papan petunjuk, jalan berputar, timing cincin; semua punya Bantuan dan Lewati |
 | **Bayang pengikut** | Bab B21 memakai scene lorong baru dan bayang yang mengikuti pemain lewat op startChase dan stopChase; nonaktif di Mode Naratif dan Horor Lembut |
-| **Stealth dan sembunyi** | Bab B22 menghadirkan patroli, meter deteksi, dan tempat sembunyi; jongkok mengurangi deteksi, lari menaikkannya |
+| **Stealth dan sembunyi** | Bab B22 menghadirkan patroli, meter deteksi, kerucut pandang patrol, cincin zona sembunyi, dan tempat sembunyi; jongkok mengurangi deteksi, lari menaikkannya |
 | **Crafting** | Resep kabel dan baterai menjadi senter darurat lewat panel Rakit di inventaris |
 | **Pilihan terkunci** | Opsi dialog yang syaratnya belum terpenuhi tetap tampil dengan alasan singkat |
 | **Rekaman echo** | Bab B23 mengumpulkan rekaman lewat ponsel dan membuka dua jalur ending baru |
@@ -74,7 +74,7 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 | **12 puzzle unik** | Termasuk Morse, keypad, cermin, ketukan, kabel, dan roda sandi, semua punya Bantuan dan Lewati |
 | **Impor save** | Layar Muat menerima berkas save tervalidasi ke Slot 1 |
 | **Pengaturan cepat** | Tombol di HUD membuka Pengaturan tanpa meninggalkan permainan |
-| **Kualitas Remaster** | Mode tajam opsional dengan tone mapping ACES dan bayangan senter, klasik PS1 tetap bawaan |
+| **Kualitas Remaster** | Mode tajam opsional dengan tone mapping ACES, SMAA, kerucut cahaya senter volumetrik, dan bayangan senter, klasik PS1 tetap bawaan |
 | **Aset CC0 terkurasi** | Karakter KayKit beranimasi dan tekstur PBR Poly Haven tercatat di ledger lisensi yang divalidasi CI |
 | **Foto ponsel dan QTE** | Tab Kamera menyimpan foto frame ke save; op qte memberi momen tekan tepat waktu yang otomatis berhasil di Mode Naratif |
 | **Jadwal dan pesan** | Jadwal NPC memicu sapaan sensorik dan jam aktif patrol; op phoneMessage menambah pesan masuk |
