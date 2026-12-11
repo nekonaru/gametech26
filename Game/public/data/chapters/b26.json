@@ -45,7 +45,8 @@
       { "speaker": "Dimas", "text": "b26.pintu.1" },
       { "speaker": "Dimas", "text": "b26.pintu.2", "choices": [
         { "text": "b26.pintu.cA", "onSelect": [{ "op": "ending", "id": "ending_17" }] },
-        { "text": "b26.pintu.cB", "onSelect": [{ "op": "chapterEnd" }] }
+        { "text": "b26.pintu.cB", "onSelect": [{ "op": "chapterEnd" }] },
+        { "text": "b26.pintu.cC", "onSelect": [{ "op": "loadScene", "scene": "b26alt" }] }
       ] }
     ]
   }

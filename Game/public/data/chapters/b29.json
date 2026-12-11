@@ -39,7 +39,8 @@
       { "speaker": "Raka", "text": "b29.pintu.1" },
       { "speaker": "Raka", "text": "b29.pintu.2", "choices": [
         { "text": "b29.pintu.cA", "onSelect": [{ "op": "ending", "id": "ending_20" }] },
-        { "text": "b29.pintu.cB", "onSelect": [{ "op": "chapterEnd" }] }
+        { "text": "b29.pintu.cB", "onSelect": [{ "op": "chapterEnd" }] },
+        { "text": "b29.pintu.cC", "onSelect": [{ "op": "loadScene", "scene": "b29alt" }] }
       ] }
     ]
   }

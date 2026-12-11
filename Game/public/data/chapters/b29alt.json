@@ -1,0 +1,30 @@
+{
+  "id": "b29alt",
+  "hari": 7,
+  "jam": "11:15",
+  "pov": "raka",
+  "scene": "tepi_hutan",
+  "scenes": {
+    "tepi_hutan": { "spawn": [0, 0, 0], "yaw": 0, "label": "b29alt.tempat.tepi", "lighting": "pagi_desa" }
+  },
+  "onEnter": [
+    { "op": "objective", "id": "tunggu", "text": "b29alt.obj.tunggu" },
+    { "op": "dialog", "node": "b29alt.pembuka" }
+  ],
+  "interactables": [
+    { "id": "jalan_tepi", "prompt": "ui.interact", "position": [0, 0, -6], "once": true, "goalFor": ["tunggu"], "onUse": [
+      { "op": "dialog", "node": "b29alt.jalan" },
+      { "op": "chapterEnd" }
+    ] }
+  ],
+  "dialogs": {
+    "b29alt.pembuka": [
+      { "speaker": "Raka", "text": "b29alt.pembuka.1" },
+      { "speaker": "Raka", "text": "b29alt.pembuka.2" }
+    ],
+    "b29alt.jalan": [
+      { "speaker": "Raka", "text": "b29alt.jalan.1" },
+      { "speaker": "Raka", "text": "b29alt.jalan.2" }
+    ]
+  }
+}
