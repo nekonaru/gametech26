@@ -19,7 +19,7 @@ const KNOWN_OPS = new Set([
   'checkpoint', 'startPuzzle', 'echo', 'ending', 'setPOV', 'setTime', 'teleport', 'setEcho',
   'addEmpati', 'addNurani', 'modifyPercayaDimas', 'modifyPercayaRudi', 'setKonfrontasiDini',
   'setEmpatiB15', 'setJoyDitemui', 'setB20Pilihan', 'calculateKeyakinan',
-  'startChase', 'stopChase', 'startPatrol', 'stopPatrol', 'setHideZone', 'craft', 'giveEcho', 'setNoise', 'setPerception'
+  'startChase', 'stopChase', 'startPatrol', 'stopPatrol', 'setHideZone', 'craft', 'giveEcho', 'setNoise', 'setPerception', 'qte', 'phoneMessage'
 ]);
 
 const chaptersDir = path.join(root, 'public', 'data', 'chapters');
@@ -185,6 +185,10 @@ for (const f of files) {
         if (cfg.onSolve) walkOps(cfg.onSolve, `${where} puzzle ${op.id} onSolve`);
         if (cfg.onSkip) walkOps(cfg.onSkip, `${where} puzzle ${op.id} onSkip`);
         if (cfg.onHelp) walkOps(cfg.onHelp, `${where} puzzle ${op.id} onHelp`);
+      }
+      if (op.op === 'qte') {
+        walkOps(op.success, `${where} qte success`);
+        walkOps(op.fail, `${where} qte fail`);
       }
     }
   };

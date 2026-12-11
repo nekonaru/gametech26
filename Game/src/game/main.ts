@@ -23,6 +23,7 @@ import { ChaseDirector, ChaseStartData } from './chase.js';
 import { StealthDirector } from './stealth.js';
 import { CraftingDirector } from './crafting.js';
 import { loadEchoes, EchoEntry } from './echo.js';
+import { QteScreen } from '../ui/qte.js';
 import { ambienceDirector } from './ambience.js';
 import { endingManager } from './endings.js';
 import { BootScreen, LanguageSelectScreen } from '../ui/boot.js';
@@ -102,6 +103,8 @@ export class Game {
   private galleryScreen: GalleryScreen | null = null;
   private chapterSelect: ChapterSelectScreen | null = null;
   private puzzleScreen: PuzzleScreen | null = null;
+  private qteScreen: QteScreen | null = null;
+  private qteActive = false;
   private endingScreen: EndingScreen | null = null;
   private prologueScreen: PrologueScreen | null = null;
 
@@ -258,6 +261,7 @@ export class Game {
       (chapterId) => this.selectChapter(chapterId)
     );
     this.puzzleScreen = new PuzzleScreen();
+    this.qteScreen = new QteScreen();
 
     this.endingScreen = new EndingScreen(
       () => this.showMainMenu(),
@@ -409,6 +413,14 @@ export class Game {
       if (!data?.id) return;
       gameState.setEcho(data.id, true);
       this.refreshPhoneEchoes();
+    });
+    eventBus.on<{ key?: string; timeoutMs?: number }>('qte:request', (data) => {
+      if (!this.qteScreen) return;
+      this.qteActive = true;
+      void this.qteScreen.present(data?.key ?? 'KeyE', data?.timeoutMs ?? 2500).then(success => {
+        this.qteActive = false;
+        eventBus.emit('qte:done', { success });
+      });
     });
     eventBus.on<{ remaster: boolean }>('engine:qualityTier', (data) => {
       if (this.flashlight) this.flashlight.castShadow = !!data?.remaster;
@@ -1024,7 +1036,7 @@ export class Game {
     // lalu lanjut berjalan). Murah: ketiga pemeriksaannya bawa early-return.
     this.refreshPointerHint();
 
-    const busy = this.overlayActive || gameState.get('inDialog');
+    const busy = this.overlayActive || gameState.get('inDialog') || this.qteActive;
     interactionManager.setEnabled(!busy);
 
     // Animasi pandangan (bangun, menghadap lawan bicara) maju tanpa syarat:
@@ -2943,6 +2955,7 @@ export class Game {
     this.particles?.dispose();
     this.chaseDirector?.dispose();
     this.stealthDirector?.dispose();
+    this.qteScreen?.destroy();
   }
 }
 

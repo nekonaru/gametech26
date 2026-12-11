@@ -135,6 +135,8 @@
     "contextLostDesc": "The game is paused for a moment. Waiting for graphics to recover.",
     "contextRestored": "Graphics recovered",
     "contextRestoredDesc": "The game continues.",
+    "qte": "Press it!",
+    "space": "Space",
     "back": "Back",
     "next": "Next",
     "skip": "Skip",
