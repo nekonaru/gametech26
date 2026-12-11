@@ -16,13 +16,37 @@
  * Scope mengikuti lokasi sw.js (root deployment, mis. /gametech26/ di
  * GitHub Pages) sehingga berlaku sama di build lokal dan Pages.
  */
-const CACHE = 'asap-cache-v1';
+const CACHE = 'asap-cache-v2';
 const PREFIX = 'asap-';
 
-self.addEventListener('install', () => {
+// Inti offline: dokumen + locale dasar + data kecil dimuat saat install
+// supaya permainan tetap bisa dibuka tanpa jaringan. Bab, audio, dan
+// tekstur tetap on-demand lewat stale-while-revalidate di bawah.
+const PRECACHE = [
+  './',
+  'index.html',
+  'locales/id.json',
+  'locales/en.json',
+  'data/clues.json',
+  'data/endings.json',
+  'data/patrols.json',
+  'data/recipes.json',
+  'data/echoes.json',
+  'data/schedule.json',
+  'data/asset-ledger.json'
+];
+
+self.addEventListener('install', (event) => {
   // Versi baru langsung mengambil alih; aman karena strategi di atas tidak
   // menyimpan format data yang bisa diubah antar versi.
   self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    const base = self.registration.scope;
+    await Promise.allSettled(
+      PRECACHE.map(path => cache.add(new URL(path, base).href))
+    );
+  })());
 });
 
 self.addEventListener('activate', (event) => {

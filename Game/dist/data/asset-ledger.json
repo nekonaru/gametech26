@@ -35,6 +35,33 @@
       "attribution": "",
       "sha256": "1B7F115BFA25619B0A2DB554EB1AB88A6FC5EF0B74BA4890611EAE04D00B9829",
       "modified": "Dipakai sebagai peta roughness peti kayu scene jalan desa."
+    },
+    {
+      "file": "assets/external/textures/concrete_diff_1k.jpg",
+      "source": "https://polyhaven.com/a/concrete_floor_02",
+      "author": "Poly Haven",
+      "license": "CC0-1.0",
+      "attribution": "",
+      "sha256": "6DB84A6D87DC50508B9D134D6FBD2B7E876B8081A5F43A118A249CA18DE73AF5",
+      "modified": "Dipakai sebagai albedo panel beton dinding balai desa."
+    },
+    {
+      "file": "assets/external/textures/concrete_nor_gl_1k.jpg",
+      "source": "https://polyhaven.com/a/concrete_floor_02",
+      "author": "Poly Haven",
+      "license": "CC0-1.0",
+      "attribution": "",
+      "sha256": "FCDA391B57A816D646AE15544688BE53790478DA5CD48DBE514B3C6901415E61",
+      "modified": "Dipakai sebagai peta normal panel beton dinding balai desa."
+    },
+    {
+      "file": "assets/external/textures/concrete_rough_1k.jpg",
+      "source": "https://polyhaven.com/a/concrete_floor_02",
+      "author": "Poly Haven",
+      "license": "CC0-1.0",
+      "attribution": "",
+      "sha256": "C7F026A611B7859903C61EC7FD4574944157223E9E7796413DD6E2A66EAEAC7A",
+      "modified": "Dipakai sebagai peta roughness panel beton dinding balai desa."
     }
   ]
 }
