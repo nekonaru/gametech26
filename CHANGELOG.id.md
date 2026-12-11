@@ -1,3 +1,28 @@
+## v6.0.0
+
+Paket penutup: lima bab baru, tiga puzzle baru, quick time event, kamera ponsel, jadwal, dan sisa polish antarmuka.
+
+## Fitur baru
+
+- **Bab penutup.** Bab b26 sampai b30 menutup arc dengan ending 17 sampai 20 dan fajar terakhir.
+- **Tiga puzzle.** Urutan ketukan, pemasangan kabel, dan roda sandi bergabung di layar puzzle.
+- **Quick time event.** Op skrip `qte` meminta satu tekanan tombol dalam bilah waktu dan selesai aman saat timeout.
+- **Kamera ponsel.** Tab Kamera merekam frame saat ini ke foto simpanan.
+- **Jadwal dan pesan.** Jadwal NPC menyapa pemain yang tiba, patrol mematuhi jam aktif, dan `phoneMessage` mengirim pesan masuk.
+- **Kualitas adaptif.** Skala resolusi otomatis berbasis FPS menjaga waktu frame tetap stabil di perangkat lemah.
+- **Gamepad bisa di-remap.** Tombol interaksi, lari, dan jeda bisa diganti di Pengaturan.
+- **Layar Kredit.** Tim dan sumber aset berlisensi terbuka terdaftar dari menu utama.
+
+## Peningkatan
+
+- **Filter galeri.** Ending bisa difilter semua, terbuka, atau terkunci.
+- **Pencarian riwayat.** Riwayat dialog bisa dicari berdasarkan pembicara atau teks.
+- **Rumput instanced.** Helai rumput bahu jalan digambar sebagai satu instanced draw di scene jalan desa.
+
+## Perbaikan bug
+
+- **Kunci HUD.** Label deteksi dan Pengaturan cepat memakai kunci locale yang benar.
+
 ## v5.0.0
 
 Peningkatan visual dengan aset CC0 berlisensi, patrol beranimasi, kualitas Remaster, dan bab cermin baru.
