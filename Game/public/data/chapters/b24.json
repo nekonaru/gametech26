@@ -13,6 +13,7 @@
     }
   },
   "onEnter": [
+    { "op": "setLighting", "preset": "pagi_desa", "transition": 1.5 },
     { "op": "objective", "id": "kode", "text": "b24.obj.kode" },
     { "op": "playSound", "key": "radio_berita", "options": { "category": "ambience", "volume": 0.25 } },
     { "op": "checkpoint", "id": "b24" }

@@ -39,6 +39,8 @@ const MAX_DIFF_PCT = 1.5;
  * `max` opsional: dapur memuat penanda primer yang berdenyut (beam + label
  * emas berubah tiap frame) sehingga noise-nya ±2,2% - ambangnya 4%, masih
  * jauh di bawah sinyal regresi beam (terukur 6,1% saat beam dipendekkan).
+ * Balai juga 4%: figur warga di dekat kamera menoleh dengan cooldown acak
+ * yang tidak ikut dibekukan jam, terukur ±2,5% antar run tanpa perubahan kode.
  */
 const VIEWS = [
   { file: 'b01-kasur.jpg', chapter: 'b01', marker: 'kasur', dist: 1.9 },
@@ -46,11 +48,11 @@ const VIEWS = [
   { file: 'b01-sekring.jpg', chapter: 'b01', marker: 'kotak_sekring', dist: 1.9 },
   { file: 'b03-sopir.jpg', chapter: 'b03', marker: 'sopir', dist: 1.9 },
   { file: 'b22-lorong.jpg', chapter: 'b22', marker: 'tunggak_lilin', dist: 1.9 },
-  { file: 'b24-balai.jpg', chapter: 'b24', marker: 'radio_desawara', dist: 1.9 },
+  { file: 'b24-balai.jpg', chapter: 'b24', marker: 'radio_desawara', dist: 1.9, max: 4.0 },
   { file: 'b25-kedai.jpg', chapter: 'b25', marker: 'cermin_kabur', dist: 1.9 },
   { file: 'b26-jalan.jpg', chapter: 'b26', marker: 'pos_ketukan', dist: 1.9 },
   { file: 'b27-kedai.jpg', chapter: 'b27', marker: 'ponsel_lama', dist: 1.9 },
-  { file: 'b28-balai.jpg', chapter: 'b28', marker: 'panel_kabel', dist: 1.9 },
+  { file: 'b28-balai.jpg', chapter: 'b28', marker: 'panel_kabel', dist: 1.9, max: 4.0 },
   { file: 'b29-lorong.jpg', chapter: 'b29', marker: 'lompat_parit', dist: 1.9 },
   { file: 'b30-jalan.jpg', chapter: 'b30', marker: 'gerbang_fajar', dist: 1.9 }
 ];

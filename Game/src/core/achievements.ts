@@ -15,6 +15,21 @@ const ACHIEVEMENT_DEFS: AchievementDef[] = [
     id: 'detektif',
     nameKey: 'achievements.detektif.name',
     descKey: 'achievements.detektif.desc'
+  },
+  {
+    id: 'echo_first',
+    nameKey: 'achievements.echo_first.name',
+    descKey: 'achievements.echo_first.desc'
+  },
+  {
+    id: 'craft_first',
+    nameKey: 'achievements.craft_first.name',
+    descKey: 'achievements.craft_first.desc'
+  },
+  {
+    id: 'photo_first',
+    nameKey: 'achievements.photo_first.name',
+    descKey: 'achievements.photo_first.desc'
   }
 ];
 

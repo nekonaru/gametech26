@@ -757,10 +757,9 @@ export function powerLine(kit: Kit, x: number, y: number, z0: number, z1: number
 }
 
 let woodPbrMaterial: THREE.MeshStandardMaterial | null = null;
+let concretePbrMaterial: THREE.MeshStandardMaterial | null = null;
 
-/** Material kayu PBR CC0 (Poly Haven) dipakai bersama semua peti jalan. */
-function getWoodPbrMaterial(): THREE.MeshStandardMaterial {
-  if (woodPbrMaterial) return woodPbrMaterial;
+function loadPbrMaterial(diffFile: string, norFile: string, roughFile: string): THREE.MeshStandardMaterial {
   const loader = new THREE.TextureLoader();
   const load = (file: string, srgb: boolean): THREE.Texture => {
     const tex = loader.load(assetUrl(`assets/external/textures/${file}`));
@@ -771,17 +770,33 @@ function getWoodPbrMaterial(): THREE.MeshStandardMaterial {
     tex.userData.cached = true;
     return tex;
   };
-  woodPbrMaterial = new THREE.MeshStandardMaterial({
-    map: load('wood_planks_diff_1k.jpg', true),
-    normalMap: load('wood_planks_nor_gl_1k.jpg', false),
-    roughnessMap: load('wood_planks_rough_1k.jpg', false),
+  const material = new THREE.MeshStandardMaterial({
+    map: load(diffFile, true),
+    normalMap: load(norFile, false),
+    roughnessMap: load(roughFile, false),
     roughness: 1,
     metalness: 0
   });
   // Ditandai cached supaya pembongkaran scene tidak membuang material
   // bersama ini (pola yang sama dengan scenes.ts).
-  woodPbrMaterial.userData.cached = true;
+  material.userData.cached = true;
+  return material;
+}
+
+/** Material kayu PBR CC0 (Poly Haven) dipakai bersama semua peti jalan. */
+function getWoodPbrMaterial(): THREE.MeshStandardMaterial {
+  if (!woodPbrMaterial) {
+    woodPbrMaterial = loadPbrMaterial('wood_planks_diff_1k.jpg', 'wood_planks_nor_gl_1k.jpg', 'wood_planks_rough_1k.jpg');
+  }
   return woodPbrMaterial;
+}
+
+/** Material beton PBR CC0 (Poly Haven) untuk panel dinding balai. */
+function getConcretePbrMaterial(): THREE.MeshStandardMaterial {
+  if (!concretePbrMaterial) {
+    concretePbrMaterial = loadPbrMaterial('concrete_diff_1k.jpg', 'concrete_nor_gl_1k.jpg', 'concrete_rough_1k.jpg');
+  }
+  return concretePbrMaterial;
 }
 
 /** Dua peti PBR di titik lantai tertentu, memakai material bersama di atas. */
@@ -1077,6 +1092,11 @@ export function buildLadang(kit: Kit): void {
 export function buildBalai(kit: Kit): void {
   roomShell(kit, 16, 11, 3.6, { floorColor: palette.floorStone, doorZ: true });
   addPbrCrates(kit, -6.6, 3.8, -0.25);
+
+  // Panel bawah beton di dinding belakang: permukaan PBR kedua dari aset CC0.
+  const concretePanel = new THREE.Mesh(boxGeo(10, 1.1, 0.12), getConcretePbrMaterial());
+  concretePanel.position.set(0, 0.55, -5.35);
+  kit.group.add(concretePanel);
   benchRow(kit, -1.0, 4, 3.2);
   benchRow(kit, 2.4, 4, 3.2);
 

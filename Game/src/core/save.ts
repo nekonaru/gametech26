@@ -149,14 +149,14 @@ export class SaveManager {
 
   /** Pemetaan SaveData -> SaveSlot (dipakai jalur IndexedDB dan fallback). */
   private toSaveSlot(save: SaveData): SaveSlot {
-    const raw = save as any;
+    const raw = save as unknown as Record<string, unknown> & { location?: { hari?: unknown; jam?: unknown } };
     const where = [raw.hari ?? raw.location?.hari ?? '', raw.jam ?? raw.location?.jam ?? '']
       .filter(part => part !== '' && part !== undefined && part !== null)
       .join(' ');
     const pov = raw.pov ? String(raw.pov).toUpperCase() : '';
     return {
       id: save.id || 'unknown',
-      label: where ? `${where}${pov ? ' (' + pov + ')' : ''}` : (raw.currentChapter || 'save'),
+      label: where ? `${where}${pov ? ' (' + pov + ')' : ''}` : (raw.currentChapter ? String(raw.currentChapter) : 'save'),
       data: save,
       timestamp: new Date(save.createdAt).getTime()
     };
@@ -297,7 +297,7 @@ export class SaveManager {
   private validateSave(save: SaveData): boolean {
     if (!save || save.saveVersion !== SAVE_VERSION) return false;
     if (typeof save.createdAt !== 'string') return false;
-    const raw = save as any;
+    const raw = save as unknown as Record<string, unknown>;
     if (!raw.currentChapter || !Array.isArray(raw.clues) || !Array.isArray(raw.inventory)) return false;
     if (!this.verifyChecksum(save)) return false;
     return true;

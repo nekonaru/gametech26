@@ -18,11 +18,12 @@ export default defineConfig({
         'src/game/schedule.ts',
         'src/game/echo.ts',
         'src/core/events.ts',
-        'src/core/settings.ts'
+        'src/core/settings.ts',
+        'src/core/achievements.ts'
       ],
       thresholds: {
-        lines: 70,
-        functions: 60
+        lines: 75,
+        functions: 75
       }
     }
   }

@@ -41,6 +41,7 @@
     "padInteract": "Gamepad: Interaksi",
     "padRun": "Gamepad: Lari",
     "padPause": "Gamepad: Jeda",
+    "reduceMotion": "Kurangi Gerakan",
     "qualityClassic": "PS1 Klasik",
     "qualityRemaster": "Remaster Tajam",
     "masterVolume": "Volume Master",
@@ -314,6 +315,18 @@
     "detektif": {
       "name": "Detektif",
       "desc": "Selesaikan keenam puzzle tanpa memakai tombol Lewati."
+    },
+    "echo_first": {
+      "name": "Gema Pertama",
+      "desc": "Kumpulkan rekaman echo pertamamu."
+    },
+    "craft_first": {
+      "name": "Tangan Terampil",
+      "desc": "Rakit barang pertamamu di inventaris."
+    },
+    "photo_first": {
+      "name": "Saksi Bisu",
+      "desc": "Ambil foto pertamamu dengan kamera ponsel."
     }
   },
   "controls": {

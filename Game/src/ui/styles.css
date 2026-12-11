@@ -116,6 +116,20 @@ body > .hud {
 .credits-section { margin-bottom: var(--space-6); line-height: 1.6; }
 .credits-section h3 { margin-bottom: var(--space-2); color: var(--clr-accent); }
 
+.speaker-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--clr-border);
+  color: var(--clr-fg);
+  font-size: 12px;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
 .history-search {
   width: 100%;
   margin-bottom: var(--space-2);
@@ -208,6 +222,14 @@ body > .hud {
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Sakelar Pengaturan yang sama, berlaku even tanpa preferensi OS. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+  scroll-behavior: auto !important;
 }
 
 html, body {

@@ -45,7 +45,9 @@ export class AudioManager {
 
   async initialize(): Promise<void> {
     if (this.audioContext) return;
-    this.audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const Ctor = window.AudioContext
+      || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    this.audioContext = new (Ctor as typeof AudioContext)();
     this.masterGain = this.audioContext.createGain();
     this.masterGain.connect(this.audioContext.destination);
     this.masterGain.gain.value = this.config.masterVolume;
@@ -578,7 +580,7 @@ export class AudioManager {
       return;
     }
     const key = category + 'Volume' as keyof AudioConfig;
-    (this.config as any)[key] = clamped;
+    (this.config as unknown as Record<string, unknown>)[key] = clamped;
     const gain = this.categoryGains.get(category);
     if (gain) gain.gain.value = clamped;
     this.notify();
