@@ -1,3 +1,25 @@
+## v9.0.0
+
+A refinement update: offline precache, more achievements, dialog avatars, a second PBR surface, and stricter quality gates.
+
+## New features
+
+- **Offline core.** The service worker precaches the document, base locales, and small data files at install, then keeps the stale while revalidate strategy.
+- **More achievements.** First echo, first craft, and first photo now unlock from the main menu gallery.
+- **Dialog avatars.** Each speaker gets a hashed colour initial avatar beside their name.
+- **Reduce motion.** A new accessibility toggle calms interface motion and camera bob independent of the OS preference.
+- **Concrete panel.** A second Poly Haven CC0 PBR set dresses the village hall back wall.
+
+## Improvements
+
+- **Coverage gate raised.** Line threshold is now 75 percent with achievement tests included.
+- **Lint hygiene.** Explicit any types were removed from save, audio, and script layers, lowering warnings from 119 to 114.
+
+## Bug fixes
+
+- **Phone sync.** Manager messages and calls now reach the phone UI with a toast on new messages.
+- **Phone tabs.** Six tabs wrap to two rows instead of overlapping the close button.
+
 ## v8.0.0
 
 A hardening update: branch chapters, twelve visual regression views, a coverage gate, and cleaner core typing.

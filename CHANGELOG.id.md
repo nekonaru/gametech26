@@ -1,3 +1,25 @@
+## v9.0.0
+
+Paket penyempurnaan: precache offline, pencapaian tambahan, avatar dialog, permukaan PBR kedua, dan gerbang kualitas lebih ketat.
+
+## Fitur baru
+
+- **Inti offline.** Service worker memprécache dokumen, locale dasar, dan berkas data kecil saat install, lalu mempertahankan strategi stale while revalidate.
+- **Pencapaian tambahan.** Echo pertama, rakit pertama, dan foto pertama kini terbuka dari galeri menu utama.
+- **Avatar dialog.** Setiap pembicara mendapat avatar inisial berwana hash di samping namanya.
+- **Kurangi gerakan.** Sakelar aksesibilitas baru menenangkan gerak antarmuka dan bob kamera terlepas dari preferensi OS.
+- **Panel beton.** Set PBR CC0 Poly Haven kedua mempercantik dinding belakang balai desa.
+
+## Peningkatan
+
+- **Gerbang coverage naik.** Ambang baris kini 75 persen dengan tes pencapaian termasuk.
+- **Kebersihan lint.** Tipe any eksplisit dihapus dari lapisan save, audio, dan skrip, menurunkan warning dari 119 menjadi 114.
+
+## Perbaikan bug
+
+- **Sinkronisasi ponsel.** Pesan dan panggilan manager kini mencapai UI ponsel dengan toast untuk pesan baru.
+- **Tab ponsel.** Enam tab membungkus menjadi dua baris, bukan menimpa tombol tutup.
+
 ## v8.0.0
 
 Paket penguatan: bab cabang, dua belas view regresi visual, gerbang coverage, dan pengetikan inti yang lebih bersih.
