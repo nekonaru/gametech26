@@ -24,9 +24,9 @@ beforeEach(() => {
 });
 
 describe('EndingManager.evaluateEnding', () => {
-  it('built-in endings termuat (15 ending)', async () => {
+  it('built-in endings termuat (16 ending)', async () => {
     const m = await freshManager();
-    expect(m.getAllEndings()).toHaveLength(15);
+    expect(m.getAllEndings()).toHaveLength(16);
   });
 
   it('menolak tawaran Rudi -> ending_1', async () => {

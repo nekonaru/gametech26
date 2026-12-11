@@ -10,7 +10,7 @@ const HELP_DELAY_MS = 120000;
 
 export interface PuzzleConfig {
   id: string;
-  type: 'dial' | 'jigsaw' | 'calendar' | 'evidence' | 'navigation' | 'timing' | 'morse' | 'keypad';
+  type: 'dial' | 'jigsaw' | 'calendar' | 'evidence' | 'navigation' | 'timing' | 'morse' | 'keypad' | 'mirror';
   title: string;
   description: string;
   data: any;
@@ -180,6 +180,9 @@ export class PuzzleScreen implements UIElement {
       case 'keypad':
         this.renderKeypadPuzzle(content, config);
         break;
+      case 'mirror':
+        this.renderMirrorPuzzle(content, config);
+        break;
     }
   }
 
@@ -246,6 +249,49 @@ export class PuzzleScreen implements UIElement {
         paint();
         audioManager.playProcedural('static', { category: 'sfx', volume: 0.3 });
       }
+    });
+  }
+
+  /**
+   * Sejajarkan cermin sampai berkas cahaya lurus mencapai sasaran.
+   * Klik satu cermin memutarnya 45 derajat; cocok semua memicu selesai.
+   */
+  private renderMirrorPuzzle(container: HTMLElement, config: PuzzleConfig): void {
+    const solution: number[] = Array.isArray(config.data.solution) ? config.data.solution : [45, 90, 45];
+    const angles: number[] = Array.isArray(config.data.initial)
+      ? [...config.data.initial]
+      : solution.map(() => 0);
+    container.innerHTML = `
+      <div class="mirror-puzzle">
+        <p class="mirror-prompt" data-i18n="puzzle.mirrorPrompt"></p>
+        <div class="mirror-beam" aria-hidden="true"><span class="beam-line"></span><span class="beam-target"></span></div>
+        <div class="mirror-grid">
+          ${angles.map((_, i) => `
+            <button class="ui-btn mirror-tile" data-index="${i}" aria-label="mirror ${i + 1}">
+              <span class="mirror-glyph">◆</span>
+            </button>`).join('')}
+        </div>
+      </div>
+    `;
+    this.updateText();
+    const tiles = container.querySelectorAll<HTMLElement>('.mirror-tile');
+    const paint = (): void => {
+      tiles.forEach((tile, i) => {
+        const glyph = tile.querySelector<HTMLElement>('.mirror-glyph');
+        if (glyph) glyph.style.transform = `rotate(${angles[i] ?? 0}deg)`;
+        tile.classList.toggle('aligned', angles[i] === solution[i]);
+      });
+    };
+    paint();
+    tiles.forEach((tile, i) => {
+      tile.addEventListener('click', () => {
+        angles[i] = ((angles[i] ?? 0) + 45) % 360;
+        paint();
+        audioManager.playProcedural('blip', { category: 'sfx', volume: 0.2 });
+        if (angles.every((a, idx) => a === solution[idx])) {
+          config.onSolve({ success: true, angles: [...angles] });
+        }
+      });
     });
   }
 

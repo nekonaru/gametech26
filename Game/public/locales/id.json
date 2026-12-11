@@ -292,6 +292,7 @@
     "failed": "Coba lagi",
     "hint": "Petunjuk: ",
     "morsePrompt": "Pilih pola yang sesuai dengan rekaman radio.",
+    "mirrorPrompt": "Putar cermin sampai berkas lurus mengenai sasaran.",
     "cancel": "Batal"
   },
   "achievements": {
@@ -349,6 +350,7 @@
     "ending13": "Yang Dipercayakan",
     "ending14": "Yang Disimpan",
     "ending15": "Sampai Habis",
+    "ending16": "Pantulan Terlambat",
     "epilog": "Epilog",
     "fateDimas": "Nasib Dimas",
     "fateRudi": "Nasib Rudi"
