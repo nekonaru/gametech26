@@ -82,9 +82,9 @@ export class HUD implements UIElement {
         <span class="day-text"></span>
       </div>
       <div id="detection" class="detection hidden" aria-live="polite">
-        <span class="detection-label" data-i18n="hud.detection"></span>
+        <span class="detection-label" data-i18n="ui.detection"></span>
         <div class="detection-bar"><div class="detection-fill"></div></div>
-        <span class="detection-hidden" data-i18n="hud.hidden"></span>
+        <span class="detection-hidden" data-i18n="ui.hidden"></span>
       </div>
       <div id="flashlight-indicator" class="flashlight-indicator hidden">
         <span class="flashlight-icon">🔦</span>
@@ -115,7 +115,7 @@ export class HUD implements UIElement {
       </div>
       <div id="sensory-text" class="sensory-text hidden"></div>
       <div id="horror-vignette" class="horror-vignette"></div>
-      <button id="quick-settings" class="ui-btn small quick-settings" data-i18n="ui.settings"></button>
+      <button id="quick-settings" class="ui-btn small quick-settings" data-i18n="menu.settings"></button>
     `;
     return div;
   }

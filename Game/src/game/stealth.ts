@@ -205,7 +205,9 @@ export class StealthDirector {
             patrol.mesh.position.z += (dz / distance) * step;
             moved = true;
             // Hadap mengikuti arah gerak dengan peredaman bebas framerate.
-            const targetYaw = Math.atan2(dx, dz);
+            // Model KayKit menghadap -Z lokal, jadi yaw perlu offset PI dari
+            // atan2 sebelum peredaman sudut terpendek diterapkan.
+            const targetYaw = Math.atan2(dx, dz) + Math.PI;
             let diff = targetYaw - patrol.yaw;
             while (diff > Math.PI) diff -= Math.PI * 2;
             while (diff < -Math.PI) diff += Math.PI * 2;
