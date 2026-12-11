@@ -1,0 +1,48 @@
+{
+  "id": {
+    "b29": {
+      "tempat": { "lorong": "Lorong Bayang" },
+      "obj": {
+        "lari": "Lompati parit sebelum langkah itu sampai",
+        "lolos": "Lewati pintu terakhir lorong"
+      },
+      "lolos": {
+        "1": "Aku melompat tepat waktu. Parit itu sempit, tapi cukup.",
+        "2": "Langkah di belakangku berhenti di tepinya. Untuk kali ini saja."
+      },
+      "gagal": {
+        "1": "Aku terlambat setengah detik. Kaki keluar dari tepi parit yang licin.",
+        "2": "Aku tidak jatuh, tapi bayang itu sekarang tahu aku di sini."
+      },
+      "pintu": {
+        "1": "Pintu terakhir lorong sudah terlihat. Cahayanya tidak bergerak sama sekali.",
+        "2": "Aku bisa melewatinya sekarang atau menunggu sampai langkah itu pergi.",
+        "cA": "Lewati pintu sekarang",
+        "cB": "Tunggu sampai aman"
+      }
+    }
+  },
+  "en": {
+    "b29": {
+      "tempat": { "lorong": "Shadow Lane" },
+      "obj": {
+        "lari": "Jump the ditch before the steps arrive",
+        "lolos": "Pass the last door of the lane"
+      },
+      "lolos": {
+        "1": "I jump just in time. The ditch is narrow, but enough.",
+        "2": "The steps behind me stop at its edge. Just this once."
+      },
+      "gagal": {
+        "1": "I am half a second late. My foot slips off the wet ditch edge.",
+        "2": "I do not fall, but the shadow now knows I am here."
+      },
+      "pintu": {
+        "1": "The last lane door is visible. Its light does not move at all.",
+        "2": "I can pass through now or wait until the steps leave.",
+        "cA": "Pass through now",
+        "cB": "Wait until it is safe"
+      }
+    }
+  }
+}

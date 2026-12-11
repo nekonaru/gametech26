@@ -1,0 +1,58 @@
+{
+  "id": {
+    "b26": {
+      "tempat": { "jalan": "Jalan Desa" },
+      "obj": {
+        "ketuk": "Ulangi pola ketukan di pos jaga",
+        "patroli": "Hindari patroli pagi menuju ujung jalan"
+      },
+      "puzzle": {
+        "title": "Ketukan Pos",
+        "desc": "Empat ketukan dari balik pintu pos. Ulangi urutannya dengan tiga tombol.",
+        "hint": "Satu, tiga, dua, tiga."
+      },
+      "ketuk": {
+        "1": "Suara ketukan datang dari pos jaga yang kosong.",
+        "2": "Pola yang sama berulang setiap menit. Aku mengikuti ritmenya."
+      },
+      "patroli": {
+        "1": "Patroli pagi lewat dengan langkah yang sama seperti ketukan itu.",
+        "2": "Jadwalnya tetap. Aku bisa menunggu di balik semak parit."
+      },
+      "pintu": {
+        "1": "Ujung jalan sudah dekat. Langkah patroli menjauh ke arah sebaliknya.",
+        "2": "Aku tetap di jalan atau berhenti sejenak mendengarkan.",
+        "cA": "Terus berjalan sampai ujung",
+        "cB": "Berhenti dan dengarkan"
+      }
+    }
+  },
+  "en": {
+    "b26": {
+      "tempat": { "jalan": "Village Road" },
+      "obj": {
+        "ketuk": "Repeat the knocking pattern at the guard post",
+        "patroli": "Avoid the morning patrol to the end of the road"
+      },
+      "puzzle": {
+        "title": "Post Knocking",
+        "desc": "Four knocks come from behind the post door. Repeat the sequence with three buttons.",
+        "hint": "One, three, two, three."
+      },
+      "ketuk": {
+        "1": "Knocking comes from the empty guard post.",
+        "2": "The same pattern repeats every minute. I follow its rhythm."
+      },
+      "patroli": {
+        "1": "The morning patrol passes with steps matching that knocking.",
+        "2": "Its schedule never changes. I can wait behind the ditch bushes."
+      },
+      "pintu": {
+        "1": "The end of the road is near. The patrol steps move away in the other direction.",
+        "2": "I keep walking or stop and listen.",
+        "cA": "Walk to the very end",
+        "cB": "Stop and listen"
+      }
+    }
+  }
+}
