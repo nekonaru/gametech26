@@ -1,5 +1,5 @@
 /**
- * Regresi visual: foto 3 view kunci lalu bandingkan dengan baseline.
+ * Regresi visual: foto 6 view kunci lalu bandingkan dengan baseline.
  *
  * Menangkap error yang tidak terlihat auto-play: perubahan rendering
  * (mis. bump three.js), marker hilang/bergeser, tekstur rusak, figur lenyap.
@@ -44,14 +44,16 @@ const VIEWS = [
   { file: 'b01-kasur.jpg', chapter: 'b01', marker: 'kasur', dist: 1.9 },
   { file: 'b01-dapur.jpg', chapter: 'b01', marker: 'dapur', dist: 1.9, max: 4.0 },
   { file: 'b01-sekring.jpg', chapter: 'b01', marker: 'kotak_sekring', dist: 1.9 },
-  { file: 'b03-sopir.jpg', chapter: 'b03', marker: 'sopir', dist: 1.9 }
+  { file: 'b03-sopir.jpg', chapter: 'b03', marker: 'sopir', dist: 1.9 },
+  { file: 'b22-lorong.jpg', chapter: 'b22', marker: 'tunggak_lilin', dist: 1.9 },
+  { file: 'b24-balai.jpg', chapter: 'b24', marker: 'radio_desawara', dist: 1.9 }
 ];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.ico': 'image/x-icon', '.mp3': 'audio/mpeg'
+  '.png': 'image/png', '.ico': 'image/x-icon', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary'
 };
 
 function fail(msg) {

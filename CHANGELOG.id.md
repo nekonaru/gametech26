@@ -1,3 +1,25 @@
+## v7.0.0
+
+Pembaruan polish: kerucut pandang patrol yang terbaca, rantai Remaster sesungguhnya dengan SMAA dan kerucut volumetrik, rasa kamera, dan cakupan regresi visual lebih luas.
+
+## Fitur baru
+
+- **Kerucut pandang.** Patrol memproyeksikan kerucut tanah yang berubah dari kuning ke merah seiring deteksi naik.
+- **Cincin sembunyi.** Zona sembunyi aktif menampilkan cincin berdenyut di scene.
+- **Rantai Remaster.** Anti aliasing SMAA dan OutputPass bergabung dengan tone mapping ACES dan bayangan senter yang sudah ada.
+- **Kerucut volumetrik.** Kerucut cahaya memudar mengikuti senter di mode Remaster.
+- **Enam view regresi.** Scene lorong dan balai bergabung ke baseline visual.
+
+## Peningkatan
+
+- **Rasa kamera.** Hentakan pendaratan dan kick FOV kecil saat berlari diredam bebas framerate.
+- **Umpan balik deteksi.** Meter HUD berganti warna pada ambang peringatan dan blip menandai kenaikan setengah jalan.
+- **Antrean toast.** Toast tampil satu per satu, bukan bertumpuk.
+
+## Perbaikan bug
+
+- **Hadap patrol.** Karakter berjalan searah hadapnya setelah koreksi yaw 180 derajat yang terverifikasi lewat screenshot.
+
 ## v6.0.0
 
 Paket penutup: lima bab baru, tiga puzzle baru, quick time event, kamera ponsel, jadwal, dan sisa polish antarmuka.

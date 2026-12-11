@@ -77,6 +77,7 @@ export class Game {
   private schedules: ScheduleEntry[] = [];
   private perceptionTimer = 0;
   private flashlight: THREE.SpotLight | null = null;
+  private flashlightCone: THREE.Mesh | null = null;
 
   /** Penangan global yang disimpan supaya dispose() benar-benar bisa melepasnya. */
   private readonly boundHandleGlobalKeys = (event: KeyboardEvent): void => this.handleGlobalKeys(event);
@@ -204,6 +205,37 @@ export class Game {
     this.flashlight.shadow.bias = -0.0004;
     this.engine.camera.add(this.flashlight);
     this.engine.camera.add(this.flashlight.target);
+
+    // Kerucut volumetrik palsu untuk Remaster: shader aditif memudar dari
+    // sumber cahaya ke ujung kerucut. Mode Klasik tidak pernah menampilkannya.
+    const coneLen = 9;
+    const coneGeo = new THREE.ConeGeometry(2.4, coneLen, 24, 1, true);
+    coneGeo.rotateX(Math.PI / 2);
+    const coneMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      uniforms: { uLen: { value: coneLen } },
+      vertexShader: `
+        uniform float uLen;
+        varying float vFade;
+        void main() {
+          vFade = clamp(position.z / uLen + 0.5, 0.0, 1.0);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        varying float vFade;
+        void main() {
+          float alpha = vFade * vFade * 0.11;
+          gl_FragColor = vec4(vec3(1.0, 0.93, 0.72), alpha);
+        }`
+    });
+    this.flashlightCone = new THREE.Mesh(coneGeo, coneMat);
+    this.flashlightCone.position.set(0.18, -0.12, -coneLen / 2);
+    this.flashlightCone.visible = false;
+    this.flashlightCone.renderOrder = 5;
+    this.engine.camera.add(this.flashlightCone);
 
     interactionManager.setCamera(this.engine.camera);
   }
@@ -409,6 +441,10 @@ export class Game {
       this.stealthDirector?.makeNoise(pos[0], pos[2], data?.radius ?? 6);
       audioManager.playProcedural('static', { category: 'sfx', volume: 0.25 });
     });
+    eventBus.on('stealth:warned', () => {
+      this.hud?.flashHorror(0.35, 500);
+      audioManager.playProcedural('blip', { category: 'sfx', volume: 0.18 });
+    });
     eventBus.on('stealth:spotted', () => {
       this.hud?.flashHorror(0.6, 900);
       audioManager.playProcedural('whisper', { category: 'ambience', volume: 0.28 });
@@ -431,6 +467,7 @@ export class Game {
     });
     eventBus.on<{ remaster: boolean }>('engine:qualityTier', (data) => {
       if (this.flashlight) this.flashlight.castShadow = !!data?.remaster;
+      this.syncFlashlightCone();
     });
     eventBus.on('phone:capture', () => this.capturePhoto());
     eventBus.on<{ message: PhoneMessage }>('ui:phoneMessage', (data) => {
@@ -903,17 +940,34 @@ export class Game {
 
   /** Generic transient toast (save confirmations, warnings, …). */
   private showToast(label: string, message: string, durationMs = 3000): void {
+    this.toastQueue.push({ label, message, durationMs });
+    this.pumpToastQueue();
+  }
+
+  private readonly toastQueue: Array<{ label: string; message: string; durationMs: number }> = [];
+  private toastActive = false;
+
+  /** Satu toast dalam sekali jalan: pesan tidak pernah bertumpuk di layar. */
+  private pumpToastQueue(): void {
+    if (this.toastActive) return;
+    const next = this.toastQueue.shift();
+    if (!next) return;
+    this.toastActive = true;
     const toast = document.createElement('div');
     toast.className = 'achievement-toast save-toast';
     const labelEl = document.createElement('div');
     labelEl.className = 'achievement-toast-label';
-    labelEl.textContent = label;
+    labelEl.textContent = next.label;
     const msgEl = document.createElement('div');
     msgEl.className = 'achievement-toast-name';
-    msgEl.textContent = message;
+    msgEl.textContent = next.message;
     toast.append(labelEl, msgEl);
     document.body.appendChild(toast);
-    window.setTimeout(() => toast.remove(), durationMs);
+    window.setTimeout(() => {
+      toast.remove();
+      this.toastActive = false;
+      this.pumpToastQueue();
+    }, next.durationMs);
   }
 
   private buildSaveData(): any {
@@ -1279,11 +1333,18 @@ export class Game {
     }
   }
 
+  private syncFlashlightCone(): void {
+    if (!this.flashlightCone) return;
+    const remaster = settingsManager.get('graphics').quality === 'remaster';
+    this.flashlightCone.visible = remaster && !!this.flashlight?.visible;
+  }
+
   private setFlashlight(on: boolean): void {
     if (this.flashlight) {
       this.flashlight.visible = on;
       this.flashlight.intensity = on ? 4.6 : 0;
     }
+    this.syncFlashlightCone();
     const state = phoneManager.getFlashlightState();
     this.hud?.setFlashlightVisible(on, state.battery);
     if (on) {
@@ -1772,6 +1833,7 @@ export class Game {
       this.chaseDirector?.start(built.group, this.pendingChase);
       this.pendingChase = null;
     }
+    this.stealthDirector?.attach(built.group, sceneId);
 
     this.fpsController?.setCollisionObjects(built.colliders);
     interactionManager.setWorldObjects(built.colliders);
@@ -3011,6 +3073,11 @@ export class Game {
     this.chaseDirector?.dispose();
     this.stealthDirector?.dispose();
     this.qteScreen?.destroy();
+    if (this.flashlightCone) {
+      this.flashlightCone.geometry.dispose();
+      (this.flashlightCone.material as THREE.Material).dispose();
+      this.flashlightCone = null;
+    }
   }
 }
 

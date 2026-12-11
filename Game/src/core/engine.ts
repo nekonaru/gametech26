@@ -137,6 +137,7 @@ export class Engine {
     this.renderer.toneMappingExposure = remaster ? 1.15 : 1.0;
     this.renderer.shadowMap.enabled = remaster;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.postProcess.setRemaster(remaster);
     this.eventBus.emit('engine:qualityTier', { remaster });
   }
 

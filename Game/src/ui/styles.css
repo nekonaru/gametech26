@@ -637,6 +637,8 @@ input[type="checkbox"].ui-checkbox {
   background: var(--clr-accent);
   transition: width var(--motion-quick) var(--ease-enter);
 }
+.detection-fill.detected-mid { background: #ff7a3c; }
+.detection-fill.detected-high { background: var(--clr-danger); }
 .detection.hidden-state .detection-fill { background: var(--clr-success); }
 .detection-hidden { color: var(--clr-success); }
 .interaction-prompt {
