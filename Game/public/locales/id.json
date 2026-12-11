@@ -199,6 +199,7 @@
     "autoPlayOn": "P • Auto-play: AKTIF",
     "autoPlayOff": "P • Auto-play: MATI",
     "history": "Riwayat Dialog",
+    "searchHistory": "Cari riwayat...",
     "choicePrefix": "Pilihan: ",
     "willBeRemembered": "Ini akan diingat..."
   },
@@ -340,6 +341,7 @@
     "ending": "Ending",
     "unlocked": "Ending terbuka: ",
     "locked": "Belum terbuka",
+    "filterAll": "Semua",
     "gallery": "Galeri Ending",
     "replay": "Main Ulang",
     "chapterSelect": "Pilih Babak",

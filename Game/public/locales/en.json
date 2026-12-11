@@ -200,6 +200,7 @@
     "autoPlayOn": "P • Auto-play: ON",
     "autoPlayOff": "P • Auto-play: OFF",
     "history": "Dialog History",
+    "searchHistory": "Search history...",
     "choicePrefix": "Choice: ",
     "willBeRemembered": "This will be remembered..."
   },
@@ -341,6 +342,7 @@
     "ending": "Ending",
     "unlocked": "Ending unlocked: ",
     "locked": "Locked",
+    "filterAll": "All",
     "gallery": "Ending Gallery",
     "replay": "Replay",
     "chapterSelect": "Chapter Select",

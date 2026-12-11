@@ -111,6 +111,16 @@ body > .hud {
 .mirror-glyph { display: inline-block; transition: transform var(--motion-base) var(--ease-enter); }
 .mirror-tile.aligned { border-color: var(--clr-success); color: var(--clr-success); }
 
+.history-search {
+  width: 100%;
+  margin-bottom: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  color: var(--clr-fg);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--clr-border);
+  font-family: var(--font);
+}
+
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -127,6 +127,7 @@ export class DialogScreen implements UIElement {
         </div>
         <div class="dialog-history hidden" id="dialog-history">
           <h3 data-i18n="dialog.history"></h3>
+          <input id="history-search" class="history-search" type="search" data-i18n-placeholder="dialog.searchHistory" placeholder="Cari riwayat..." />
           <div class="history-list" id="history-list"></div>
           <button class="ui-btn" id="history-close" data-i18n="ui.close"></button>
         </div>
@@ -140,6 +141,8 @@ export class DialogScreen implements UIElement {
       const key = el.getAttribute('data-i18n');
       if (key) el.textContent = t(key);
     });
+    const search = this.element.querySelector<HTMLInputElement>('#history-search');
+    if (search) search.placeholder = t('dialog.searchHistory');
   }
 
   private updateSettings(): void {
@@ -209,6 +212,10 @@ export class DialogScreen implements UIElement {
 
     historyBtn?.addEventListener('click', () => this.toggleHistory(), { signal });
     historyClose?.addEventListener('click', () => this.toggleHistory(), { signal });
+    this.element.querySelector<HTMLInputElement>('#history-search')?.addEventListener('input', (e) => {
+      this.historyQuery = (e.target as HTMLInputElement).value;
+      this.renderHistory();
+    }, { signal });
     container?.addEventListener('click', () => this.onContainerClick(), { signal });
 
     document.addEventListener('keydown', this.handleKeyDown, { signal });
@@ -291,11 +298,17 @@ export class DialogScreen implements UIElement {
     }
   }
 
+  private historyQuery = '';
+
   private renderHistory(): void {
     const list = this.element.querySelector('#history-list') as HTMLElement;
     if (!list) return;
 
-    list.innerHTML = this.history.map(entry => `
+    const q = this.historyQuery.trim().toLowerCase();
+    const visible = q
+      ? this.history.filter(entry => `${entry.speaker} ${entry.text}`.toLowerCase().includes(q))
+      : this.history;
+    list.innerHTML = visible.map(entry => `
       <div class="history-entry">
         <span class="history-speaker">${entry.speaker}:</span>
         <span class="history-text">${entry.text}</span>
