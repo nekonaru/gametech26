@@ -5,43 +5,160 @@
   "pov": "raka",
   "scene": "kedai_kopi",
   "scenes": {
-    "kedai_kopi": { "spawn": [0, 0, 0], "yaw": 0, "label": "b27.tempat.kedai", "lighting": "pagi_desa" }
+    "kedai_kopi": {
+      "spawn": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "label": "b27.tempat.kedai",
+      "lighting": "pagi_desa"
+    }
   },
   "onEnter": [
-    { "op": "phoneMessage", "from": "Dimas", "text": "b27.msg.1" },
-    { "op": "objective", "id": "kata", "text": "b27.obj.kata" },
-    { "op": "checkpoint", "id": "b27" }
+    {
+      "op": "setLighting",
+      "preset": "pagi_desa",
+      "transition": 1.5
+    },
+    {
+      "op": "phoneMessage",
+      "from": "Dimas",
+      "text": "b27.msg.1"
+    },
+    {
+      "op": "objective",
+      "id": "kata",
+      "text": "b27.obj.kata"
+    },
+    {
+      "op": "checkpoint",
+      "id": "b27"
+    }
   ],
   "interactables": [
-    { "id": "ponsel_lama", "prompt": "ui.interact", "position": [-2, 0, -3], "onUse": [
-      { "op": "startPuzzle", "id": "p11", "config": {
-        "type": "cipher",
-        "title": "b27.puzzle.title",
-        "description": "b27.puzzle.desc",
-        "data": { "word": "ASAP", "hints": ["b27.puzzle.hint"] },
-        "onSolve": [{ "op": "objective", "id": "arsip", "text": "b27.obj.arsip" }],
-        "onSkip": [{ "op": "objective", "id": "arsip", "text": "b27.obj.arsip" }],
-        "onHelp": [{ "op": "setEcho", "key": "help_p11", "value": true }]
-      } }
-    ] },
-    { "id": "arsip_kedai", "prompt": "ui.read", "position": [1.5, 0, -4], "onUse": [
-      { "op": "dialog", "node": "b27.arsip" }
-    ] },
-    { "id": "pintu_kedai", "prompt": "ui.interact", "position": [0, 0, -6], "once": true, "goalFor": ["arsip"], "onUse": [
-      { "op": "dialog", "node": "b27.pintu" }
-    ] }
+    {
+      "id": "ponsel_lama",
+      "prompt": "ui.interact",
+      "position": [
+        -2,
+        0,
+        -3
+      ],
+      "onUse": [
+        {
+          "op": "startPuzzle",
+          "id": "p11",
+          "config": {
+            "type": "cipher",
+            "title": "b27.puzzle.title",
+            "description": "b27.puzzle.desc",
+            "data": {
+              "word": "ASAP",
+              "hints": [
+                "b27.puzzle.hint"
+              ]
+            },
+            "onSolve": [
+              {
+                "op": "objective",
+                "id": "arsip",
+                "text": "b27.obj.arsip"
+              }
+            ],
+            "onSkip": [
+              {
+                "op": "objective",
+                "id": "arsip",
+                "text": "b27.obj.arsip"
+              }
+            ],
+            "onHelp": [
+              {
+                "op": "setEcho",
+                "key": "help_p11",
+                "value": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsip_kedai",
+      "prompt": "ui.read",
+      "position": [
+        1.5,
+        0,
+        -4
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b27.arsip"
+        }
+      ]
+    },
+    {
+      "id": "pintu_kedai",
+      "prompt": "ui.interact",
+      "position": [
+        0,
+        0,
+        -6
+      ],
+      "once": true,
+      "goalFor": [
+        "arsip"
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b27.pintu"
+        }
+      ]
+    }
   ],
   "dialogs": {
     "b27.arsip": [
-      { "speaker": "Raka", "text": "b27.arsip.1" },
-      { "speaker": "Raka", "text": "b27.arsip.2" }
+      {
+        "speaker": "Raka",
+        "text": "b27.arsip.1"
+      },
+      {
+        "speaker": "Raka",
+        "text": "b27.arsip.2"
+      }
     ],
     "b27.pintu": [
-      { "speaker": "Raka", "text": "b27.pintu.1" },
-      { "speaker": "Raka", "text": "b27.pintu.2", "choices": [
-        { "text": "b27.pintu.cA", "onSelect": [{ "op": "ending", "id": "ending_18" }] },
-        { "text": "b27.pintu.cB", "onSelect": [{ "op": "chapterEnd" }] }
-      ] }
+      {
+        "speaker": "Raka",
+        "text": "b27.pintu.1"
+      },
+      {
+        "speaker": "Raka",
+        "text": "b27.pintu.2",
+        "choices": [
+          {
+            "text": "b27.pintu.cA",
+            "onSelect": [
+              {
+                "op": "ending",
+                "id": "ending_18"
+              }
+            ]
+          },
+          {
+            "text": "b27.pintu.cB",
+            "onSelect": [
+              {
+                "op": "chapterEnd"
+              }
+            ]
+          }
+        ]
+      }
     ]
   }
 }

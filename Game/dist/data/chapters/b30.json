@@ -5,33 +5,102 @@
   "pov": "dimas",
   "scene": "jalan_desa",
   "scenes": {
-    "jalan_desa": { "spawn": [0, 0, 0], "yaw": 0, "label": "b30.tempat.jalan", "lighting": "pagi_desa" }
+    "jalan_desa": {
+      "spawn": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "label": "b30.tempat.jalan",
+      "lighting": "pagi_desa"
+    }
   },
   "onEnter": [
-    { "op": "objective", "id": "fajar", "text": "b30.obj.fajar" },
-    { "op": "dialog", "node": "b30.pembuka" }
+    {
+      "op": "setLighting",
+      "preset": "pagi_desa",
+      "transition": 1.5
+    },
+    {
+      "op": "objective",
+      "id": "fajar",
+      "text": "b30.obj.fajar"
+    },
+    {
+      "op": "dialog",
+      "node": "b30.pembuka"
+    }
   ],
   "interactables": [
-    { "id": "gerbang_fajar", "prompt": "ui.examine", "position": [0, 0, -4], "onUse": [
-      { "op": "dialog", "node": "b30.gerbang" }
-    ] },
-    { "id": "jalan_pulang", "prompt": "ui.interact", "position": [0, 0, -9], "once": true, "goalFor": ["fajar"], "onUse": [
-      { "op": "dialog", "node": "b30.pulang" },
-      { "op": "chapterEnd" }
-    ] }
+    {
+      "id": "gerbang_fajar",
+      "prompt": "ui.examine",
+      "position": [
+        0,
+        0,
+        -4
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b30.gerbang"
+        }
+      ]
+    },
+    {
+      "id": "jalan_pulang",
+      "prompt": "ui.interact",
+      "position": [
+        0,
+        0,
+        -9
+      ],
+      "once": true,
+      "goalFor": [
+        "fajar"
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b30.pulang"
+        },
+        {
+          "op": "chapterEnd"
+        }
+      ]
+    }
   ],
   "dialogs": {
     "b30.pembuka": [
-      { "speaker": "Dimas", "text": "b30.pembuka.1" },
-      { "speaker": "Dimas", "text": "b30.pembuka.2" }
+      {
+        "speaker": "Dimas",
+        "text": "b30.pembuka.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b30.pembuka.2"
+      }
     ],
     "b30.gerbang": [
-      { "speaker": "Dimas", "text": "b30.gerbang.1" },
-      { "speaker": "Dimas", "text": "b30.gerbang.2" }
+      {
+        "speaker": "Dimas",
+        "text": "b30.gerbang.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b30.gerbang.2"
+      }
     ],
     "b30.pulang": [
-      { "speaker": "Dimas", "text": "b30.pulang.1" },
-      { "speaker": "Dimas", "text": "b30.pulang.2" }
+      {
+        "speaker": "Dimas",
+        "text": "b30.pulang.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b30.pulang.2"
+      }
     ]
   }
 }
