@@ -9,6 +9,7 @@
     "exit": "Keluar",
     "mainMenu": "Kembali ke Menu Utama",
     "gallery": "Galeri Ending",
+    "credits": "Kredit",
     "language": "Bahasa"
   },
   "settings": {
@@ -37,6 +38,9 @@
     "maxFps": "Maks FPS",
     "quality": "Kualitas Render",
     "adaptiveQuality": "Kualitas Adaptif (FPS)",
+    "padInteract": "Gamepad: Interaksi",
+    "padRun": "Gamepad: Lari",
+    "padPause": "Gamepad: Jeda",
     "qualityClassic": "PS1 Klasik",
     "qualityRemaster": "Remaster Tajam",
     "masterVolume": "Volume Master",
@@ -436,5 +440,13 @@
     "rudiBalai": "Rudi terlihat di balai desa pagi ini.",
     "rudiKedai": "Rudi biasanya di kedai kopi menjelang siang.",
     "makyahWarung": "Mak Yah ada di warungnya."
+  },
+  "credits": {
+    "title": "Kredit",
+    "teamTitle": "Tim",
+    "team": "Asap yang Tak Padam dibuat oleh BD Games: cerita, kode, dan desain. Semua teks tersedia dalam Bahasa Indonesia dan English.",
+    "assetsTitle": "Aset Berlisensi Terbuka",
+    "assets": "Karakter patrol oleh KayKit (CC0). Tekstur kayu oleh Poly Haven (CC0). Audio rekaman oleh Mixkit. Detail lengkap ada di docs ASSET_SOURCES pada repositori.",
+    "thanks": "Terima kasih kepada semua pemain yang menyelesaikan cerita sampai akhir."
   }
 }

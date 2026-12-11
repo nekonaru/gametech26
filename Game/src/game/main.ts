@@ -25,6 +25,7 @@ import { CraftingDirector } from './crafting.js';
 import { loadEchoes, EchoEntry } from './echo.js';
 import { loadSchedules, isWithinHours, ScheduleEntry } from './schedule.js';
 import { QteScreen } from '../ui/qte.js';
+import { CreditsScreen } from '../ui/credits.js';
 import { ambienceDirector } from './ambience.js';
 import { endingManager } from './endings.js';
 import { BootScreen, LanguageSelectScreen } from '../ui/boot.js';
@@ -103,6 +104,7 @@ export class Game {
    */
   private dialogFaceTarget: THREE.Vector3 | null = null;
   private galleryScreen: GalleryScreen | null = null;
+  private creditsScreen: CreditsScreen | null = null;
   private chapterSelect: ChapterSelectScreen | null = null;
   private puzzleScreen: PuzzleScreen | null = null;
   private qteScreen: QteScreen | null = null;
@@ -224,7 +226,8 @@ export class Game {
       onChapters: () => this.showChapterSelect(),
       onSettings: () => this.showSettings(),
       onExit: () => this.exitGame(),
-      onGallery: () => this.showGallery()
+      onGallery: () => this.showGallery(),
+      onCredits: () => this.showScreen(this.creditsScreen!)
     });
 
     this.settingsScreen = new SettingsScreen(() => this.hideSettings());
@@ -259,6 +262,7 @@ export class Game {
     this.phoneScreen = new PhoneScreen(() => this.hidePhone());
     this.dialogScreen = new DialogScreen(() => this.hideDialog());
     this.galleryScreen = new GalleryScreen(() => this.hideGallery());
+    this.creditsScreen = new CreditsScreen(() => this.returnFromOverlay());
     this.chapterSelect = new ChapterSelectScreen(
       () => this.hideChapterSelect(),
       (chapterId) => this.selectChapter(chapterId)
@@ -2970,6 +2974,7 @@ export class Game {
     this.phoneScreen?.hide();
     this.dialogScreen?.hide();
     this.galleryScreen?.hide();
+    this.creditsScreen?.hide();
     this.chapterSelect?.hide();
     this.puzzleScreen?.hide();
     this.endingScreen?.hide();

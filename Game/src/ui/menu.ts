@@ -14,6 +14,7 @@ export class MainMenuScreen implements UIElement {
     onSettings: () => void;
     onExit: () => void;
     onGallery: () => void;
+    onCredits: () => void;
     onNewGamePlus: () => void;
   };
 
@@ -43,6 +44,7 @@ export class MainMenuScreen implements UIElement {
           <button id="menu-load" class="ui-btn menu-item" data-i18n="menu.load"></button>
           <button id="menu-chapters" class="ui-btn menu-item" data-i18n="ending.chapterSelect"></button>
           <button id="menu-gallery" class="ui-btn menu-item" data-i18n="menu.gallery"></button>
+          <button id="menu-credits" class="ui-btn menu-item" data-i18n="menu.credits"></button>
           <button id="menu-settings" class="ui-btn menu-item" data-i18n="menu.settings"></button>
           <button id="menu-exit" class="ui-btn menu-item danger" data-i18n="menu.exit"></button>
         </nav>
@@ -249,6 +251,7 @@ export class MainMenuScreen implements UIElement {
     const loadBtn = this.element.querySelector('#menu-load');
     const chaptersBtn = this.element.querySelector('#menu-chapters');
     const galleryBtn = this.element.querySelector('#menu-gallery');
+    const creditsBtn = this.element.querySelector('#menu-credits');
     const settingsBtn = this.element.querySelector('#menu-settings');
     const exitBtn = this.element.querySelector('#menu-exit');
     const langIdBtn = this.element.querySelector('#lang-id');
@@ -260,6 +263,7 @@ export class MainMenuScreen implements UIElement {
     loadBtn?.addEventListener('click', this.callbacks.onLoad);
     chaptersBtn?.addEventListener('click', this.callbacks.onChapters);
     galleryBtn?.addEventListener('click', this.callbacks.onGallery);
+    creditsBtn?.addEventListener('click', this.callbacks.onCredits);
     settingsBtn?.addEventListener('click', this.callbacks.onSettings);
     exitBtn?.addEventListener('click', this.callbacks.onExit);
     langIdBtn?.addEventListener('click', this.onLangId);
@@ -273,6 +277,7 @@ export class MainMenuScreen implements UIElement {
     const loadBtn = this.element.querySelector('#menu-load');
     const chaptersBtn = this.element.querySelector('#menu-chapters');
     const galleryBtn = this.element.querySelector('#menu-gallery');
+    const creditsBtn = this.element.querySelector('#menu-credits');
     const settingsBtn = this.element.querySelector('#menu-settings');
     const exitBtn = this.element.querySelector('#menu-exit');
     const langIdBtn = this.element.querySelector('#lang-id');
@@ -284,6 +289,7 @@ export class MainMenuScreen implements UIElement {
     loadBtn?.removeEventListener('click', this.callbacks.onLoad);
     chaptersBtn?.removeEventListener('click', this.callbacks.onChapters);
     galleryBtn?.removeEventListener('click', this.callbacks.onGallery);
+    creditsBtn?.removeEventListener('click', this.callbacks.onCredits);
     settingsBtn?.removeEventListener('click', this.callbacks.onSettings);
     exitBtn?.removeEventListener('click', this.callbacks.onExit);
     langIdBtn?.removeEventListener('click', this.onLangId);

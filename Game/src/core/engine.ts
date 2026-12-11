@@ -175,6 +175,7 @@ export class Engine {
     // Berlaku langsung, tanpa reload: mode lari dan pengait tombol yang diubah
     // di layar Pengaturan harus dipakai frame berikutnya juga.
     this.input.setRunToggle(controls.runToggle);
+    this.input.setGamepadBindings(controls.gamepadBindings);
     this.input.rebind(controls.keyBindings);
     this.input.setJoystickSize(controls.joystickSize);
     this.input.setJoystickSide(controls.joystickPosition);

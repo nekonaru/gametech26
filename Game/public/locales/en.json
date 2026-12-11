@@ -9,6 +9,7 @@
     "exit": "Exit",
     "mainMenu": "Back to Main Menu",
     "gallery": "Ending Gallery",
+    "credits": "Credits",
     "language": "Language"
   },
   "settings": {
@@ -37,6 +38,9 @@
     "maxFps": "Max FPS",
     "quality": "Render Quality",
     "adaptiveQuality": "Adaptive Quality (FPS)",
+    "padInteract": "Gamepad: Interact",
+    "padRun": "Gamepad: Run",
+    "padPause": "Gamepad: Pause",
     "qualityClassic": "Classic PS1",
     "qualityRemaster": "Sharp Remaster",
     "masterVolume": "Master Volume",
@@ -437,5 +441,13 @@
     "rudiBalai": "Rudi is seen at the village hall this morning.",
     "rudiKedai": "Rudi is usually at the coffee shop near noon.",
     "makyahWarung": "Mak Yah is at her stall."
+  },
+  "credits": {
+    "title": "Credits",
+    "teamTitle": "Team",
+    "team": "Asap yang Tak Padam is made by BD Games: story, code, and design. All text is available in Indonesian and English.",
+    "assetsTitle": "Open Licensed Assets",
+    "assets": "Patrol character by KayKit (CC0). Wood textures by Poly Haven (CC0). Recorded audio by Mixkit. Full details are in ASSET_SOURCES docs in the repository.",
+    "thanks": "Thank you to every player who finishes the story."
   }
 }

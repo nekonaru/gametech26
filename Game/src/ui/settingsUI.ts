@@ -317,6 +317,18 @@ export class SettingsScreen implements UIElement {
         <label data-i18n="settings.showKeyHints"></label>
         <div class="setting-control"></div>
       </div>
+      <div class="setting-group">
+        <label data-i18n="settings.padInteract"></label>
+        <div class="setting-control"></div>
+      </div>
+      <div class="setting-group">
+        <label data-i18n="settings.padRun"></label>
+        <div class="setting-control"></div>
+      </div>
+      <div class="setting-group">
+        <label data-i18n="settings.padPause"></label>
+        <div class="setting-control"></div>
+      </div>
       <div class="setting-group key-bindings">
         <label data-i18n="settings.keyBindings"></label>
         <div class="setting-control"></div>
@@ -349,7 +361,21 @@ export class SettingsScreen implements UIElement {
     const keyHintsCheck = createCheckbox(controls.showKeyHints, (v) => settingsManager.update('controls', { showKeyHints: v }));
     groups[6].querySelector('.setting-control')!.appendChild(keyHintsCheck);
 
-    const keyContainer = groups[7].querySelector('.setting-control')!;
+    const padOptions = Array.from({ length: 10 }, (_, i) => ({ value: String(i), text: String(i) }));
+    const padSelect = (action: 'interact' | 'run' | 'pause', groupIndex: number): void => {
+      const current = controls.gamepadBindings?.[action] ?? { interact: 0, run: 7, pause: 9 }[action];
+      const select = createSelect(padOptions, String(current), (v) => {
+        settingsManager.update('controls', {
+          gamepadBindings: { ...controls.gamepadBindings, [action]: parseInt(v, 10) }
+        });
+      });
+      groups[groupIndex].querySelector('.setting-control')!.appendChild(select);
+    };
+    padSelect('interact', 7);
+    padSelect('run', 8);
+    padSelect('pause', 9);
+
+    const keyContainer = groups[10].querySelector('.setting-control')!;
     // Tombol per aksi disimpan supaya saat tabrakan kunci (dua aksi sama)
     // baris lain ikut diperbarui, bukan menampilkan kunci yang sudah berpindah.
     const keyButtons = new Map<string, HTMLButtonElement>();

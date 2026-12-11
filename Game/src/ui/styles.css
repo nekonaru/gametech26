@@ -111,6 +111,11 @@ body > .hud {
 .mirror-glyph { display: inline-block; transition: transform var(--motion-base) var(--ease-enter); }
 .mirror-tile.aligned { border-color: var(--clr-success); color: var(--clr-success); }
 
+.credits-container { max-width: 640px; margin: 0 auto; padding: var(--space-6); }
+.credits-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); }
+.credits-section { margin-bottom: var(--space-6); line-height: 1.6; }
+.credits-section h3 { margin-bottom: var(--space-2); color: var(--clr-accent); }
+
 .history-search {
   width: 100%;
   margin-bottom: var(--space-2);
