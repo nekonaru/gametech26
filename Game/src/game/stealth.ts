@@ -38,6 +38,7 @@ interface ActivePatrol {
   walkAction: THREE.AnimationAction | null;
   moving: boolean;
   yaw: number;
+  cone: THREE.Mesh | null;
 }
 
 export interface StealthContext {
@@ -64,6 +65,10 @@ export class StealthDirector {
   private characterClips: THREE.AnimationClip[] = [];
   private characterLoading: Promise<void> | null = null;
   private noise: { x: number; z: number; radius: number; until: number } | null = null;
+  private rings = new Map<string, THREE.Mesh>();
+  private warned = false;
+  private readonly coneAmber = new THREE.Color(0xffb35c);
+  private readonly coneRed = new THREE.Color(0xd63a2a);
 
   private readonly geometry = new THREE.CapsuleGeometry(0.3, 1, 4, 6);
   private readonly material = new THREE.MeshBasicMaterial({
@@ -91,10 +96,20 @@ export class StealthDirector {
     const first = route.points[0] ?? [0, 0];
     mesh.position.set(first[0], 0.7, first[1]);
     parent.add(mesh);
+    // Kerucut pandang di tanah: sektor lingkaran diputar datar lalu diputar
+    // agar pusat sektor menunjuk -Z lokal (arah hadap model).
+    const coneGeo = new THREE.CircleGeometry(route.viewDistance ?? 6, 20, -0.62, 1.24);
+    coneGeo.rotateX(-Math.PI / 2);
+    coneGeo.rotateY(Math.PI / 2);
+    const cone = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({
+      color: 0xffb35c, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide
+    }));
+    cone.position.y = -0.62;
+    mesh.add(cone);
     const patrol: ActivePatrol = {
       id, mesh, route, index: 0, waitUntil: 0,
       isFallback: true, mixer: null, idleAction: null, walkAction: null,
-      moving: false, yaw: 0
+      moving: false, yaw: 0, cone
     };
     this.active.set(id, patrol);
     // Muat karakter sekali dan tukar mesh kapsul begitu siap. Tanpa ini
@@ -134,6 +149,11 @@ export class StealthDirector {
       if (mesh.isMesh) mesh.frustumCulled = false;
     });
     parent.add(clone);
+    if (patrol.cone) {
+      patrol.cone.removeFromParent();
+      patrol.cone.position.y = 0.08;
+      clone.add(patrol.cone);
+    }
     patrol.mesh.removeFromParent();
     patrol.mesh = clone;
     patrol.isFallback = false;
@@ -168,12 +188,19 @@ export class StealthDirector {
     const patrol = this.active.get(id);
     if (!patrol) return;
     patrol.mixer?.stopAllAction();
+    if (patrol.cone) {
+      patrol.cone.geometry.dispose();
+      (patrol.cone.material as THREE.Material).dispose();
+      patrol.cone = null;
+    }
     patrol.mesh.removeFromParent();
     this.active.delete(id);
   }
 
   stopAll(): void {
     for (const id of Array.from(this.active.keys())) this.stopPatrol(id);
+    this.rings.clear();
+    this.warned = false;
     this.detection = 0;
     this.alerted = false;
     gameState.setVariable('deteksi', 0);
@@ -182,6 +209,26 @@ export class StealthDirector {
   setHideZone(id: string, enabled: boolean): void {
     const zone = this.hideZones.find(z => z.id === id);
     if (zone) zone.enabled = enabled;
+    const ring = this.rings.get(id);
+    if (ring) ring.visible = enabled;
+  }
+
+  /** Pasang cincin penanda zona sembunyi scene ini ke grup scene yang baru. */
+  attach(parent: THREE.Object3D, sceneId: string): void {
+    this.rings.clear();
+    for (const zone of this.hideZones) {
+      if (zone.scene !== sceneId) continue;
+      const radius = zone.radius ?? 1.2;
+      const geo = new THREE.RingGeometry(radius * 0.82, radius, 40);
+      geo.rotateX(-Math.PI / 2);
+      const ring = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+        color: 0xffb35c, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide
+      }));
+      ring.position.set(zone.position[0], zone.position[1] + 0.04, zone.position[2]);
+      ring.visible = zone.enabled;
+      parent.add(ring);
+      this.rings.set(zone.id, ring);
+    }
   }
 
   update(deltaTime: number, ctx: StealthContext): void {
@@ -225,6 +272,11 @@ export class StealthDirector {
       }
       this.setPatrolMoving(patrol, moved);
       patrol.mixer?.update(deltaTime);
+      if (patrol.cone) {
+        const mat = patrol.cone.material as THREE.MeshBasicMaterial;
+        mat.color.copy(this.coneAmber).lerp(this.coneRed, this.detection);
+        mat.opacity = 0.08 + this.detection * 0.14;
+      }
 
       const distance = Math.hypot(
         ctx.playerPosition.x - patrol.mesh.position.x,
@@ -255,11 +307,22 @@ export class StealthDirector {
     gameState.setVariable('deteksi', this.detection);
     gameState.setVariable('tersembunyi', this.hidden);
 
+    this.rings.forEach(ring => {
+      const mat = ring.material as THREE.MeshBasicMaterial;
+      mat.opacity = this.hidden ? 0.55 : 0.28 + Math.sin(now * 0.005) * 0.08;
+    });
+
+    if (this.detection >= 0.5 && !this.warned) {
+      this.warned = true;
+      eventBus.emit('stealth:warned', {});
+    }
+
     if (this.detection >= 0.8 && !this.alerted) {
       this.alerted = true;
       eventBus.emit('stealth:spotted', {});
     } else if (this.detection <= 0.3 && this.alerted) {
       this.alerted = false;
+      this.warned = false;
       eventBus.emit('stealth:lost', {});
     }
   }

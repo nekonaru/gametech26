@@ -102,6 +102,8 @@ export class FPSController {
   private headBobFrequency = 8;
   /** Fase "napas diam" saat berdiri; reset saat berjalan. */
   private breathTimer = 0;
+  /** Kedalaman hentakan pendaratan yang meluruh ke nol, dalam meter. */
+  private landDip = 0;
   /**
    * Animasi pandangan sinematik (bangun dari kasur, merebah saat tidur,
    * menghadap lawan bicara). Maju lewat `updateView` yang dipanggil tiap
@@ -332,7 +334,10 @@ export class FPSController {
         const impact = Math.min(1, this.fallPeak / 16);
         this.fallPeak = 0;
         this.strideAccumulator = 0;
-        if (impact > 0.1) this.landingCb?.(impact);
+        if (impact > 0.1) {
+          this.landingCb?.(impact);
+          this.landDip = Math.min(0.16, impact * 0.16);
+        }
       }
       this.wasGrounded = true;
 
@@ -730,6 +735,22 @@ export class FPSController {
       this.breathTimer += deltaTime;
       const breathY = grounded ? Math.sin(this.breathTimer * 1.35) * 0.009 : 0;
       this.camera.position.y = THREE.MathUtils.lerp(this.camera.position.y, breathY, 4 * deltaTime);
+    }
+    // Hentakan pendaratan: turun sesaat lalu kembali ke nol secara eksponensial.
+    this.camera.position.y -= this.landDip;
+    this.landDip *= Math.exp(-6 * deltaTime);
+    if (this.landDip < 0.001) this.landDip = 0;
+    // Kick FOV kecil saat berlari memberi rasa kecepatan tanpa mengubah
+    // setelan pemain: targetnya selalu dihitung dari FOV Pengaturan.
+    const movingNow = Math.abs(this.velocity.x) > 0.1 || Math.abs(this.velocity.z) > 0.1;
+    const targetFov = this.settings.get('graphics').fov + (movingNow && grounded && this.isRunning && !this.viewAnim ? 4 : 0);
+    const nextFov = THREE.MathUtils.lerp(this.camera.fov, targetFov, 1 - Math.exp(-8 * deltaTime));
+    if (Math.abs(nextFov - this.camera.fov) > 0.01) {
+      this.camera.fov = nextFov;
+      this.camera.updateProjectionMatrix();
+    } else if (this.camera.fov !== targetFov) {
+      this.camera.fov = targetFov;
+      this.camera.updateProjectionMatrix();
     }
   }
 

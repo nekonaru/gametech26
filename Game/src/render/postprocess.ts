@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { SettingsManager } from '../core/settings.js';
 import { setVertexJitterAmount } from './snap.js';
 
@@ -179,6 +181,8 @@ export class PostProcessManager {
   private ditherPass: ShaderPass;
   private vignettePass: ShaderPass;
   private brightnessPass: ShaderPass;
+  private smaaPass: SMAAPass;
+  private outputPass: OutputPass;
   private internalWidth = 1280;
   private internalHeight = 720;
   private canvasWidth = 0;
@@ -219,7 +223,16 @@ export class PostProcessManager {
     this.brightnessPass = new ShaderPass(brightnessShader);
     this.composer.addPass(this.brightnessPass);
 
+    // SMAA + OutputPass hanya untuk Remaster: tone mapping ACES dan koreksi
+    // ruang warna dilakukan OutputPass dari setelan renderer. Mode Klasik
+    // melewatkan keduanya sehingga citra PS1 dan regresi visual tidak berubah.
+    this.smaaPass = new SMAAPass(this.internalWidth, this.internalHeight);
+    this.composer.addPass(this.smaaPass);
+    this.outputPass = new OutputPass();
+    this.composer.addPass(this.outputPass);
+
     this.applySettings();
+    this.setRemaster(this.settings.get('graphics').quality === 'remaster');
   }
 
   private applySettings(): void {
@@ -321,6 +334,12 @@ export class PostProcessManager {
 
   setBrightness(value: number): void {
     this.brightnessPass.uniforms.uBrightness.value = value;
+  }
+
+  /** Aktifkan rantai Remaster (SMAA + OutputPass). Klasik melewatkannya. */
+  setRemaster(enabled: boolean): void {
+    this.smaaPass.enabled = enabled;
+    this.outputPass.enabled = enabled;
   }
 
   setScene(scene: THREE.Scene): void {

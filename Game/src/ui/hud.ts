@@ -558,7 +558,11 @@ export class HUD implements UIElement {
     const relevant = clamped > 0.01 || hidden;
     meter.classList.toggle('hidden', !relevant);
     meter.classList.toggle('hidden-state', hidden);
-    if (this.detectionFill) this.detectionFill.style.width = `${Math.round(clamped * 100)}%`;
+    if (this.detectionFill) {
+      this.detectionFill.style.width = `${Math.round(clamped * 100)}%`;
+      this.detectionFill.classList.toggle('detected-mid', clamped >= 0.4 && clamped < 0.8);
+      this.detectionFill.classList.toggle('detected-high', clamped >= 0.8);
+    }
     if (this.detectionHidden) this.detectionHidden.classList.toggle('hidden', !hidden);
   }
 
