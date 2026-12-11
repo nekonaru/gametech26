@@ -11,6 +11,8 @@ export interface GraphicsSettings {
   fov: number;
   brightness: number;
   maxFps: 30 | 60 | 0;
+  /** Tingkat kualitas renderer. classic = PS1 bawaan, remaster = tajam. */
+  quality: 'classic' | 'remaster';
   /**
    * Versi gaya render yang tersimpan di localStorage. Dinaikkan bila tampilan
    * berubah mendasar supaya setelan lama (mis. resolusi 360p) bisa dimigrasi
@@ -97,6 +99,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
     fov: 75,
     brightness: 1.0,
     maxFps: 60,
+    quality: 'classic',
     styleVersion: GRAPHICS_STYLE_VERSION
   },
   audio: {
@@ -323,6 +326,10 @@ export class SettingsManager {
     }
     if (settings.language !== 'id' && settings.language !== 'en') {
       settings.language = DEFAULT_SETTINGS.language;
+    }
+    const gfx = settings.graphics as GraphicsSettings | undefined;
+    if (gfx && gfx.quality !== 'classic' && gfx.quality !== 'remaster') {
+      gfx.quality = DEFAULT_SETTINGS.graphics.quality;
     }
   }
 

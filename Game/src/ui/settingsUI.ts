@@ -159,6 +159,10 @@ export class SettingsScreen implements UIElement {
         <label data-i18n="settings.maxFps"></label>
         <div class="setting-control"></div>
       </div>
+      <div class="setting-group">
+        <label data-i18n="settings.quality"></label>
+        <div class="setting-control"></div>
+      </div>
     `;
 
     const groups = panel.querySelectorAll<HTMLElement>('.setting-group');
@@ -213,6 +217,13 @@ export class SettingsScreen implements UIElement {
       (v) => settingsManager.updateGraphics({ maxFps: parseInt(v) as any })
     );
     groups[10].querySelector('.setting-control')!.appendChild(fpsSelect);
+
+    const qualitySelect = createSelect(
+      [{value: 'classic', text: t('settings.qualityClassic')}, {value: 'remaster', text: t('settings.qualityRemaster')}],
+      gfx.quality ?? 'classic',
+      (v) => settingsManager.updateGraphics({ quality: v as 'classic' | 'remaster' })
+    );
+    groups[11].querySelector('.setting-control')!.appendChild(qualitySelect);
   }
 
   private renderAudioTab(): void {

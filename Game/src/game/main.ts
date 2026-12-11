@@ -189,6 +189,11 @@ export class Game {
     this.flashlight.position.set(0.18, -0.12, 0);
     this.flashlight.target.position.set(0.18, -0.12, -3);
     this.flashlight.visible = false;
+    // Bayangan senter hanya di Remaster supaya mode Klasik tetap ringan dan
+    // deterministik untuk regresi visual.
+    this.flashlight.castShadow = settingsManager.get('graphics').quality === 'remaster';
+    this.flashlight.shadow.mapSize.set(1024, 1024);
+    this.flashlight.shadow.bias = -0.0004;
     this.engine.camera.add(this.flashlight);
     this.engine.camera.add(this.flashlight.target);
 
@@ -405,8 +410,10 @@ export class Game {
       gameState.setEcho(data.id, true);
       this.refreshPhoneEchoes();
     });
-    eventBus.on('engine:contextLost', () => {
-      this.showToast(t('ui.contextLost'), t('ui.contextLostDesc'), 8000);
+    eventBus.on<{ remaster: boolean }>('engine:qualityTier', (data) => {
+      if (this.flashlight) this.flashlight.castShadow = !!data?.remaster;
+    });
+    eventBus.on('engine:contextLost', () => {      this.showToast(t('ui.contextLost'), t('ui.contextLostDesc'), 8000);
     });
     eventBus.on('engine:contextRestored', () => {
       this.showToast(t('ui.contextRestored'), t('ui.contextRestoredDesc'), 4000);
