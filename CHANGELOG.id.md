@@ -1,3 +1,24 @@
+## v5.0.0
+
+Peningkatan visual dengan aset CC0 berlisensi, patrol beranimasi, kualitas Remaster, dan bab cermin baru.
+
+## Fitur baru
+
+- **Patrol beranimasi.** Karakter KayKit dengan klip idle dan jalan menggantikan kapsul patrol, dengan hadap halus dan penyelidikan kebisingan.
+- **Kualitas Remaster.** Tingkat tajam opsional menambah tone mapping ACES dan bayangan senter, Klasik PS1 tetap bawaan.
+- **Bab cermin.** Bab b25 menambah puzzle cermin, op kebisingan dan persepsi, serta ending 16.
+- **Pilot PBR.** Tekstur kayu Poly Haven mempercantik peti di bahu jalan desa.
+
+## Peningkatan
+
+- **Tata kelola aset.** Setiap berkas eksternal tercatat di `asset-ledger.json` berisi lisensi, sumber, dan hash, ditegakkan oleh audit konten.
+- **Gerak lebih halus.** Hadap patrol memakai peredaman bebas framerate dan crossfade animasi.
+
+## Perbaikan bug
+
+- **Label HUD.** Deteksi dan Pengaturan cepat kini menampilkan teks terjemahan, bukan kunci mentah.
+- **Hadap patrol.** Yaw model karakter dikoreksi agar berjalan searah hadapnya.
+
 ## v4.0.0
 
 Pembaruan sistem dengan dua puzzle baru, impor save, Pengaturan cepat, dan pemulihan grafis yang aman.

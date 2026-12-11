@@ -52,15 +52,17 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - `src/render` material PSX, post process 360p dengan dithering, kamera, partikel, pencahayaan, 18 pembangun adegan
 - `src/game` state, script runner op JSON, dialog, interaksi, jurnal, manajer babak, tension, ending, main
 - `src/ui` boot, menu, pengaturan, simpan muat, HUD, jurnal, papan petunjuk, ponsel, dialog, galeri, puzzle, ending, prolog
-- `public/data` data babak (28 file), clue, ending, variabel, item, patrol, resep, echo
+- `public/data` data babak (29 file), clue, ending, variabel, item, patrol, resep, echo, ledger aset
 - `public/locales` terjemahan ID dan EN, termasuk terjemahan per babak
 - `docs/chapter-spec.md` kontrak penulisan babak untuk penulis naskah
 - `tools/` 7 suite audit, auto-play, visual regression, Lighthouse budget
 
 ## Yang sudah selesai
 
-- 28 babak (B1 sampai B24 termasuk B5B, B10ALT, B12B, dan B15-ALT) seluruhnya dibaca dari JSON di `public/data/chapters`
-- 15 ending dan epilog, matriks syarat diuji untuk semua cabang (ending 1 sampai 15)
+- 29 babak (B1 sampai B25 termasuk B5B, B10ALT, B12B, dan B15-ALT) seluruhnya dibaca dari JSON di `public/data/chapters`
+- 16 ending dan epilog, matriks syarat diuji untuk semua cabang (ending 1 sampai 16)
+- Bab B25 dengan puzzle cermin, op kebisingan yang menarik patrol, dan ending 16
+- Aset eksternal CC0 pertama: karakter KayKit beranimasi untuk patrol dan tekstur PBR Poly Haven, semuanya tercatat di `asset-ledger.json`
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru

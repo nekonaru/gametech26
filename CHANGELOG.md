@@ -1,3 +1,24 @@
+## v5.0.0
+
+A visual upgrade with licensed CC0 assets, animated patrols, a Remaster quality tier, and a new mirror chapter.
+
+## New features
+
+- **Animated patrol.** A KayKit character with idle and walk clips replaces the patrol capsule, with smooth facing and noise investigation.
+- **Remaster quality.** An optional sharp tier adds ACES tone mapping and flashlight shadows while Classic PS1 stays the default.
+- **Mirror chapter.** Chapter b25 adds a mirror alignment puzzle, noise and perception script ops, and ending 16.
+- **PBR pilot.** Poly Haven wood textures dress the roadside crates in village street scenes.
+
+## Improvements
+
+- **Asset governance.** Every external file is tracked in `asset-ledger.json` with license, source, and hash, enforced by the content audit.
+- **Smoother motion.** Patrol facing uses framerate independent damping and animation crossfades.
+
+## Bug fixes
+
+- **HUD labels.** Detection and quick settings now show translated text instead of raw keys.
+- **Patrol facing.** The character model yaw is corrected so it walks toward its facing direction.
+
 ## v4.0.0
 
 A systems update with two new puzzles, save import, quick settings, and safe graphics recovery.
