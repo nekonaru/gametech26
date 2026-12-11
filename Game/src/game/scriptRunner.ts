@@ -641,6 +641,12 @@ export class ScriptRunner {
       case 'setHideZone':
         eventBus.emit('hidezone:set', { id: op.id, enabled: op.enabled !== false });
         break;
+      case 'setNoise':
+        eventBus.emit('stealth:noise', { pos: op.pos, radius: op.radius });
+        break;
+      case 'setPerception':
+        gameState.setVariable('keyakinan', Math.max(0, Math.min(9, Math.round(op.value ?? gameState.getVariable('keyakinan') + (op.delta || 0)))));
+        break;
       case 'craft':
         eventBus.emit('craft:run', { id: op.recipe });
         break;

@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "file": "assets/external/models/kaykit_rogue_hooded.glb",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "author": "Kay Lousberg (KayKit)",
+      "license": "CC0-1.0",
+      "attribution": "",
+      "sha256": "93E6E25213009952276D9CF34F5D96A243767334C66F280DB0433DDFABB91545",
+      "modified": "Disalin apa adanya, dipakai sebagai figur patrol. Animasi Idle dan Walking_A diputar lewat AnimationMixer."
+    },
+    {
+      "file": "assets/external/textures/wood_planks_diff_1k.jpg",
+      "source": "https://polyhaven.com/a/wood_planks",
+      "author": "Poly Haven",
+      "license": "CC0-1.0",
+      "attribution": "",
+      "sha256": "3B0669F683E4BF10F5A55A381CFA9669A7B8DFD921901829DAA3B35ACC2BBDEC",
+      "modified": "Dipakai sebagai albedo peti kayu di scene jalan desa."
+    },
+    {
+      "file": "assets/external/textures/wood_planks_nor_gl_1k.jpg",
+      "source": "https://polyhaven.com/a/wood_planks",
+      "author": "Poly Haven",
+      "license": "CC0-1.0",
+      "attribution": "",
+      "sha256": "D02ABF113E17A8ABE97E1BE3E9D6D88ADD242E8C2291E2200D37AA8C68909F25",
+      "modified": "Dipakai sebagai peta normal peti kayu scene jalan desa."
+    },
+    {
+      "file": "assets/external/textures/wood_planks_rough_1k.jpg",
+      "source": "https://polyhaven.com/a/wood_planks",
+      "author": "Poly Haven",
+      "license": "CC0-1.0",
+      "attribution": "",
+      "sha256": "1B7F115BFA25619B0A2DB554EB1AB88A6FC5EF0B74BA4890611EAE04D00B9829",
+      "modified": "Dipakai sebagai peta roughness peti kayu scene jalan desa."
+    }
+  ]
+}

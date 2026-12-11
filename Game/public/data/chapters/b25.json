@@ -1,0 +1,59 @@
+{
+  "id": "b25",
+  "hari": 7,
+  "jam": "07:00",
+  "pov": "raka",
+  "scene": "kedai_kopi",
+  "scenes": {
+    "kedai_kopi": {
+      "spawn": [0, 0, 0],
+      "yaw": 0,
+      "label": "b25.tempat.kedai",
+      "lighting": "pagi_desa"
+    }
+  },
+  "onEnter": [
+    { "op": "objective", "id": "cermin", "text": "b25.obj.cermin" },
+    { "op": "setNoise", "pos": [0, 0, -4], "radius": 6 },
+    { "op": "checkpoint", "id": "b25" }
+  ],
+  "interactables": [
+    { "id": "cermin_kabur", "prompt": "ui.interact", "position": [-2, 0, -3], "onUse": [
+      { "op": "startPuzzle", "id": "p9", "config": {
+        "type": "mirror",
+        "title": "b25.puzzle.title",
+        "description": "b25.puzzle.desc",
+        "data": {
+          "solution": [45, 90, 45],
+          "initial": [0, 0, 0],
+          "hints": ["b25.puzzle.hint"]
+        },
+        "onSolve": [{ "op": "objective", "id": "bising", "text": "b25.obj.bising" }],
+        "onSkip": [{ "op": "objective", "id": "bising", "text": "b25.obj.bising" }],
+        "onHelp": [{ "op": "setEcho", "key": "help_p9", "value": true }]
+      } }
+    ] },
+    { "id": "radio_bising", "prompt": "ui.examine", "position": [1.5, 0, -4], "onUse": [
+      { "op": "setNoise", "pos": [0, 0, -4], "radius": 7 },
+      { "op": "dialog", "node": "b25.radio" }
+    ] },
+    { "id": "pintu_cermin", "prompt": "ui.interact", "position": [0, 0, -6], "once": true, "goalFor": ["bising"], "onUse": [
+      { "op": "dialog", "node": "b25.pintu" }
+    ] }
+  ],
+  "dialogs": {
+    "b25.radio": [
+      { "speaker": "Raka", "text": "b25.radio.1" },
+      { "speaker": "Raka", "text": "b25.radio.2" }
+    ],
+    "b25.pintu": [
+      { "speaker": "Raka", "text": "b25.pintu.1", "onEnter": [
+        { "op": "setPerception", "value": 1 }
+      ] },
+      { "speaker": "Raka", "text": "b25.pintu.2", "choices": [
+        { "text": "b25.pintu.cA", "onSelect": [{ "op": "ending", "id": "ending_16" }] },
+        { "text": "b25.pintu.cB", "onSelect": [{ "op": "chapterEnd" }] }
+      ] }
+    ]
+  }
+}

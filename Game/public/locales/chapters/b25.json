@@ -1,0 +1,54 @@
+{
+  "id": {
+    "b25": {
+      "tempat": {
+        "kedai": "Kedai Kopi"
+      },
+      "obj": {
+        "cermin": "Sejajarkan cermin sampai berkas mengenai sasaran",
+        "bising": "Lewati pintu cermin"
+      },
+      "puzzle": {
+        "title": "Cermin Retak",
+        "desc": "Tiga cermin di meja belakang memantulkan cahaya pagi. Putar sampai garisnya lurus.",
+        "hint": "Cermin pertama dan terakhir miring 45 derajat, yang tengah tegak."
+      },
+      "radio": {
+        "1": "Radio kedai menyala sendiri. Suaranya membuat patroli di lorong berhenti sejenak.",
+        "2": "Kesempatan itu pendek. Aku harus bergerak sebelum langkahnya kembali."
+      },
+      "pintu": {
+        "1": "Pantulanku di cermin terlambat setengah detik. Aku menatapnya lebih lama dari yang seharusnya.",
+        "2": "Pintu belakang terbuka. Aku bisa pergi sekarang atau tetap tinggal.",
+        "cA": "Pergi lewat pintu cermin",
+        "cB": "Tetap di kedai"
+      }
+    }
+  },
+  "en": {
+    "b25": {
+      "tempat": {
+        "kedai": "Coffee Shop"
+      },
+      "obj": {
+        "cermin": "Align the mirrors until the beam hits the target",
+        "bising": "Pass through the mirror door"
+      },
+      "puzzle": {
+        "title": "Cracked Mirror",
+        "desc": "Three mirrors on the back table reflect the morning light. Turn them until the line is straight.",
+        "hint": "The first and last mirrors tilt 45 degrees, the middle one is upright."
+      },
+      "radio": {
+        "1": "The shop radio turns on by itself. Its sound makes the patrol in the lane pause.",
+        "2": "The chance is short. I have to move before the steps return."
+      },
+      "pintu": {
+        "1": "My reflection in the mirror lags half a second. I stare at it longer than I should.",
+        "2": "The back door is open. I can leave now or stay.",
+        "cA": "Leave through the mirror door",
+        "cB": "Stay in the shop"
+      }
+    }
+  }
+}

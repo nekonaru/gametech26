@@ -241,6 +241,17 @@ export class EndingManager {
       cukongInvestigated: false,
       epilog: 'Radio balai berhenti tengah malam. Dimas menyimpan kertas berisi empat tanda sampai hari ini.'
     });
+
+    this.endings.set('ending_16', {
+      id: 'ending_16',
+      name: t('ending.ending16'),
+      description: 'Raka melewati pintu cermin dan membiarkan bayangannya tertinggal di kedai.',
+      dimasFate: 'Melihat Raka pergi tanpa menjawab',
+      rudiFate: 'Tidak pernah menemukan rekaman itu',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Cermin di kedai tetap menyala sampai siang. Pantulan di dalamnya selalu datang setengah detik lebih lambat.'
+    });
   }
 
   evaluateEnding(): EndingResult | null {

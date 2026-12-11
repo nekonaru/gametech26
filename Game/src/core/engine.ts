@@ -115,6 +115,7 @@ export class Engine {
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.autoClear = true;
     this.renderer.shadowMap.enabled = false;
+    this.applyQualityTier();
 
     this.postProcess.setResolution(gfx.internalResolution);
     this.postProcess.setVertexJitter(gfx.vertexJitter);
@@ -124,6 +125,19 @@ export class Engine {
     this.postProcess.setGrain(gfx.grain);
     this.postProcess.setFogDistance(gfx.fogDistance);
     this.postProcess.setBrightness(gfx.brightness);
+  }
+
+  /**
+   * Klasik mempertahankan rantai PS1 sekarang. Remaster memakai tone mapping
+   * sinematik dan bayangan senter; perubahan berlaku tanpa reload.
+   */
+  private applyQualityTier(): void {
+    const remaster = this.settings.get('graphics').quality === 'remaster';
+    this.renderer.toneMapping = remaster ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+    this.renderer.toneMappingExposure = remaster ? 1.15 : 1.0;
+    this.renderer.shadowMap.enabled = remaster;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.eventBus.emit('engine:qualityTier', { remaster });
   }
 
   private setupCamera(): void {
@@ -167,6 +181,7 @@ export class Engine {
 
     this.camera.fov = gfx.fov;
     this.camera.updateProjectionMatrix();
+    this.applyQualityTier();
 
     this.postProcess.setResolution(gfx.internalResolution);
     this.postProcess.setVertexJitter(gfx.vertexJitter);

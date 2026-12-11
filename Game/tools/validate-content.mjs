@@ -6,6 +6,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,7 +19,7 @@ const KNOWN_OPS = new Set([
   'checkpoint', 'startPuzzle', 'echo', 'ending', 'setPOV', 'setTime', 'teleport', 'setEcho',
   'addEmpati', 'addNurani', 'modifyPercayaDimas', 'modifyPercayaRudi', 'setKonfrontasiDini',
   'setEmpatiB15', 'setJoyDitemui', 'setB20Pilihan', 'calculateKeyakinan',
-  'startChase', 'stopChase', 'startPatrol', 'stopPatrol', 'setHideZone', 'craft', 'giveEcho'
+  'startChase', 'stopChase', 'startPatrol', 'stopPatrol', 'setHideZone', 'craft', 'giveEcho', 'setNoise', 'setPerception'
 ]);
 
 const chaptersDir = path.join(root, 'public', 'data', 'chapters');
@@ -72,6 +73,46 @@ const recipeIds = new Set((recipeData.recipes || []).map((r) => r.id));
 const echoFile = path.join(root, 'public', 'data', 'echoes.json');
 const echoData = fs.existsSync(echoFile) ? readJson(echoFile) : {};
 const echoIds = new Set((echoData.echoes || []).map((e) => e.id));
+
+// Ledger aset eksternal: setiap berkas di public/assets/external wajib punya
+// entri, lisensi masuk allowlist, dan hash cocok. Budget total menjaga
+// ukuran unduhan bab tidak membengkak diam diam.
+const ASSET_LICENSE_ALLOWLIST = new Set(['CC0-1.0', 'CC-BY-3.0', 'CC-BY-4.0', 'OFL-1.1', 'MIT']);
+const ASSET_BUDGET_BYTES = 8_000_000;
+const ledgerFile = path.join(root, 'public', 'data', 'asset-ledger.json');
+const ledger = fs.existsSync(ledgerFile) ? readJson(ledgerFile) : { assets: [] };
+const ledgerByFile = new Map((ledger.assets || []).map((a) => [a.file, a]));
+const externalDir = path.join(root, 'public', 'assets', 'external');
+let externalBytes = 0;
+const walkExternal = (dir) => {
+  if (!fs.existsSync(dir)) return [];
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkExternal(full));
+    else out.push(full);
+  }
+  return out;
+};
+for (const full of walkExternal(externalDir)) {
+  const rel = path.relative(path.join(root, 'public'), full).split(path.sep).join('/');
+  const entry = ledgerByFile.get(rel);
+  externalBytes += fs.statSync(full).size;
+  if (!entry) {
+    note(rel, 'berkas eksternal tanpa entri di asset-ledger.json');
+    continue;
+  }
+  if (!ASSET_LICENSE_ALLOWLIST.has(entry.license)) {
+    note(rel, `lisensi "${entry.license}" tidak masuk allowlist`);
+  }
+  const hash = crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex').toUpperCase();
+  if (entry.sha256 && entry.sha256.toUpperCase() !== hash) {
+    note(rel, 'hash berkas berubah dari ledger (perbarui ledger bila disengaja)');
+  }
+}
+if (externalBytes > ASSET_BUDGET_BYTES) {
+  note('assets/external', `total aset eksternal ${externalBytes} byte melewati budget ${ASSET_BUDGET_BYTES}`);
+}
 
 // Katalog rekaman: blok FILES di src/core/audioSamples.ts. playSound yang
 // key-nya tidak ada di sini HANYA boleh yang memang sintesis saja

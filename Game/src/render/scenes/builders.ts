@@ -3,6 +3,7 @@
  * Konsumen mengimpor semuanya lewat barrel src/render/scenes.ts.
  */
 import * as THREE from 'three';
+import { assetUrl } from '../../core/paths.js';
 import { Kit, palette, mat, anchor, boxGeo, cylGeo, coneGeo, sphereGeo, torusGeo, box, cylinder, floor, wall, ceiling, lampAt, tree, scatterTrees, table, chair, shelf, poster, benchRow, crate, bed, rug, sofa, addGroupProxy, wardrobe, fridge, stove, kitchenCounter, tvSet, radioBox, calendarSheet, mirrorPanel, pictureFrame, wallClock, envelope, wallet, plate, cup, screwdriver, fuseBox, hangingLamp, ceilingFan, signBoard, banner, sachetStrip, motorbike, bicycle, scarecrow, haystack, basket, sack, woodPile, bucket, doorPanel, chestOfDrawers, phoneDevice, shoesPair, firePit, setSceneBounds } from './kit.js';
 import { addDynamicTick, addFireFlicker, figure } from './dynamics.js';
 import { car, bush, bottle, footprints, wallBoard, coffeeMachine, cupStack, jar, ribbon, lampPost, gateArch, hutSmall, flameMat, fireRing, markerPost, pane, groundDisc, distantBackdrop, trimRing, windowPanel, roofHip, doorwayOnX, roomShell, sealPerimeter } from './props.js';
@@ -754,6 +755,34 @@ export function powerLine(kit: Kit, x: number, y: number, z0: number, z1: number
   kit.group.add(line);
 }
 
+let woodPbrMaterial: THREE.MeshStandardMaterial | null = null;
+
+/** Material kayu PBR CC0 (Poly Haven) dipakai bersama semua peti jalan. */
+function getWoodPbrMaterial(): THREE.MeshStandardMaterial {
+  if (woodPbrMaterial) return woodPbrMaterial;
+  const loader = new THREE.TextureLoader();
+  const load = (file: string, srgb: boolean): THREE.Texture => {
+    const tex = loader.load(assetUrl(`assets/external/textures/${file}`));
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.anisotropy = 4;
+    if (srgb) tex.colorSpace = THREE.SRGBColorSpace;
+    tex.userData.cached = true;
+    return tex;
+  };
+  woodPbrMaterial = new THREE.MeshStandardMaterial({
+    map: load('wood_planks_diff_1k.jpg', true),
+    normalMap: load('wood_planks_nor_gl_1k.jpg', false),
+    roughnessMap: load('wood_planks_rough_1k.jpg', false),
+    roughness: 1,
+    metalness: 0
+  });
+  // Ditandai cached supaya pembongkaran scene tidak membuang material
+  // bersama ini (pola yang sama dengan scenes.ts).
+  woodPbrMaterial.userData.cached = true;
+  return woodPbrMaterial;
+}
+
 export function buildJalan(kit: Kit): void {
   floor(kit, 70, 70, palette.floorGrass);
   groundDisc(kit, 150, 0x4b5a3a, -0.16);
@@ -765,6 +794,18 @@ export function buildJalan(kit: Kit): void {
   road.position.set(0, 0.03, 0);
   kit.group.add(road);
   kit.colliders.push(road);
+
+  // Peti kayu bertekstur PBR di bahu kiri: permukaan hero pertama dari aset
+  // eksternal CC0. Geometri dari cache bersama, material ditandai cached.
+  const crateMat = getWoodPbrMaterial();
+  const crate1 = new THREE.Mesh(boxGeo(0.95, 0.95, 0.95), crateMat);
+  crate1.position.set(-4.3, 0.48, -1.8);
+  crate1.rotation.y = 0.35;
+  kit.group.add(crate1);
+  const crate2 = new THREE.Mesh(boxGeo(0.7, 0.7, 0.7), crateMat);
+  crate2.position.set(-4.25, 1.3, -1.75);
+  crate2.rotation.y = -0.2;
+  kit.group.add(crate2);
   for (const side of [-1, 1]) {
     box(kit, 1.4, 0.12, 60, 0x9b968b, side * 3.7, 0.06, 0, false);
     // Parit berumput di tepi bahu.

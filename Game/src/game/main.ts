@@ -189,6 +189,11 @@ export class Game {
     this.flashlight.position.set(0.18, -0.12, 0);
     this.flashlight.target.position.set(0.18, -0.12, -3);
     this.flashlight.visible = false;
+    // Bayangan senter hanya di Remaster supaya mode Klasik tetap ringan dan
+    // deterministik untuk regresi visual.
+    this.flashlight.castShadow = settingsManager.get('graphics').quality === 'remaster';
+    this.flashlight.shadow.mapSize.set(1024, 1024);
+    this.flashlight.shadow.bias = -0.0004;
     this.engine.camera.add(this.flashlight);
     this.engine.camera.add(this.flashlight.target);
 
@@ -388,6 +393,11 @@ export class Game {
     eventBus.on<{ id: string; enabled: boolean }>('hidezone:set', (data) => {
       if (data?.id) this.stealthDirector?.setHideZone(data.id, !!data.enabled);
     });
+    eventBus.on<{ pos?: [number, number, number]; radius?: number }>('stealth:noise', (data) => {
+      const pos = data?.pos ?? [0, 0, 0];
+      this.stealthDirector?.makeNoise(pos[0], pos[2], data?.radius ?? 6);
+      audioManager.playProcedural('static', { category: 'sfx', volume: 0.25 });
+    });
     eventBus.on('stealth:spotted', () => {
       this.hud?.flashHorror(0.6, 900);
       audioManager.playProcedural('whisper', { category: 'ambience', volume: 0.28 });
@@ -400,8 +410,10 @@ export class Game {
       gameState.setEcho(data.id, true);
       this.refreshPhoneEchoes();
     });
-    eventBus.on('engine:contextLost', () => {
-      this.showToast(t('ui.contextLost'), t('ui.contextLostDesc'), 8000);
+    eventBus.on<{ remaster: boolean }>('engine:qualityTier', (data) => {
+      if (this.flashlight) this.flashlight.castShadow = !!data?.remaster;
+    });
+    eventBus.on('engine:contextLost', () => {      this.showToast(t('ui.contextLost'), t('ui.contextLostDesc'), 8000);
     });
     eventBus.on('engine:contextRestored', () => {
       this.showToast(t('ui.contextRestored'), t('ui.contextRestoredDesc'), 4000);
