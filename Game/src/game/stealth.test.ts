@@ -1,0 +1,94 @@
+import * as THREE from 'three';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { StealthDirector, HideZone, PatrolRoute } from './stealth.js';
+import { gameState } from './state.js';
+
+type StealthInternals = {
+  routes: Map<string, PatrolRoute>;
+  hideZones: HideZone[];
+};
+
+function directorWith(
+  routes: PatrolRoute[],
+  hideZones: HideZone[] = []
+): StealthDirector {
+  const d = new StealthDirector();
+  const internals = d as unknown as StealthInternals;
+  internals.routes = new Map(routes.map(r => [r.id, r]));
+  internals.hideZones = hideZones;
+  return d;
+}
+
+const ROUTE: PatrolRoute = {
+  id: 'uji',
+  scene: 'uji',
+  points: [[0, -2], [3, -4]],
+  waitMs: 800,
+  speed: 0,
+  viewDistance: 6
+};
+
+const ZONE: HideZone = {
+  id: 'sembunyi_uji',
+  scene: 'uji',
+  position: [0, 0, -2.5],
+  radius: 1.5,
+  enabled: true
+};
+
+describe('stealth', () => {
+  beforeEach(() => {
+    gameState.reset();
+    gameState.update({ jam: '08:00' });
+  });
+
+  it('deteksi naik saat pemain terlihat patrol', () => {
+    const d = directorWith([ROUTE]);
+    const parent = new THREE.Group();
+    d.startPatrol('uji', parent);
+    d.update(1, {
+      playerPosition: new THREE.Vector3(0.5, 0, -2.5),
+      sceneId: 'uji', crouching: false, running: false, inDialog: false, paused: false
+    });
+    expect(d.getDetection()).toBeGreaterThan(0);
+    expect(gameState.get('variables').deteksi).toBe(d.getDetection());
+    d.dispose();
+  });
+
+  it('zona sembunyi menekan deteksi dan menandai tersembunyi', () => {
+    const d = directorWith([ROUTE], [ZONE]);
+    const parent = new THREE.Group();
+    d.startPatrol('uji', parent);
+    d.attach(parent, 'uji');
+    d.update(0.5, {
+      playerPosition: new THREE.Vector3(0, 0, -2.5),
+      sceneId: 'uji', crouching: true, running: false, inDialog: false, paused: false
+    });
+    expect(d.isHidden()).toBe(true);
+    expect(gameState.get('variables').tersembunyi).toBe(true);
+    expect(d.getDetection()).toBe(0);
+    d.dispose();
+  });
+
+  it('patrol di luar jam aktif tidak mulai', () => {
+    const route: PatrolRoute = { ...ROUTE, id: 'pagi', activeHours: ['06:00', '07:00'] };
+    const d = directorWith([route]);
+    const parent = new THREE.Group();
+    d.startPatrol('pagi', parent);
+    const active = (d as unknown as { active: Map<string, unknown> }).active;
+    expect(active.size).toBe(0);
+    d.dispose();
+  });
+
+  it('patrol dalam jam aktif mulai dan berhenti bersih', () => {
+    const route: PatrolRoute = { ...ROUTE, id: 'pagi', activeHours: ['07:00', '09:00'] };
+    const d = directorWith([route]);
+    const parent = new THREE.Group();
+    d.startPatrol('pagi', parent);
+    const active = (d as unknown as { active: Map<string, unknown> }).active;
+    expect(active.size).toBe(1);
+    d.stopPatrol('pagi');
+    expect(active.size).toBe(0);
+    d.dispose();
+  });
+});

@@ -8,6 +8,22 @@ export default defineConfig({
   test: {
     environment: 'node',
     setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.test.ts']
+    include: ['src/**/*.test.ts'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text'],
+      include: [
+        'src/game/stealth.ts',
+        'src/game/crafting.ts',
+        'src/game/schedule.ts',
+        'src/game/echo.ts',
+        'src/core/events.ts',
+        'src/core/settings.ts'
+      ],
+      thresholds: {
+        lines: 70,
+        functions: 60
+      }
+    }
   }
 });
