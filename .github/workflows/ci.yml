@@ -72,6 +72,6 @@ jobs:
       # (tanpa instal tambahan) dan dep pngjs/pixelmatch/jpeg-js dari npm ci.
       # Baseline di tools/visual-regression/baseline; tulis ulang lokal via
       # UPDATE_BASELINE=1 bila perubahan visual memang disengaja.
-      - name: Regresi visual (4 view, banding baseline)
+      - name: Regresi visual (6 view, banding baseline)
         working-directory: Game
         run: node tools/visual-regression.mjs
