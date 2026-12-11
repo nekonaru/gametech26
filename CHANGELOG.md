@@ -1,3 +1,22 @@
+## v8.0.0
+
+A hardening update: branch chapters, twelve visual regression views, a coverage gate, and cleaner core typing.
+
+## New features
+
+- **Branch chapters.** B26 and B29 gain alternate routes through B26ALT and B29ALT, reached by dialog choices and returning to the linear arc.
+- **Coverage gate.** CI runs coverage with line and function thresholds over stealth, crafting, schedule, echo, events, and settings modules.
+- **Twelve views.** Visual regression now guards lorong, balai, kedai, street, and finale scenes as well.
+
+## Improvements
+
+- **Unit tests.** Thirteen new tests cover schedules, crafting, stealth detection, and the echo catalogue with mocked fetch.
+- **Lint hygiene.** Explicit any types were removed from the event bus, i18n, and settings layers, lowering warnings from 127 to 119.
+
+## Bug fixes
+
+- **Settings merge.** Deep merge inputs are typed records instead of any, keeping imported settings sanitized.
+
 ## v7.0.0
 
 A polish update: readable patrol vision, a true Remaster chain with SMAA and a volumetric cone, camera feel, and broader visual regression coverage.

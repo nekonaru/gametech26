@@ -52,14 +52,14 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - `src/render` material PSX, post process 360p dengan dithering, kamera, partikel, pencahayaan, 18 pembangun adegan
 - `src/game` state, script runner op JSON, dialog, interaksi, jurnal, manajer babak, tension, ending, main
 - `src/ui` boot, menu, pengaturan, simpan muat, HUD, jurnal, papan petunjuk, ponsel, dialog, galeri, puzzle, ending, prolog
-- `public/data` data babak (34 file), clue, ending, variabel, item, patrol, resep, echo, jadwal, ledger aset
+- `public/data` data babak (36 file), clue, ending, variabel, item, patrol, resep, echo, jadwal, ledger aset
 - `public/locales` terjemahan ID dan EN, termasuk terjemahan per babak
 - `docs/chapter-spec.md` kontrak penulisan babak untuk penulis naskah
 - `tools/` 7 suite audit, auto-play, visual regression, Lighthouse budget
 
 ## Yang sudah selesai
 
-- 34 babak (B1 sampai B30 termasuk B5B, B10ALT, B12B, dan B15-ALT) seluruhnya dibaca dari JSON di `public/data/chapters`
+- 36 babak (B1 sampai B30 termasuk B5B, B10ALT, B12B, B15-ALT, B26ALT, dan B29ALT) seluruhnya dibaca dari JSON di `public/data/chapters`
 - 20 ending dan epilog, matriks syarat diuji untuk semua cabang (ending 1 sampai 20)
 - Bab B26 sampai B30 memakai puzzle ketukan, roda sandi, kabel, QTE, jadwal NPC, dan pesan ponsel
 - Mode foto ponsel dan kamera, kualitas adaptif FPS, remap tombol gamepad, filter galeri, pencarian riwayat dialog, dan layar Kredit
