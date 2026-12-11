@@ -252,6 +252,50 @@ export class EndingManager {
       cukongInvestigated: false,
       epilog: 'Cermin di kedai tetap menyala sampai siang. Pantulan di dalamnya selalu datang setengah detik lebih lambat.'
     });
+
+    this.endings.set('ending_17', {
+      id: 'ending_17',
+      name: t('ending.ending17'),
+      description: 'Dimas berjalan sampai ujung jalan dengan langkah yang sama seperti patroli pagi.',
+      dimasFate: 'Pulang sebelum tengah hari',
+      rudiFate: 'Tidak pernah muncul lagi di jalan itu',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Ketukan di pos jaga berhenti saat Dimas melewati gerbang. Jalan itu kembali sepi.'
+    });
+
+    this.endings.set('ending_18', {
+      id: 'ending_18',
+      name: t('ending.ending18'),
+      description: 'Raka membalas pesan Dimas dan membiarkan kata sandi ponsel lama tetap menjadi rahasia.',
+      dimasFate: 'Menerima balasan sebelum siang',
+      rudiFate: 'Masih mengantar pesan untuk keduanya',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Kedai kembali ramai. Raka menghapus kata sandi itu dari ponsel lamanya.'
+    });
+
+    this.endings.set('ending_19', {
+      id: 'ending_19',
+      name: t('ending.ending19'),
+      description: 'Dimas tinggal mendengarkan lagu pagi sampai selesai sebelum pulang.',
+      dimasFate: 'Pulang dengan lagu yang masih terngiang',
+      rudiFate: 'Tidak pernah masuk ke balai lagi',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Panel sinyal balai tidak pernah mati lagi setelah hari itu.'
+    });
+
+    this.endings.set('ending_20', {
+      id: 'ending_20',
+      name: t('ending.ending20'),
+      description: 'Raka melewati pintu terakhir lorong tepat saat langkah di belakangnya berhenti.',
+      dimasFate: 'Menunggu di ujung jalan',
+      rudiFate: 'Tidak pernah mengikuti sampai pintu',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Lorong bayang mengering saat fajar. Raka tidak pernah kembali ke sana.'
+    });
   }
 
   evaluateEnding(): EndingResult | null {

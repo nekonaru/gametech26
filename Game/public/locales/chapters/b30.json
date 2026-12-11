@@ -1,0 +1,42 @@
+{
+  "id": {
+    "b30": {
+      "tempat": { "jalan": "Jalan Desa" },
+      "obj": {
+        "fajar": "Pulang ke rumah sebelum tengah hari"
+      },
+      "pembuka": {
+        "1": "Tujuh hari berakhir di jalan yang sama.",
+        "2": "Tidak ada bayang yang mengikuti pagi ini. Hanya langkahku sendiri."
+      },
+      "gerbang": {
+        "1": "Gerbang desa sudah tidak berbunyi lagi saat kusentuh.",
+        "2": "Warga yang lewat menunduk sebentar, lalu melanjutkan jalannya."
+      },
+      "pulang": {
+        "1": "Rumah sudah terlihat dari ujung jalan.",
+        "2": "Aku pulang. Sisanya adalah cerita yang kubawa pulang bersamaku."
+      }
+    }
+  },
+  "en": {
+    "b30": {
+      "tempat": { "jalan": "Village Road" },
+      "obj": {
+        "fajar": "Go home before noon"
+      },
+      "pembuka": {
+        "1": "Seven days end on the same road.",
+        "2": "No shadow follows this morning. Only my own steps."
+      },
+      "gerbang": {
+        "1": "The village gate no longer creaks when I touch it.",
+        "2": "Passing villagers bow briefly, then continue on their way."
+      },
+      "pulang": {
+        "1": "Home is visible from the end of the road.",
+        "2": "I go home. The rest is the story I carry back with me."
+      }
+    }
+  }
+}
