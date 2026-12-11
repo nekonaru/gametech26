@@ -423,5 +423,10 @@
       "title": "Lilin yang Menyala Sendiri",
       "body": "Rekaman pendek dari malam ketika lilin di lorong menyala tanpa siapa pun menyentuhnya."
     }
+  },
+  "schedule": {
+    "rudiBalai": "Rudi terlihat di balai desa pagi ini.",
+    "rudiKedai": "Rudi biasanya di kedai kopi menjelang siang.",
+    "makyahWarung": "Mak Yah ada di warungnya."
   }
 }

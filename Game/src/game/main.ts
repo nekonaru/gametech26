@@ -23,6 +23,7 @@ import { ChaseDirector, ChaseStartData } from './chase.js';
 import { StealthDirector } from './stealth.js';
 import { CraftingDirector } from './crafting.js';
 import { loadEchoes, EchoEntry } from './echo.js';
+import { loadSchedules, isWithinHours, ScheduleEntry } from './schedule.js';
 import { QteScreen } from '../ui/qte.js';
 import { ambienceDirector } from './ambience.js';
 import { endingManager } from './endings.js';
@@ -72,6 +73,7 @@ export class Game {
   private stealthDirector: StealthDirector | null = null;
   private craftingDirector: CraftingDirector | null = null;
   private echoData: Record<string, EchoEntry> = {};
+  private schedules: ScheduleEntry[] = [];
   private perceptionTimer = 0;
   private flashlight: THREE.SpotLight | null = null;
 
@@ -184,6 +186,7 @@ export class Game {
       this.echoData = data;
       this.refreshPhoneEchoes();
     });
+    void loadSchedules().then(entries => { this.schedules = entries; });
 
     // Senter: sinar lebih terang dan menjangkau lebih jauh dari versi lama
     // (intensitas 2,6 / jarak 16 / decay 1,3) supaya lorong gelap terbaca
@@ -465,6 +468,7 @@ export class Game {
       // oleh registerInteractables().
       this.syncHotbar();
       this.refreshKeyHints();
+      this.announceSchedule();
       // Aktifkan lagi interaksi; kalau tidak, permainan tetap nonaktif sampai
       // frame berikutnya (dan tidak ada frame sama sekali bila tab tersembunyi).
       interactionManager.setEnabled(!this.overlayActive && !gameState.get('inDialog'));
@@ -753,6 +757,14 @@ export class Game {
     audioManager.stopAll();
     this.mainMenu?.refresh();
     this.showScreen(this.mainMenu!);
+  }
+
+  /** Warga yang terjadwal di scene ini disapa lewat teks sensorik singkat. */
+  private announceSchedule(): void {
+    const sceneId = gameState.get('location').sceneId;
+    const jam = gameState.get('jam');
+    const entry = this.schedules.find(s => s.scene === sceneId && isWithinHours(jam, s.from, s.to));
+    if (entry) this.hud?.showSensoryText(t(entry.labelKey), 4000);
   }
 
   private async newGame(): Promise<void> {

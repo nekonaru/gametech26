@@ -74,6 +74,9 @@ const echoFile = path.join(root, 'public', 'data', 'echoes.json');
 const echoData = fs.existsSync(echoFile) ? readJson(echoFile) : {};
 const echoIds = new Set((echoData.echoes || []).map((e) => e.id));
 
+const scheduleFile = path.join(root, 'public', 'data', 'schedule.json');
+const scheduleData = fs.existsSync(scheduleFile) ? readJson(scheduleFile) : { schedules: [] };
+
 // Ledger aset eksternal: setiap berkas di public/assets/external wajib punya
 // entri, lisensi masuk allowlist, dan hash cocok. Budget total menjaga
 // ukuran unduhan bab tidak membengkak diam diam.
@@ -127,9 +130,12 @@ const problems = [];
 const note = (file, msg) => problems.push(`[${file}] ${msg}`);
 
 const isLocaleKey = (s) => typeof s === 'string' && /^[a-z0-9_]+(\.[a-z0-9_]+)+$/i.test(s);
+const knownSceneIds = new Set();
 
 for (const f of files) {
   const script = readJson(path.join(chaptersDir, f));
+  if (script.scene) knownSceneIds.add(script.scene);
+  for (const sid of Object.keys(script.scenes || {})) knownSceneIds.add(sid);
   const dialogs = new Set(Object.keys(script.dialogs || {}));
 
   const checkDialogRef = (id, where) => {
@@ -243,6 +249,17 @@ for (const f of files) {
     // y ≠ 0 itu sah (b13-b15 memang menempatkan prompt pada ketinggian
     // berbeda); dulu setiap nilai non-nol ikut dicatat dan menimbulkan 27
     // keluhan noise yang menutupi masalah sungguhan.
+  }
+}
+
+// Jadwal NPC: scene harus dikenal bab mana pun dan labelnya punya locale.
+for (const entry of scheduleData.schedules || []) {
+  if (!knownSceneIds.has(entry.scene)) note('schedule.json', `scene jadwal "${entry.scene}" tidak dikenal bab mana pun`);
+  if (!/^\d{2}:\d{2}$/.test(entry.from || '') || !/^\d{2}:\d{2}$/.test(entry.to || '')) {
+    note('schedule.json', `jam jadwal ${entry.npc} tidak berformat HH:MM`);
+  }
+  if (entry.labelKey && !localeKeys.id.has(entry.labelKey)) {
+    note('schedule.json', `kunci locale jadwal "${entry.labelKey}" hilang`);
   }
 }
 

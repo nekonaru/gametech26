@@ -424,5 +424,10 @@
       "title": "The Self Lit Candle",
       "body": "A short recording from the night the candle in the lane lit itself without anyone touching it."
     }
+  },
+  "schedule": {
+    "rudiBalai": "Rudi is seen at the village hall this morning.",
+    "rudiKedai": "Rudi is usually at the coffee shop near noon.",
+    "makyahWarung": "Mak Yah is at her stall."
   }
 }
