@@ -13,6 +13,8 @@ export interface GraphicsSettings {
   maxFps: 30 | 60 | 0;
   /** Tingkat kualitas renderer. classic = PS1 bawaan, remaster = tajam. */
   quality: 'classic' | 'remaster';
+  /** Turunkan resolusi internal otomatis saat FPS rendah. */
+  adaptiveQuality: boolean;
   /**
    * Versi gaya render yang tersimpan di localStorage. Dinaikkan bila tampilan
    * berubah mendasar supaya setelan lama (mis. resolusi 360p) bisa dimigrasi
@@ -100,6 +102,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
     brightness: 1.0,
     maxFps: 60,
     quality: 'classic',
+    adaptiveQuality: false,
     styleVersion: GRAPHICS_STYLE_VERSION
   },
   audio: {

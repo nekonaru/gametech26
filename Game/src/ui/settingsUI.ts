@@ -163,6 +163,10 @@ export class SettingsScreen implements UIElement {
         <label data-i18n="settings.quality"></label>
         <div class="setting-control"></div>
       </div>
+      <div class="setting-group">
+        <label data-i18n="settings.adaptiveQuality"></label>
+        <div class="setting-control"></div>
+      </div>
     `;
 
     const groups = panel.querySelectorAll<HTMLElement>('.setting-group');
@@ -224,6 +228,9 @@ export class SettingsScreen implements UIElement {
       (v) => settingsManager.updateGraphics({ quality: v as 'classic' | 'remaster' })
     );
     groups[11].querySelector('.setting-control')!.appendChild(qualitySelect);
+
+    const adaptiveCheck = createCheckbox(gfx.adaptiveQuality ?? false, (v) => settingsManager.updateGraphics({ adaptiveQuality: v }));
+    groups[12].querySelector('.setting-control')!.appendChild(adaptiveCheck);
   }
 
   private renderAudioTab(): void {

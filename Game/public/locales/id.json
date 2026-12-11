@@ -36,6 +36,7 @@
     "brightness": "Kecerahan",
     "maxFps": "Maks FPS",
     "quality": "Kualitas Render",
+    "adaptiveQuality": "Kualitas Adaptif (FPS)",
     "qualityClassic": "PS1 Klasik",
     "qualityRemaster": "Remaster Tajam",
     "masterVolume": "Volume Master",

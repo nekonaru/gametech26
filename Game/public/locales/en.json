@@ -36,6 +36,7 @@
     "brightness": "Brightness",
     "maxFps": "Max FPS",
     "quality": "Render Quality",
+    "adaptiveQuality": "Adaptive Quality (FPS)",
     "qualityClassic": "Classic PS1",
     "qualityRemaster": "Sharp Remaster",
     "masterVolume": "Master Volume",
