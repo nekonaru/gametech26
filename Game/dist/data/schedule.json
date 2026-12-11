@@ -1,0 +1,7 @@
+{
+  "schedules": [
+    { "npc": "rudi", "scene": "balai_desa", "from": "06:00", "to": "09:00", "labelKey": "schedule.rudiBalai" },
+    { "npc": "rudi", "scene": "kedai_kopi", "from": "09:00", "to": "12:00", "labelKey": "schedule.rudiKedai" },
+    { "npc": "makyah", "scene": "warung_mak_yah", "from": "06:00", "to": "18:00", "labelKey": "schedule.makyahWarung" }
+  ]
+}

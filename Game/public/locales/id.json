@@ -9,6 +9,7 @@
     "exit": "Keluar",
     "mainMenu": "Kembali ke Menu Utama",
     "gallery": "Galeri Ending",
+    "credits": "Kredit",
     "language": "Bahasa"
   },
   "settings": {
@@ -36,6 +37,10 @@
     "brightness": "Kecerahan",
     "maxFps": "Maks FPS",
     "quality": "Kualitas Render",
+    "adaptiveQuality": "Kualitas Adaptif (FPS)",
+    "padInteract": "Gamepad: Interaksi",
+    "padRun": "Gamepad: Lari",
+    "padPause": "Gamepad: Jeda",
     "qualityClassic": "PS1 Klasik",
     "qualityRemaster": "Remaster Tajam",
     "masterVolume": "Volume Master",
@@ -134,6 +139,10 @@
     "contextLostDesc": "Permainan dijeda sementara. Menunggu grafis pulih.",
     "contextRestored": "Grafis pulih",
     "contextRestoredDesc": "Permainan dilanjutkan.",
+    "qte": "Tekan!",
+    "photo": "Foto",
+    "photoSaved": "Foto disimpan di ponsel.",
+    "space": "Spasi",
     "back": "Kembali",
     "next": "Selanjutnya",
     "skip": "Lewati",
@@ -194,6 +203,7 @@
     "autoPlayOn": "P • Auto-play: AKTIF",
     "autoPlayOff": "P • Auto-play: MATI",
     "history": "Riwayat Dialog",
+    "searchHistory": "Cari riwayat...",
     "choicePrefix": "Pilihan: ",
     "willBeRemembered": "Ini akan diingat..."
   },
@@ -204,6 +214,9 @@
     "flashlight": "Senter",
     "radio": "Radio",
     "echo": "Rekaman",
+    "camera": "Kamera",
+    "capture": "Ambil Foto",
+    "cameraEmpty": "Belum ada foto.",
     "echoEmpty": "Belum ada rekaman yang ditemukan.",
     "debt": "Utang",
     "noMessages": "Tidak ada pesan",
@@ -332,6 +345,7 @@
     "ending": "Ending",
     "unlocked": "Ending terbuka: ",
     "locked": "Belum terbuka",
+    "filterAll": "Semua",
     "gallery": "Galeri Ending",
     "replay": "Main Ulang",
     "chapterSelect": "Pilih Babak",
@@ -351,6 +365,10 @@
     "ending14": "Yang Disimpan",
     "ending15": "Sampai Habis",
     "ending16": "Pantulan Terlambat",
+    "ending17": "Langkah yang Sama",
+    "ending18": "Pesan yang Terbaca",
+    "ending19": "Sinyal Terakhir",
+    "ending20": "Lari Terakhir",
     "epilog": "Epilog",
     "fateDimas": "Nasib Dimas",
     "fateRudi": "Nasib Rudi"
@@ -421,5 +439,18 @@
       "title": "Lilin yang Menyala Sendiri",
       "body": "Rekaman pendek dari malam ketika lilin di lorong menyala tanpa siapa pun menyentuhnya."
     }
+  },
+  "schedule": {
+    "rudiBalai": "Rudi terlihat di balai desa pagi ini.",
+    "rudiKedai": "Rudi biasanya di kedai kopi menjelang siang.",
+    "makyahWarung": "Mak Yah ada di warungnya."
+  },
+  "credits": {
+    "title": "Kredit",
+    "teamTitle": "Tim",
+    "team": "Asap yang Tak Padam dibuat oleh BD Games: cerita, kode, dan desain. Semua teks tersedia dalam Bahasa Indonesia dan English.",
+    "assetsTitle": "Aset Berlisensi Terbuka",
+    "assets": "Karakter patrol oleh KayKit (CC0). Tekstur kayu oleh Poly Haven (CC0). Audio rekaman oleh Mixkit. Detail lengkap ada di docs ASSET_SOURCES pada repositori.",
+    "thanks": "Terima kasih kepada semua pemain yang menyelesaikan cerita sampai akhir."
   }
 }

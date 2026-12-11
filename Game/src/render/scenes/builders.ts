@@ -372,6 +372,7 @@ export function buildExteriorRumah(kit: Kit): void {
 
 export function buildKedai(kit: Kit): void {
   roomShell(kit, 13, 10, 3.2, { floorColor: palette.floorStone, doorZ: true });
+  addPbrCrates(kit, 5.2, -3.6, 0.3);
 
   // --- Bar: meja bar, mesin espresso, etalase kue, dan barista ---
   box(kit, 4.5, 1.1, 0.8, palette.woodDark, -3.5, 0.55, -3.4, true);
@@ -783,6 +784,19 @@ function getWoodPbrMaterial(): THREE.MeshStandardMaterial {
   return woodPbrMaterial;
 }
 
+/** Dua peti PBR di titik lantai tertentu, memakai material bersama di atas. */
+function addPbrCrates(kit: Kit, x: number, z: number, rotY: number): void {
+  const material = getWoodPbrMaterial();
+  const big = new THREE.Mesh(boxGeo(0.95, 0.95, 0.95), material);
+  big.position.set(x, 0.48, z);
+  big.rotation.y = rotY;
+  kit.group.add(big);
+  const small = new THREE.Mesh(boxGeo(0.7, 0.7, 0.7), material);
+  small.position.set(x + 0.1, 1.3, z + 0.05);
+  small.rotation.y = rotY + 0.4;
+  kit.group.add(small);
+}
+
 export function buildJalan(kit: Kit): void {
   floor(kit, 70, 70, palette.floorGrass);
   groundDisc(kit, 150, 0x4b5a3a, -0.16);
@@ -933,6 +947,31 @@ export function buildJalan(kit: Kit): void {
 
   scatterTrees(kit, 8, 24, 0.7, 13);
 
+  // Rumput instanced: satu draw call untuk ratusan helai di kedua bahu jalan.
+  // Posisi deterministik dari hash indeks supaya build identik tiap run.
+  const tuftGeo = coneGeo(0.14, 0.55, 5);
+  const tuftMat = mat(0x55663c);
+  const tufts = new THREE.InstancedMesh(tuftGeo, tuftMat, 180);
+  const tuftMatrix = new THREE.Matrix4();
+  const tuftQuat = new THREE.Quaternion();
+  const tuftEuler = new THREE.Euler();
+  const tuftPos = new THREE.Vector3();
+  const tuftScale = new THREE.Vector3();
+  for (let i = 0; i < 180; i++) {
+    const side = i % 2 === 0 ? -1 : 1;
+    const h1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+    const h2 = Math.abs(Math.sin(i * 78.233) * 12543.21) % 1;
+    tuftPos.set(side * (4.1 + h1 * 4.5), 0.24, -28 + h2 * 52);
+    tuftEuler.set((h1 - 0.5) * 0.25, h2 * Math.PI, (h2 - 0.5) * 0.25);
+    tuftQuat.setFromEuler(tuftEuler);
+    const s = 0.7 + h1 * 0.8;
+    tuftScale.set(s, s * (0.8 + h2 * 0.7), s);
+    tuftMatrix.compose(tuftPos, tuftQuat, tuftScale);
+    tufts.setMatrixAt(i, tuftMatrix);
+  }
+  tufts.instanceMatrix.needsUpdate = true;
+  kit.group.add(tufts);
+
   const A = (id: string, x: number, y: number, z: number): void => anchor(kit, id, x, y, z);
   A('gerbang_desa', 0, 1.4, 21.5);
   A('gerbang_pulang', 0, 1.4, -21.5);
@@ -1037,6 +1076,7 @@ export function buildLadang(kit: Kit): void {
 
 export function buildBalai(kit: Kit): void {
   roomShell(kit, 16, 11, 3.6, { floorColor: palette.floorStone, doorZ: true });
+  addPbrCrates(kit, -6.6, 3.8, -0.25);
   benchRow(kit, -1.0, 4, 3.2);
   benchRow(kit, 2.4, 4, 3.2);
 

@@ -22,6 +22,19 @@ export type InputAction =
   | 'run' | 'crouch'
   | 'interact' | 'flashlight' | 'phone' | 'journal' | 'pause';
 
+export type GamepadBindings = {
+  interact: number;
+  run: number;
+  crouch: number;
+  flashlight: number;
+  journal: number;
+  pause: number;
+};
+
+export const DEFAULT_GAMEPAD_BINDINGS: GamepadBindings = {
+  interact: 0, run: 7, crouch: 6, flashlight: 3, journal: 4, pause: 9
+};
+
 const ALL_ACTIONS: InputAction[] = [
   'forward', 'backward', 'left', 'right',
   'run', 'crouch',
@@ -61,6 +74,7 @@ export class InputManager {
    * WASD jadi mati total begitu kunci mouse aktif.
    */
   private gamepadPressed: Set<InputAction> = new Set();
+  private gamepadBindings: GamepadBindings = { ...DEFAULT_GAMEPAD_BINDINGS };
   private actionJustPressed: Set<InputAction> = new Set();
   private actionJustReleased: Set<InputAction> = new Set();
   private touchStartX = 0;
@@ -204,6 +218,17 @@ export class InputManager {
     this.listen(window, 'gamepaddisconnected', this.onGamepadDisconnected);
   }
 
+  /** Terapkan pemetaan tombol gamepad dari Pengaturan tanpa restart. */
+  setGamepadBindings(bindings: Partial<GamepadBindings> | undefined): void {
+    if (!bindings) return;
+    for (const key of Object.keys(DEFAULT_GAMEPAD_BINDINGS) as Array<keyof GamepadBindings>) {
+      const v = bindings[key];
+      if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 15) {
+        this.gamepadBindings[key] = v;
+      }
+    }
+  }
+
   /** Ubah mode lari (tahan / sekali tekan) tanpa perlu restart permainan. */
   setRunToggle(runToggle: boolean): void {
     if (this.runToggle === runToggle) return;
@@ -313,16 +338,17 @@ export class InputManager {
     this.setGamepadAction('backward', stickY > deadzone);
 
     const buttons = gamepad.buttons ?? [];
-    this.setGamepadAction('interact', buttons[0]?.pressed ?? false);
+    const pad = this.gamepadBindings;
+    this.setGamepadAction('interact', buttons[pad.interact]?.pressed ?? false);
     // Mode toggle disimpan di state.run oleh keyboard; gamepad tidak boleh
     // menuliskan false ke sana tiap frame karena akan membatalkan latch-nya.
     if (!this.runToggle) {
-      this.setGamepadAction('run', buttons[7]?.pressed ?? false);
+      this.setGamepadAction('run', buttons[pad.run]?.pressed ?? false);
     }
-    this.setGamepadAction('crouch', buttons[6]?.pressed ?? false);
-    this.setGamepadAction('flashlight', buttons[3]?.pressed ?? false);
-    this.setGamepadAction('journal', buttons[4]?.pressed ?? false);
-    this.setGamepadAction('pause', buttons[9]?.pressed ?? false);
+    this.setGamepadAction('crouch', buttons[pad.crouch]?.pressed ?? false);
+    this.setGamepadAction('flashlight', buttons[pad.flashlight]?.pressed ?? false);
+    this.setGamepadAction('journal', buttons[pad.journal]?.pressed ?? false);
+    this.setGamepadAction('pause', buttons[pad.pause]?.pressed ?? false);
 
     if (buttons[2]?.pressed) {
       this.requestPointerLock();

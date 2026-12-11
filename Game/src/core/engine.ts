@@ -117,7 +117,7 @@ export class Engine {
     this.renderer.shadowMap.enabled = false;
     this.applyQualityTier();
 
-    this.postProcess.setResolution(gfx.internalResolution);
+    this.applyResolution();
     this.postProcess.setVertexJitter(gfx.vertexJitter);
     this.postProcess.setDithering(gfx.dithering);
     this.postProcess.setColorQuantization(gfx.colorQuantization);
@@ -175,6 +175,7 @@ export class Engine {
     // Berlaku langsung, tanpa reload: mode lari dan pengait tombol yang diubah
     // di layar Pengaturan harus dipakai frame berikutnya juga.
     this.input.setRunToggle(controls.runToggle);
+    this.input.setGamepadBindings(controls.gamepadBindings);
     this.input.rebind(controls.keyBindings);
     this.input.setJoystickSize(controls.joystickSize);
     this.input.setJoystickSide(controls.joystickPosition);
@@ -183,7 +184,7 @@ export class Engine {
     this.camera.updateProjectionMatrix();
     this.applyQualityTier();
 
-    this.postProcess.setResolution(gfx.internalResolution);
+    this.applyResolution();
     this.postProcess.setVertexJitter(gfx.vertexJitter);
     this.postProcess.setDithering(gfx.dithering);
     this.postProcess.setColorQuantization(gfx.colorQuantization);
@@ -232,6 +233,7 @@ export class Engine {
       this.lastRenderedTime = currentTime;
       const deltaTime = Math.min((currentTime - this.lastTime) / 1000, 0.1);
       this.lastTime = currentTime;
+      this.sampleAdaptiveFps(deltaTime);
 
       this.update(deltaTime);
       this.render(deltaTime);
@@ -242,6 +244,39 @@ export class Engine {
 
   private frameErrors = 0;
   private lastFrameErrorLog = 0;
+  /** Anak tangga resolusi adaptif: 0 = pakai setelan, naik = lebih rendah. */
+  private adaptiveIndex = 0;
+  private adaptiveFrames = 0;
+  private adaptiveTime = 0;
+  private static readonly ADAPTIVE_STEPS = [720, 480, 360, 240] as const;
+
+  /** Resolusi efektif: setelan pemain, diturunkan adaptif bila diaktifkan. */
+  private applyResolution(): void {
+    const gfx = this.settings.get('graphics');
+    const steps = Engine.ADAPTIVE_STEPS;
+    const res = gfx.adaptiveQuality && this.adaptiveIndex > 0
+      ? steps[Math.min(this.adaptiveIndex - 1, steps.length - 1)]
+      : gfx.internalResolution;
+    this.postProcess.setResolution(res);
+  }
+
+  private sampleAdaptiveFps(deltaTime: number): void {
+    if (!this.settings.get('graphics').adaptiveQuality) return;
+    this.adaptiveFrames++;
+    this.adaptiveTime += deltaTime;
+    if (this.adaptiveTime < 2) return;
+    const fps = this.adaptiveFrames / Math.max(0.001, this.adaptiveTime);
+    this.adaptiveFrames = 0;
+    this.adaptiveTime = 0;
+    const maxIndex = Engine.ADAPTIVE_STEPS.length;
+    if (fps < 45 && this.adaptiveIndex < maxIndex) {
+      this.adaptiveIndex++;
+      this.applyResolution();
+    } else if (fps > 57 && this.adaptiveIndex > 0) {
+      this.adaptiveIndex--;
+      this.applyResolution();
+    }
+  }
 
   private reportFrameError(error: unknown): void {
     this.frameErrors++;

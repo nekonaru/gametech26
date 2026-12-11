@@ -10,7 +10,7 @@ const HELP_DELAY_MS = 120000;
 
 export interface PuzzleConfig {
   id: string;
-  type: 'dial' | 'jigsaw' | 'calendar' | 'evidence' | 'navigation' | 'timing' | 'morse' | 'keypad' | 'mirror';
+  type: 'dial' | 'jigsaw' | 'calendar' | 'evidence' | 'navigation' | 'timing' | 'morse' | 'keypad' | 'mirror' | 'knock' | 'cable' | 'cipher';
   title: string;
   description: string;
   data: any;
@@ -183,6 +183,15 @@ export class PuzzleScreen implements UIElement {
       case 'mirror':
         this.renderMirrorPuzzle(content, config);
         break;
+      case 'knock':
+        this.renderKnockPuzzle(content, config);
+        break;
+      case 'cable':
+        this.renderCablePuzzle(content, config);
+        break;
+      case 'cipher':
+        this.renderCipherPuzzle(content, config);
+        break;
     }
   }
 
@@ -292,6 +301,122 @@ export class PuzzleScreen implements UIElement {
           config.onSolve({ success: true, angles: [...angles] });
         }
       });
+    });
+  }
+
+  /** Ulangi urutan ketukan dari petunjuk. Salah satu ketukan mengulang dari awal. */
+  private renderKnockPuzzle(container: HTMLElement, config: PuzzleConfig): void {
+    const sequence: number[] = Array.isArray(config.data.sequence) && config.data.sequence.length
+      ? config.data.sequence : [0, 2, 1, 2];
+    const padCount = Math.max(3, ...sequence) + 1;
+    let progress = 0;
+    container.innerHTML = `
+      <div class="knock-puzzle">
+        <div class="knock-progress">${sequence.map(() => '<span class="knock-dot"></span>').join('')}</div>
+        <div class="knock-pads">
+          ${Array.from({ length: padCount }, (_, i) => `<button class="ui-btn knock-pad" data-index="${i}">${i + 1}</button>`).join('')}
+        </div>
+      </div>
+    `;
+    const dots = container.querySelectorAll<HTMLElement>('.knock-dot');
+    const paint = (): void => dots.forEach((d, i) => d.classList.toggle('on', i < progress));
+    container.querySelectorAll<HTMLElement>('.knock-pad').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.index);
+        audioManager.playProcedural('blip', { category: 'sfx', volume: 0.18 + idx * 0.06 });
+        if (idx === sequence[progress]) {
+          progress++;
+          paint();
+          if (progress >= sequence.length) config.onSolve({ success: true, sequence });
+        } else {
+          progress = 0;
+          paint();
+          audioManager.playProcedural('static', { category: 'sfx', volume: 0.3 });
+        }
+      });
+    });
+  }
+
+  /** Pasangkan terminal kiri dengan terminal kanan yang berpasangan. */
+  private renderCablePuzzle(container: HTMLElement, config: PuzzleConfig): void {
+    const pairs: string[] = Array.isArray(config.data.pairs) && config.data.pairs.length
+      ? config.data.pairs : ['merah', 'kuning', 'hijau', 'biru'];
+    const rightOrder: string[] = Array.isArray(config.data.rightOrder) && config.data.rightOrder.length === pairs.length
+      ? [...config.data.rightOrder] : [...pairs].reverse();
+    const done = new Set<string>();
+    let selected: string | null = null;
+    container.innerHTML = `
+      <div class="cable-puzzle">
+        <div class="cable-col">
+          ${pairs.map(id => `<button class="ui-btn cable-left" data-id="${escapeHtml(id)}">${escapeHtml(id)}</button>`).join('')}
+        </div>
+        <div class="cable-col">
+          ${rightOrder.map(id => `<button class="ui-btn cable-right" data-id="${escapeHtml(id)}">${escapeHtml(id)}</button>`).join('')}
+        </div>
+      </div>
+    `;
+    const finishIfDone = (): void => {
+      if (done.size >= pairs.length) config.onSolve({ success: true, pairs });
+    };
+    container.querySelectorAll<HTMLElement>('.cable-left').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (done.has(btn.dataset.id!)) return;
+        selected = btn.dataset.id!;
+        container.querySelectorAll('.cable-left').forEach(b => b.classList.toggle('selected', b === btn));
+        audioManager.playProcedural('blip', { category: 'sfx', volume: 0.2 });
+      });
+    });
+    container.querySelectorAll<HTMLElement>('.cable-right').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!selected || done.has(btn.dataset.id!)) return;
+        if (btn.dataset.id === selected) {
+          done.add(selected);
+          container.querySelectorAll(`.cable-left[data-id="${CSS.escape(selected)}"]`).forEach(b => b.classList.add('done'));
+          btn.classList.add('done');
+          audioManager.playProcedural('blip', { category: 'sfx', volume: 0.35 });
+          selected = null;
+          finishIfDone();
+        } else {
+          audioManager.playProcedural('static', { category: 'sfx', volume: 0.3 });
+        }
+      });
+    });
+  }
+
+  /** Roda huruf: geser tiap roda sampai kata sasaran terbentuk. */
+  private renderCipherPuzzle(container: HTMLElement, config: PuzzleConfig): void {
+    const word = String(config.data.word ?? 'ASAP').toUpperCase();
+    const offsets = word.split('').map(() => 0);
+    const letterAt = (i: number): string => String.fromCharCode(65 + ((offsets[i] % 26) + 26) % 26);
+    container.innerHTML = `
+      <div class="cipher-puzzle">
+        <div class="cipher-wheels">
+          ${word.split('').map((_, i) => `
+            <div class="cipher-wheel">
+              <button class="ui-btn small cipher-up" data-index="${i}">▲</button>
+              <span class="cipher-letter" data-index="${i}">A</span>
+              <button class="ui-btn small cipher-down" data-index="${i}">▼</button>
+            </div>`).join('')}
+        </div>
+        <button class="ui-btn primary cipher-submit" data-i18n="ui.confirm"></button>
+      </div>
+    `;
+    this.updateText();
+    const letters = container.querySelectorAll<HTMLElement>('.cipher-letter');
+    const paint = (): void => letters.forEach((el, i) => { el.textContent = letterAt(i); });
+    paint();
+    const shift = (btn: HTMLElement, dir: number): void => {
+      const i = Number(btn.dataset.index);
+      offsets[i] = ((offsets[i] + dir) % 26 + 26) % 26;
+      paint();
+      audioManager.playProcedural('blip', { category: 'sfx', volume: 0.2 });
+    };
+    container.querySelectorAll<HTMLElement>('.cipher-up').forEach(btn => btn.addEventListener('click', () => shift(btn, 1)));
+    container.querySelectorAll<HTMLElement>('.cipher-down').forEach(btn => btn.addEventListener('click', () => shift(btn, -1)));
+    container.querySelector('.cipher-submit')?.addEventListener('click', () => {
+      const guess = offsets.map((_, i) => letterAt(i)).join('');
+      if (guess === word) config.onSolve({ success: true, word });
+      else audioManager.playProcedural('static', { category: 'sfx', volume: 0.3 });
     });
   }
 

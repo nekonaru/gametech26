@@ -1,3 +1,28 @@
+## v6.0.0
+
+The completion update: five new chapters, three new puzzles, quick time events, phone camera, schedules, and the remaining interface polish.
+
+## New features
+
+- **Final chapters.** Chapters b26 to b30 close the arc with endings 17 to 20 and a dawn finale.
+- **Three puzzles.** Knock sequence, cable matching, and letter cipher join the puzzle screen.
+- **Quick time events.** The `qte` script op asks for one key press inside a time bar and resolves safely on timeout.
+- **Phone camera.** A Camera tab captures the current frame into save photos.
+- **Schedules and messages.** NPC schedules greet arriving players, patrols obey active hours, and `phoneMessage` delivers incoming texts.
+- **Adaptive quality.** Optional FPS driven resolution scaling keeps frame time steady on weaker devices.
+- **Remappable gamepad.** Interact, run, and pause buttons can be rebound in Settings.
+- **Credits screen.** Team and open licensed asset sources are listed from the main menu.
+
+## Improvements
+
+- **Gallery filter.** Endings can be filtered to all, unlocked, or locked.
+- **History search.** Dialog history can be searched by speaker or text.
+- **Instanced grass.** Roadside tufts render as one instanced draw in village street scenes.
+
+## Bug fixes
+
+- **HUD keys.** Detection and quick settings labels use real locale keys.
+
 ## v5.0.0
 
 A visual upgrade with licensed CC0 assets, animated patrols, a Remaster quality tier, and a new mirror chapter.

@@ -1,0 +1,43 @@
+{
+  "id": "b28",
+  "hari": 7,
+  "jam": "10:00",
+  "pov": "dimas",
+  "scene": "balai_desa",
+  "scenes": {
+    "balai_desa": { "spawn": [0, 0, 0], "yaw": 0, "label": "b28.tempat.balai", "lighting": "pagi_desa" }
+  },
+  "onEnter": [
+    { "op": "objective", "id": "kabel", "text": "b28.obj.kabel" },
+    { "op": "checkpoint", "id": "b28" }
+  ],
+  "interactables": [
+    { "id": "panel_kabel", "prompt": "ui.interact", "position": [-2, 0, -3], "onUse": [
+      { "op": "startPuzzle", "id": "p12", "config": {
+        "type": "cable",
+        "title": "b28.puzzle.title",
+        "description": "b28.puzzle.desc",
+        "data": {
+          "pairs": ["merah", "kuning", "hijau", "biru"],
+          "rightOrder": ["hijau", "merah", "biru", "kuning"],
+          "hints": ["b28.puzzle.hint"]
+        },
+        "onSolve": [{ "op": "objective", "id": "sinyal", "text": "b28.obj.sinyal" }],
+        "onSkip": [{ "op": "objective", "id": "sinyal", "text": "b28.obj.sinyal" }],
+        "onHelp": [{ "op": "setEcho", "key": "help_p12", "value": true }]
+      } }
+    ] },
+    { "id": "pintu_balai2", "prompt": "ui.interact", "position": [0, 0, -6], "once": true, "goalFor": ["sinyal"], "onUse": [
+      { "op": "dialog", "node": "b28.pintu" }
+    ] }
+  ],
+  "dialogs": {
+    "b28.pintu": [
+      { "speaker": "Dimas", "text": "b28.pintu.1" },
+      { "speaker": "Dimas", "text": "b28.pintu.2", "choices": [
+        { "text": "b28.pintu.cA", "onSelect": [{ "op": "ending", "id": "ending_19" }] },
+        { "text": "b28.pintu.cB", "onSelect": [{ "op": "chapterEnd" }] }
+      ] }
+    ]
+  }
+}

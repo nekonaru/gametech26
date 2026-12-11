@@ -1,4 +1,4 @@
-import { UIElement } from './base.js';
+import { UIElement, createSelect } from './base.js';
 import { i18n, t } from '../core/i18n.js';
 import { achievementManager } from '../core/achievements.js';
 
@@ -20,6 +20,8 @@ export class GalleryScreen implements UIElement {
   private onBack: () => void;
   private endings: EndingData[] = [];
   private currentEnding: EndingData | null = null;
+  private filter: 'all' | 'unlocked' | 'locked' = 'all';
+  private filterSelect: HTMLSelectElement | null = null;
 
   constructor(onBack: () => void) {
     this.onBack = onBack;
@@ -41,6 +43,7 @@ export class GalleryScreen implements UIElement {
             <span data-i18n="ending.unlocked"></span>
           </div>
           <button id="gallery-back" class="ui-btn back-btn" data-i18n="ui.back"></button>
+          <span class="gallery-filter-slot"></span>
         </header>
         <div class="gallery-grid" id="gallery-grid"></div>
         <section class="gallery-achievements" id="gallery-achievements">
@@ -113,6 +116,21 @@ export class GalleryScreen implements UIElement {
   private onDetailBack = (): void => this.showGrid();
 
   private setupListeners(): void {
+    if (!this.filterSelect) {
+      const slot = this.element.querySelector('.gallery-filter-slot');
+      if (slot) {
+        this.filterSelect = createSelect(
+          [
+            { value: 'all', text: t('ending.filterAll') },
+            { value: 'unlocked', text: t('ending.unlocked') },
+            { value: 'locked', text: t('ending.locked') }
+          ],
+          this.filter,
+          (v) => { this.filter = v as 'all' | 'unlocked' | 'locked'; this.renderEndings(); }
+        );
+        slot.appendChild(this.filterSelect);
+      }
+    }
     const backBtn = this.element.querySelector('#gallery-back');
     const detailBack = this.element.querySelector('#detail-back');
     backBtn?.addEventListener('click', this.onBack);
@@ -141,7 +159,11 @@ export class GalleryScreen implements UIElement {
 
     if (!grid) return;
 
-    grid.innerHTML = this.endings.map((ending, index) => `
+    const visible = this.endings
+      .map((ending, index) => ({ ending, index }))
+      .filter(({ ending }) => this.filter === 'all' || (this.filter === 'unlocked' ? ending.unlocked : !ending.unlocked));
+
+    grid.innerHTML = visible.map(({ ending, index }) => `
       <div class="ending-card ${ending.unlocked ? 'unlocked' : 'locked'}" data-ending="${ending.id}">
         <div class="ending-number">${index + 1}</div>
         <div class="ending-icon">${ending.unlocked ? '🏆' : '🔒'}</div>

@@ -1,0 +1,56 @@
+{
+  "id": {
+    "b27": {
+      "tempat": { "kedai": "Kedai Kopi" },
+      "obj": {
+        "kata": "Buka kunci kata pada ponsel lama",
+        "arsip": "Periksa arsip di meja belakang"
+      },
+      "msg": {
+        "1": "Raka, ponsel lama di kedai masih menyimpan kata sandinya. Jangan buka kalau tidak perlu."
+      },
+      "puzzle": {
+        "title": "Kata Sandi",
+        "desc": "Empat roda huruf di ponsel lama. Kata yang dicari adalah nama judul di sampul kaset warung.",
+        "hint": "A S A P, seperti judul di sampul itu."
+      },
+      "arsip": {
+        "1": "Arsip lama menyimpan struk dan foto yang tidak pernah kukenal sebelumnya.",
+        "2": "Aku mengambil satu foto dan menyimpannya di ponselku."
+      },
+      "pintu": {
+        "1": "Pintu kedai terbuka ke pagi yang sibuk. Pesan Dimas masih di layarku.",
+        "2": "Aku bisa membalasnya sekarang atau menyimpannya.",
+        "cA": "Balas pesan Dimas sekarang",
+        "cB": "Simpan untuk nanti"
+      }
+    }
+  },
+  "en": {
+    "b27": {
+      "tempat": { "kedai": "Coffee Shop" },
+      "obj": {
+        "kata": "Open the word lock on the old phone",
+        "arsip": "Check the archive on the back table"
+      },
+      "msg": {
+        "1": "Raka, the old phone at the shop still holds its password. Do not open it unless you must."
+      },
+      "puzzle": {
+        "title": "Password",
+        "desc": "Four letter wheels on the old phone. The word sought is the title on the stall cassette cover.",
+        "hint": "A S A P, like the title on that cover."
+      },
+      "arsip": {
+        "1": "The old archive holds receipts and photos I never knew before.",
+        "2": "I take one photo and save it on my phone."
+      },
+      "pintu": {
+        "1": "The shop door opens into a busy morning. Dimas's message is still on my screen.",
+        "2": "I can reply now or keep it for later.",
+        "cA": "Reply to Dimas now",
+        "cB": "Save it for later"
+      }
+    }
+  }
+}

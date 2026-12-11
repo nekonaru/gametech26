@@ -16,13 +16,16 @@ import { gameState } from './state.js';
 import { scriptRunner } from './scriptRunner.js';
 import { interactionManager } from './interaction.js';
 import { journalManager } from './journal.js';
-import { phoneManager } from './phone.js';
+import { phoneManager, PhoneMessage } from './phone.js';
 import { chapterManager } from './chapter.js';
 import { tensionDirector } from './tension.js';
 import { ChaseDirector, ChaseStartData } from './chase.js';
 import { StealthDirector } from './stealth.js';
 import { CraftingDirector } from './crafting.js';
 import { loadEchoes, EchoEntry } from './echo.js';
+import { loadSchedules, isWithinHours, ScheduleEntry } from './schedule.js';
+import { QteScreen } from '../ui/qte.js';
+import { CreditsScreen } from '../ui/credits.js';
 import { ambienceDirector } from './ambience.js';
 import { endingManager } from './endings.js';
 import { BootScreen, LanguageSelectScreen } from '../ui/boot.js';
@@ -71,6 +74,7 @@ export class Game {
   private stealthDirector: StealthDirector | null = null;
   private craftingDirector: CraftingDirector | null = null;
   private echoData: Record<string, EchoEntry> = {};
+  private schedules: ScheduleEntry[] = [];
   private perceptionTimer = 0;
   private flashlight: THREE.SpotLight | null = null;
 
@@ -100,8 +104,11 @@ export class Game {
    */
   private dialogFaceTarget: THREE.Vector3 | null = null;
   private galleryScreen: GalleryScreen | null = null;
+  private creditsScreen: CreditsScreen | null = null;
   private chapterSelect: ChapterSelectScreen | null = null;
   private puzzleScreen: PuzzleScreen | null = null;
+  private qteScreen: QteScreen | null = null;
+  private qteActive = false;
   private endingScreen: EndingScreen | null = null;
   private prologueScreen: PrologueScreen | null = null;
 
@@ -181,6 +188,7 @@ export class Game {
       this.echoData = data;
       this.refreshPhoneEchoes();
     });
+    void loadSchedules().then(entries => { this.schedules = entries; });
 
     // Senter: sinar lebih terang dan menjangkau lebih jauh dari versi lama
     // (intensitas 2,6 / jarak 16 / decay 1,3) supaya lorong gelap terbaca
@@ -218,7 +226,8 @@ export class Game {
       onChapters: () => this.showChapterSelect(),
       onSettings: () => this.showSettings(),
       onExit: () => this.exitGame(),
-      onGallery: () => this.showGallery()
+      onGallery: () => this.showGallery(),
+      onCredits: () => this.showScreen(this.creditsScreen!)
     });
 
     this.settingsScreen = new SettingsScreen(() => this.hideSettings());
@@ -253,11 +262,13 @@ export class Game {
     this.phoneScreen = new PhoneScreen(() => this.hidePhone());
     this.dialogScreen = new DialogScreen(() => this.hideDialog());
     this.galleryScreen = new GalleryScreen(() => this.hideGallery());
+    this.creditsScreen = new CreditsScreen(() => this.returnFromOverlay());
     this.chapterSelect = new ChapterSelectScreen(
       () => this.hideChapterSelect(),
       (chapterId) => this.selectChapter(chapterId)
     );
     this.puzzleScreen = new PuzzleScreen();
+    this.qteScreen = new QteScreen();
 
     this.endingScreen = new EndingScreen(
       () => this.showMainMenu(),
@@ -410,8 +421,23 @@ export class Game {
       gameState.setEcho(data.id, true);
       this.refreshPhoneEchoes();
     });
+    eventBus.on<{ key?: string; timeoutMs?: number }>('qte:request', (data) => {
+      if (!this.qteScreen) return;
+      this.qteActive = true;
+      void this.qteScreen.present(data?.key ?? 'KeyE', data?.timeoutMs ?? 2500).then(success => {
+        this.qteActive = false;
+        eventBus.emit('qte:done', { success });
+      });
+    });
     eventBus.on<{ remaster: boolean }>('engine:qualityTier', (data) => {
       if (this.flashlight) this.flashlight.castShadow = !!data?.remaster;
+    });
+    eventBus.on('phone:capture', () => this.capturePhoto());
+    eventBus.on<{ message: PhoneMessage }>('ui:phoneMessage', (data) => {
+      if (data?.message) {
+        this.phoneScreen?.addMessage(data.message);
+        this.showToast(t('phone.title'), data.message.text ?? '', 3500);
+      }
     });
     eventBus.on('engine:contextLost', () => {      this.showToast(t('ui.contextLost'), t('ui.contextLostDesc'), 8000);
     });
@@ -453,6 +479,7 @@ export class Game {
       // oleh registerInteractables().
       this.syncHotbar();
       this.refreshKeyHints();
+      this.announceSchedule();
       // Aktifkan lagi interaksi; kalau tidak, permainan tetap nonaktif sampai
       // frame berikutnya (dan tidak ada frame sama sekali bila tab tersembunyi).
       interactionManager.setEnabled(!this.overlayActive && !gameState.get('inDialog'));
@@ -743,6 +770,14 @@ export class Game {
     this.showScreen(this.mainMenu!);
   }
 
+  /** Warga yang terjadwal di scene ini disapa lewat teks sensorik singkat. */
+  private announceSchedule(): void {
+    const sceneId = gameState.get('location').sceneId;
+    const jam = gameState.get('jam');
+    const entry = this.schedules.find(s => s.scene === sceneId && isWithinHours(jam, s.from, s.to));
+    if (entry) this.hud?.showSensoryText(t(entry.labelKey), 4000);
+  }
+
   private async newGame(): Promise<void> {
     gameState.reset();
     // Jangan tulis autosave di sini: state masih tanpa bab, dan autosave begitu
@@ -1024,7 +1059,7 @@ export class Game {
     // lalu lanjut berjalan). Murah: ketiga pemeriksaannya bawa early-return.
     this.refreshPointerHint();
 
-    const busy = this.overlayActive || gameState.get('inDialog');
+    const busy = this.overlayActive || gameState.get('inDialog') || this.qteActive;
     interactionManager.setEnabled(!busy);
 
     // Animasi pandangan (bangun, menghadap lawan bicara) maju tanpa syarat:
@@ -1425,6 +1460,34 @@ export class Game {
     });
   }
 
+  /**
+   * Tangkap frame saat ini. Render dipanggil sinkron tepat sebelum toDataURL
+   * supaya buffer kanvas belum dibersihkan browser (preserveDrawingBuffer
+   * mati demi performa), lalu diperkecil ke lebar 320 piksel.
+   */
+  private capturePhoto(): void {
+    if (!this.engine) return;
+    try {
+      this.engine.render(0);
+      const src = this.engine.canvas;
+      const width = 320;
+      const height = Math.max(1, Math.round((src.height / Math.max(1, src.width)) * width));
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.drawImage(src, 0, 0, width, height);
+      const url = canvas.toDataURL('image/jpeg', 0.72);
+      const photos = [...gameState.get('photos'), url].slice(-6);
+      gameState.set('photos', photos);
+      this.phoneScreen?.setPhotos(photos);
+      this.showToast(t('ui.photo'), t('ui.photoSaved'), 2500);
+    } catch (error) {
+      console.warn('[phone] gagal mengambil foto:', error);
+    }
+  }
+
   private refreshPhoneEchoes(): void {
     const collected = gameState.get('echo') ?? {};
     const entries = Object.entries(this.echoData)
@@ -1435,6 +1498,9 @@ export class Game {
 
   private showPhone(): void {
     this.refreshPhoneEchoes();
+    this.phoneScreen?.setPhotos(gameState.get('photos'));
+    this.phoneScreen?.setMessages(phoneManager.getMessages());
+    this.phoneScreen?.setCalls(phoneManager.getCalls());
     this.showScreen(this.phoneScreen!);
   }
 
@@ -2916,6 +2982,7 @@ export class Game {
     this.phoneScreen?.hide();
     this.dialogScreen?.hide();
     this.galleryScreen?.hide();
+    this.creditsScreen?.hide();
     this.chapterSelect?.hide();
     this.puzzleScreen?.hide();
     this.endingScreen?.hide();
@@ -2943,6 +3010,7 @@ export class Game {
     this.particles?.dispose();
     this.chaseDirector?.dispose();
     this.stealthDirector?.dispose();
+    this.qteScreen?.destroy();
   }
 }
 

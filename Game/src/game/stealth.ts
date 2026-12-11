@@ -4,6 +4,7 @@ import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { assetUrl } from '../core/paths.js';
 import { eventBus } from '../core/events.js';
 import { gameState } from './state.js';
+import { isWithinHours } from './schedule.js';
 
 export interface PatrolRoute {
   id: string;
@@ -12,6 +13,8 @@ export interface PatrolRoute {
   waitMs?: number;
   speed?: number;
   viewDistance?: number;
+  /** Rentang jam "HH:MM" patrol ini aktif. Di luar itu startPatrol dilewati. */
+  activeHours?: [string, string];
 }
 
 export interface HideZone {
@@ -83,6 +86,7 @@ export class StealthDirector {
   startPatrol(id: string, parent: THREE.Object3D): void {
     const route = this.routes.get(id);
     if (!route || this.active.has(id)) return;
+    if (route.activeHours && !isWithinHours(gameState.get('jam'), route.activeHours[0], route.activeHours[1])) return;
     const mesh = new THREE.Mesh(this.geometry, this.material);
     const first = route.points[0] ?? [0, 0];
     mesh.position.set(first[0], 0.7, first[1]);

@@ -13,6 +13,8 @@ export interface GraphicsSettings {
   maxFps: 30 | 60 | 0;
   /** Tingkat kualitas renderer. classic = PS1 bawaan, remaster = tajam. */
   quality: 'classic' | 'remaster';
+  /** Turunkan resolusi internal otomatis saat FPS rendah. */
+  adaptiveQuality: boolean;
   /**
    * Versi gaya render yang tersimpan di localStorage. Dinaikkan bila tampilan
    * berubah mendasar supaya setelan lama (mis. resolusi 360p) bisa dimigrasi
@@ -36,6 +38,15 @@ export interface ControlSettings {
   invertY: boolean;
   runToggle: boolean;
   keyBindings: Record<string, string>;
+  /** Indeks tombol gamepad standar per aksi. */
+  gamepadBindings: {
+    interact: number;
+    run: number;
+    crouch: number;
+    flashlight: number;
+    journal: number;
+    pause: number;
+  };
   joystickSize: number;
   joystickPosition: 'left' | 'right';
   /** HUD daftar petunjuk tombol kontekstual di sisi kanan layar. */
@@ -100,6 +111,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
     brightness: 1.0,
     maxFps: 60,
     quality: 'classic',
+    adaptiveQuality: false,
     styleVersion: GRAPHICS_STYLE_VERSION
   },
   audio: {
@@ -127,6 +139,14 @@ export const DEFAULT_SETTINGS: GameSettings = {
       phone: 'KeyQ',
       journal: 'Tab',
       pause: 'Escape'
+    },
+    gamepadBindings: {
+      interact: 0,
+      run: 7,
+      crouch: 6,
+      flashlight: 3,
+      journal: 4,
+      pause: 9
     },
     joystickSize: 120,
     joystickPosition: 'left',
@@ -330,6 +350,16 @@ export class SettingsManager {
     const gfx = settings.graphics as GraphicsSettings | undefined;
     if (gfx && gfx.quality !== 'classic' && gfx.quality !== 'remaster') {
       gfx.quality = DEFAULT_SETTINGS.graphics.quality;
+    }
+    const pad = settings.controls?.gamepadBindings as Record<string, unknown> | undefined;
+    if (pad) {
+      const defaults = DEFAULT_SETTINGS.controls.gamepadBindings;
+      for (const key of Object.keys(defaults) as Array<keyof typeof defaults>) {
+        const v = pad[key];
+        if (typeof v !== 'number' || !Number.isInteger(v) || v < 0 || v > 15) {
+          pad[key] = defaults[key];
+        }
+      }
     }
   }
 

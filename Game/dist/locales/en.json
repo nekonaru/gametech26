@@ -9,6 +9,7 @@
     "exit": "Exit",
     "mainMenu": "Back to Main Menu",
     "gallery": "Ending Gallery",
+    "credits": "Credits",
     "language": "Language"
   },
   "settings": {
@@ -36,6 +37,10 @@
     "brightness": "Brightness",
     "maxFps": "Max FPS",
     "quality": "Render Quality",
+    "adaptiveQuality": "Adaptive Quality (FPS)",
+    "padInteract": "Gamepad: Interact",
+    "padRun": "Gamepad: Run",
+    "padPause": "Gamepad: Pause",
     "qualityClassic": "Classic PS1",
     "qualityRemaster": "Sharp Remaster",
     "masterVolume": "Master Volume",
@@ -135,6 +140,10 @@
     "contextLostDesc": "The game is paused for a moment. Waiting for graphics to recover.",
     "contextRestored": "Graphics recovered",
     "contextRestoredDesc": "The game continues.",
+    "qte": "Press it!",
+    "photo": "Photo",
+    "photoSaved": "Photo saved on the phone.",
+    "space": "Space",
     "back": "Back",
     "next": "Next",
     "skip": "Skip",
@@ -195,6 +204,7 @@
     "autoPlayOn": "P • Auto-play: ON",
     "autoPlayOff": "P • Auto-play: OFF",
     "history": "Dialog History",
+    "searchHistory": "Search history...",
     "choicePrefix": "Choice: ",
     "willBeRemembered": "This will be remembered..."
   },
@@ -205,6 +215,9 @@
     "flashlight": "Flashlight",
     "radio": "Radio",
     "echo": "Recordings",
+    "camera": "Camera",
+    "capture": "Take Photo",
+    "cameraEmpty": "No photos yet.",
     "echoEmpty": "No recordings found yet.",
     "debt": "Debt",
     "noMessages": "No messages",
@@ -333,6 +346,7 @@
     "ending": "Ending",
     "unlocked": "Ending unlocked: ",
     "locked": "Locked",
+    "filterAll": "All",
     "gallery": "Ending Gallery",
     "replay": "Replay",
     "chapterSelect": "Chapter Select",
@@ -352,6 +366,10 @@
     "ending14": "What Was Kept",
     "ending15": "To the End",
     "ending16": "Late Reflection",
+    "ending17": "The Same Steps",
+    "ending18": "The Read Message",
+    "ending19": "Last Signal",
+    "ending20": "The Last Run",
     "epilog": "Epilogue",
     "fateDimas": "Dimas's fate",
     "fateRudi": "Rudi's fate"
@@ -422,5 +440,18 @@
       "title": "The Self Lit Candle",
       "body": "A short recording from the night the candle in the lane lit itself without anyone touching it."
     }
+  },
+  "schedule": {
+    "rudiBalai": "Rudi is seen at the village hall this morning.",
+    "rudiKedai": "Rudi is usually at the coffee shop near noon.",
+    "makyahWarung": "Mak Yah is at her stall."
+  },
+  "credits": {
+    "title": "Credits",
+    "teamTitle": "Team",
+    "team": "Asap yang Tak Padam is made by BD Games: story, code, and design. All text is available in Indonesian and English.",
+    "assetsTitle": "Open Licensed Assets",
+    "assets": "Patrol character by KayKit (CC0). Wood textures by Poly Haven (CC0). Recorded audio by Mixkit. Full details are in ASSET_SOURCES docs in the repository.",
+    "thanks": "Thank you to every player who finishes the story."
   }
 }

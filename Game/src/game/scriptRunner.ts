@@ -3,6 +3,7 @@ import { eventBus, GameEvents } from '../core/events.js';
 import { i18n, t } from '../core/i18n.js';
 import { saveManager } from '../core/save.js';
 import { audioManager } from '../core/audio.js';
+import { settingsManager } from '../core/settings.js';
 import { AUDIO_SAMPLES } from '../core/audioSamples.js';
 import { collectChapterAudioKeys } from './audioKeys.js';
 import { assetUrl } from '../core/paths.js';
@@ -647,6 +648,17 @@ export class ScriptRunner {
       case 'setPerception':
         gameState.setVariable('keyakinan', Math.max(0, Math.min(9, Math.round(op.value ?? gameState.getVariable('keyakinan') + (op.delta || 0)))));
         break;
+      case 'qte': {
+        const success = await this.runQte(op);
+        await this.executeOperations(success ? (op.success ?? []) : (op.fail ?? []));
+        break;
+      }
+      case 'phoneMessage':
+        eventBus.emit('phone:addMessage', {
+          from: typeof op.from === 'string' ? op.from : 'Rudi',
+          text: t(String(op.text ?? ''))
+        });
+        break;
       case 'craft':
         eventBus.emit('craft:run', { id: op.recipe });
         break;
@@ -700,6 +712,28 @@ export class ScriptRunner {
       default:
         console.warn(`Unknown operation: ${op.op}`);
     }
+  }
+
+  /**
+   * QTE selalu selesai dalam timeout-nya, jadi rantai skrip tidak pernah
+   * menggantung. Mode Naratif otomatis berhasil supaya pemain cerita tidak
+   * dihukum oleh gerak cepat.
+   */
+  private async runQte(op: ScriptOperation): Promise<boolean> {
+    if (settingsManager.get('accessibility').narrativeMode) return true;
+    return new Promise(resolve => {
+      const handler = (data: { success?: unknown }) => {
+        if (data && typeof data.success === 'boolean') {
+          eventBus.off('qte:done', handler);
+          resolve(data.success);
+        }
+      };
+      eventBus.on<{ success?: unknown }>('qte:done', handler);
+      eventBus.emit('qte:request', {
+        key: typeof op.key === 'string' ? op.key : 'KeyE',
+        timeoutMs: Number.isFinite(op.timeout) && op.timeout > 0 ? op.timeout : 2500
+      });
+    });
   }
 
   private evaluateCondition(condition: string): boolean {
