@@ -5,43 +5,145 @@
   "pov": "raka",
   "scene": "lorong_bayang",
   "scenes": {
-    "lorong_bayang": { "spawn": [0, 0, 0], "yaw": 0, "label": "b29.tempat.lorong", "lighting": "pagi_desa" }
+    "lorong_bayang": {
+      "spawn": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "label": "b29.tempat.lorong",
+      "lighting": "pagi_desa"
+    }
   },
   "onEnter": [
-    { "op": "objective", "id": "lari", "text": "b29.obj.lari" },
-    { "op": "checkpoint", "id": "b29" }
+    {
+      "op": "setLighting",
+      "preset": "pagi_desa",
+      "transition": 1.5
+    },
+    {
+      "op": "objective",
+      "id": "lari",
+      "text": "b29.obj.lari"
+    },
+    {
+      "op": "checkpoint",
+      "id": "b29"
+    }
   ],
   "interactables": [
-    { "id": "lompat_parit", "prompt": "ui.interact", "position": [0, 0, -3], "onUse": [
-      { "op": "qte", "key": "KeyE", "timeout": 2500,
-        "success": [
-          { "op": "objective", "id": "lolos", "text": "b29.obj.lolos" },
-          { "op": "dialog", "node": "b29.lolos" }
-        ],
-        "fail": [
-          { "op": "dialog", "node": "b29.gagal" }
-        ] }
-    ] },
-    { "id": "pintu_terakhir", "prompt": "ui.interact", "position": [0, 0, -7], "once": true, "goalFor": ["lolos"], "onUse": [
-      { "op": "dialog", "node": "b29.pintu" }
-    ] }
+    {
+      "id": "lompat_parit",
+      "prompt": "ui.interact",
+      "position": [
+        0,
+        0,
+        -3
+      ],
+      "onUse": [
+        {
+          "op": "qte",
+          "key": "KeyE",
+          "timeout": 2500,
+          "success": [
+            {
+              "op": "objective",
+              "id": "lolos",
+              "text": "b29.obj.lolos"
+            },
+            {
+              "op": "dialog",
+              "node": "b29.lolos"
+            }
+          ],
+          "fail": [
+            {
+              "op": "dialog",
+              "node": "b29.gagal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pintu_terakhir",
+      "prompt": "ui.interact",
+      "position": [
+        0,
+        0,
+        -7
+      ],
+      "once": true,
+      "goalFor": [
+        "lolos"
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b29.pintu"
+        }
+      ]
+    }
   ],
   "dialogs": {
     "b29.lolos": [
-      { "speaker": "Raka", "text": "b29.lolos.1" },
-      { "speaker": "Raka", "text": "b29.lolos.2" }
+      {
+        "speaker": "Raka",
+        "text": "b29.lolos.1"
+      },
+      {
+        "speaker": "Raka",
+        "text": "b29.lolos.2"
+      }
     ],
     "b29.gagal": [
-      { "speaker": "Raka", "text": "b29.gagal.1" },
-      { "speaker": "Raka", "text": "b29.gagal.2" }
+      {
+        "speaker": "Raka",
+        "text": "b29.gagal.1"
+      },
+      {
+        "speaker": "Raka",
+        "text": "b29.gagal.2"
+      }
     ],
     "b29.pintu": [
-      { "speaker": "Raka", "text": "b29.pintu.1" },
-      { "speaker": "Raka", "text": "b29.pintu.2", "choices": [
-        { "text": "b29.pintu.cA", "onSelect": [{ "op": "ending", "id": "ending_20" }] },
-        { "text": "b29.pintu.cB", "onSelect": [{ "op": "chapterEnd" }] },
-        { "text": "b29.pintu.cC", "onSelect": [{ "op": "loadScene", "scene": "b29alt" }] }
-      ] }
+      {
+        "speaker": "Raka",
+        "text": "b29.pintu.1"
+      },
+      {
+        "speaker": "Raka",
+        "text": "b29.pintu.2",
+        "choices": [
+          {
+            "text": "b29.pintu.cA",
+            "onSelect": [
+              {
+                "op": "ending",
+                "id": "ending_20"
+              }
+            ]
+          },
+          {
+            "text": "b29.pintu.cB",
+            "onSelect": [
+              {
+                "op": "chapterEnd"
+              }
+            ]
+          },
+          {
+            "text": "b29.pintu.cC",
+            "onSelect": [
+              {
+                "op": "loadScene",
+                "scene": "b29alt"
+              }
+            ]
+          }
+        ]
+      }
     ]
   }
 }

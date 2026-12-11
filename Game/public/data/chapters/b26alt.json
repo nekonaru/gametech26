@@ -5,26 +5,77 @@
   "pov": "dimas",
   "scene": "hutan_kecil",
   "scenes": {
-    "hutan_kecil": { "spawn": [0, 0, 0], "yaw": 0, "label": "b26alt.tempat.hutan", "lighting": "pagi_desa" }
+    "hutan_kecil": {
+      "spawn": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "label": "b26alt.tempat.hutan",
+      "lighting": "pagi_desa"
+    }
   },
   "onEnter": [
-    { "op": "objective", "id": "keluar", "text": "b26alt.obj.keluar" },
-    { "op": "dialog", "node": "b26alt.pembuka" }
+    {
+      "op": "setLighting",
+      "preset": "pagi_desa",
+      "transition": 1.5
+    },
+    {
+      "op": "objective",
+      "id": "keluar",
+      "text": "b26alt.obj.keluar"
+    },
+    {
+      "op": "dialog",
+      "node": "b26alt.pembuka"
+    }
   ],
   "interactables": [
-    { "id": "jalan_keluar", "prompt": "ui.interact", "position": [0, 0, -6], "once": true, "goalFor": ["keluar"], "onUse": [
-      { "op": "dialog", "node": "b26alt.keluar" },
-      { "op": "chapterEnd" }
-    ] }
+    {
+      "id": "jalan_keluar",
+      "prompt": "ui.interact",
+      "position": [
+        0,
+        0,
+        -6
+      ],
+      "once": true,
+      "goalFor": [
+        "keluar"
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b26alt.keluar"
+        },
+        {
+          "op": "chapterEnd"
+        }
+      ]
+    }
   ],
   "dialogs": {
     "b26alt.pembuka": [
-      { "speaker": "Dimas", "text": "b26alt.pembuka.1" },
-      { "speaker": "Dimas", "text": "b26alt.pembuka.2" }
+      {
+        "speaker": "Dimas",
+        "text": "b26alt.pembuka.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b26alt.pembuka.2"
+      }
     ],
     "b26alt.keluar": [
-      { "speaker": "Dimas", "text": "b26alt.keluar.1" },
-      { "speaker": "Dimas", "text": "b26alt.keluar.2" }
+      {
+        "speaker": "Dimas",
+        "text": "b26alt.keluar.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b26alt.keluar.2"
+      }
     ]
   }
 }
