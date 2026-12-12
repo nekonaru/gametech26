@@ -1,0 +1,81 @@
+{
+  "id": "b27alt",
+  "hari": 7,
+  "jam": "09:45",
+  "pov": "raka",
+  "scene": "warung_mak_yah",
+  "scenes": {
+    "warung_mak_yah": {
+      "spawn": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "label": "b27alt.tempat.warung",
+      "lighting": "pagi_desa"
+    }
+  },
+  "onEnter": [
+    {
+      "op": "setLighting",
+      "preset": "pagi_desa",
+      "transition": 1.5
+    },
+    {
+      "op": "objective",
+      "id": "jalan",
+      "text": "b27alt.obj.jalan"
+    },
+    {
+      "op": "dialog",
+      "node": "b27alt.pembuka"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "jalan_belakang",
+      "prompt": "ui.interact",
+      "position": [
+        0,
+        0,
+        -6
+      ],
+      "once": true,
+      "goalFor": [
+        "jalan"
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b27alt.jalan"
+        },
+        {
+          "op": "chapterEnd"
+        }
+      ]
+    }
+  ],
+  "dialogs": {
+    "b27alt.pembuka": [
+      {
+        "speaker": "Raka",
+        "text": "b27alt.pembuka.1"
+      },
+      {
+        "speaker": "Raka",
+        "text": "b27alt.pembuka.2"
+      }
+    ],
+    "b27alt.jalan": [
+      {
+        "speaker": "Raka",
+        "text": "b27alt.jalan.1"
+      },
+      {
+        "speaker": "Raka",
+        "text": "b27alt.jalan.2"
+      }
+    ]
+  }
+}

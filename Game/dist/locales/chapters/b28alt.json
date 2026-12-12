@@ -1,0 +1,30 @@
+{
+  "id": {
+    "b28alt": {
+      "tempat": { "ladang": "Ladang Joy" },
+      "obj": { "seberang": "Menyeberang ladang menuju tepi hutan" },
+      "pembuka": {
+        "1": "Ladang Joy kosong di pagi ini. Barisan tanaman basah oleh embun yang belum kering.",
+        "2": "Sinyal balai masih berdengung di kepalaku. Aku menyeberang sebelum panas naik."
+      },
+      "seberang": {
+        "1": "Tepi hutan terlihat di seberang ladang. Tidak ada jejak kaki baru di tanah basah.",
+        "2": "Aku sampai di tepi hutan sambil mendengarkan lagu pagi dari radio balai."
+      }
+    }
+  },
+  "en": {
+    "b28alt": {
+      "tempat": { "ladang": "Joy Field" },
+      "obj": { "seberang": "Cross the field to the forest edge" },
+      "pembuka": {
+        "1": "Joy field is empty this morning. The crop rows are wet with undried dew.",
+        "2": "The hall signal still hums in my head. I cross before the heat rises."
+      },
+      "seberang": {
+        "1": "The forest edge is visible across the field. No new footprints in the wet soil.",
+        "2": "I reach the forest edge while listening to the morning song from the hall radio."
+      }
+    }
+  }
+}

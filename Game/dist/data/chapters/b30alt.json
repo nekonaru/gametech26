@@ -1,0 +1,81 @@
+{
+  "id": "b30alt",
+  "hari": 7,
+  "jam": "12:15",
+  "pov": "dimas",
+  "scene": "tepi_hutan",
+  "scenes": {
+    "tepi_hutan": {
+      "spawn": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "label": "b30alt.tempat.tepi",
+      "lighting": "pagi_desa"
+    }
+  },
+  "onEnter": [
+    {
+      "op": "setLighting",
+      "preset": "pagi_desa",
+      "transition": 1.5
+    },
+    {
+      "op": "objective",
+      "id": "tunggu",
+      "text": "b30alt.obj.tunggu"
+    },
+    {
+      "op": "dialog",
+      "node": "b30alt.pembuka"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "jalan_pulang_tepi",
+      "prompt": "ui.interact",
+      "position": [
+        0,
+        0,
+        -6
+      ],
+      "once": true,
+      "goalFor": [
+        "tunggu"
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b30alt.jalan"
+        },
+        {
+          "op": "chapterEnd"
+        }
+      ]
+    }
+  ],
+  "dialogs": {
+    "b30alt.pembuka": [
+      {
+        "speaker": "Dimas",
+        "text": "b30alt.pembuka.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b30alt.pembuka.2"
+      }
+    ],
+    "b30alt.jalan": [
+      {
+        "speaker": "Dimas",
+        "text": "b30alt.jalan.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b30alt.jalan.2"
+      }
+    ]
+  }
+}
