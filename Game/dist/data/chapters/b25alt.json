@@ -1,0 +1,43 @@
+{
+  "id": "b25alt",
+  "hari": 7,
+  "jam": "07:15",
+  "pov": "raka",
+  "scene": "jalan_desa",
+  "scenes": {
+    "jalan_desa": {
+      "spawn": [0, 0, 0],
+      "yaw": 0,
+      "label": "b25alt.tempat.jalan",
+      "lighting": "pagi_desa"
+    }
+  },
+  "onEnter": [
+    { "op": "setLighting", "preset": "pagi_desa", "transition": 1.5 },
+    { "op": "objective", "id": "putar", "text": "b25alt.obj.putar" },
+    { "op": "dialog", "node": "b25alt.pembuka" }
+  ],
+  "interactables": [
+    {
+      "id": "jalan_putar",
+      "prompt": "ui.interact",
+      "position": [0, 0, -6],
+      "once": true,
+      "goalFor": ["putar"],
+      "onUse": [
+        { "op": "dialog", "node": "b25alt.jalan" },
+        { "op": "chapterEnd" }
+      ]
+    }
+  ],
+  "dialogs": {
+    "b25alt.pembuka": [
+      { "speaker": "Raka", "text": "b25alt.pembuka.1" },
+      { "speaker": "Raka", "text": "b25alt.pembuka.2" }
+    ],
+    "b25alt.jalan": [
+      { "speaker": "Raka", "text": "b25alt.jalan.1" },
+      { "speaker": "Raka", "text": "b25alt.jalan.2" }
+    ]
+  }
+}

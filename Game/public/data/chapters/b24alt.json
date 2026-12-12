@@ -1,0 +1,43 @@
+{
+  "id": "b24alt",
+  "hari": 7,
+  "jam": "06:45",
+  "pov": "dimas",
+  "scene": "gubuk_briefing",
+  "scenes": {
+    "gubuk_briefing": {
+      "spawn": [0, 0, 0],
+      "yaw": 0,
+      "label": "b24alt.tempat.gubuk",
+      "lighting": "pagi_desa"
+    }
+  },
+  "onEnter": [
+    { "op": "setLighting", "preset": "pagi_desa", "transition": 1.5 },
+    { "op": "objective", "id": "dengar", "text": "b24alt.obj.dengar" },
+    { "op": "dialog", "node": "b24alt.pembuka" }
+  ],
+  "interactables": [
+    {
+      "id": "pintu_gubuk",
+      "prompt": "ui.interact",
+      "position": [0, 0, -6],
+      "once": true,
+      "goalFor": ["dengar"],
+      "onUse": [
+        { "op": "dialog", "node": "b24alt.keluar" },
+        { "op": "chapterEnd" }
+      ]
+    }
+  ],
+  "dialogs": {
+    "b24alt.pembuka": [
+      { "speaker": "Dimas", "text": "b24alt.pembuka.1" },
+      { "speaker": "Dimas", "text": "b24alt.pembuka.2" }
+    ],
+    "b24alt.keluar": [
+      { "speaker": "Dimas", "text": "b24alt.keluar.1" },
+      { "speaker": "Dimas", "text": "b24alt.keluar.2" }
+    ]
+  }
+}

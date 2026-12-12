@@ -1,3 +1,21 @@
+## v14.0.0
+
+A polish update: two more branch chapters completing the b24 to b30 door pattern, fully typed puzzle data, and tree LOD.
+
+## New features
+
+- **B24ALT Gubuk Belakang Balai.** The hall door gains a third choice to the briefing hut radio.
+- **B25ALT Memutar dari Kedai.** The mirror door gains a third choice around through the village road. The chapter set now has 41 JSON files.
+- **Tree LOD.** Individual trees swap their two crowns for one cone beyond 40 meters, keeping the trunk collider unchanged.
+
+## Improvements
+
+- **Lint hygiene.** Puzzle data is now a typed PuzzleData shape, lowering warnings from 18 to 1. The remaining warning is the free form script operation index.
+
+## Bug fixes
+
+- **Puzzle field guards.** Jigsaw images, evidence slots, and navigation instructions now go through typed fallbacks instead of unchecked any values.
+
 ## v13.0.0
 
 A branching update: three new alternate chapters behind the door choices of b27, b28, and b30, plus typed save layers everywhere else.

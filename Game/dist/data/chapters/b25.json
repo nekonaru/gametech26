@@ -184,6 +184,15 @@
                 "op": "chapterEnd"
               }
             ]
+          },
+          {
+            "text": "b25.pintu.cC",
+            "onSelect": [
+              {
+                "op": "loadScene",
+                "scene": "b25alt"
+              }
+            ]
           }
         ]
       }

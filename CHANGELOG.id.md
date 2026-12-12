@@ -1,3 +1,21 @@
+## v14.0.0
+
+Paket poles: dua bab cabang lagi melengkapi pola pintu b24 sampai b30, data puzzle diketikan penuh, dan LOD pohon.
+
+## Fitur baru
+
+- **B24ALT Gubuk Belakang Balai.** Pintu balai mendapat pilihan ketiga ke radio gubuk briefing.
+- **B25ALT Memutar dari Kedai.** Pintu cermin mendapat pilihan ketiga memutar lewat jalan desa. Total bab kini 41 file JSON.
+- **LOD pohon.** Pohon individual menukar dua mahkotanya menjadi satu kerucut di jarak lebih dari 40 meter, collider batang tetap sama.
+
+## Peningkatan
+
+- **Kebersihan lint.** Data puzzle kini berbentuk PuzzleData diketikan, menurunkan warning dari 18 menjadi 1. Sisa satu warning adalah indeks operasi skrip bentuk bebas.
+
+## Perbaikan bug
+
+- **Penjaga field puzzle.** Gambar jigsaw, slot evidence, dan instruksi navigasi kini lewat fallback diketikan, bukan nilai any tak tercek.
+
 ## v13.0.0
 
 Paket cabang: tiga bab alternatif baru di balik pilihan pintu b27, b28, dan b30, plus lapisan save diketikan penuh di tempat lain.

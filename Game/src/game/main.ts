@@ -40,7 +40,7 @@ import { InventoryScreen } from '../ui/inventory.js';
 import { PhoneScreen } from '../ui/phone.js';
 import { DialogScreen } from '../ui/dialog.js';
 import { GalleryScreen, ChapterSelectScreen, EndingData } from '../ui/gallery.js';
-import { PuzzleScreen, PuzzleConfig } from '../ui/puzzleUI.js';
+import { PuzzleScreen, PuzzleConfig, PuzzleData } from '../ui/puzzleUI.js';
 import { showControlsHint, maybeShowControlsOnce, hideControlsHint } from '../ui/controls.js';
 import { EndingScreen } from '../ui/ending.js';
 import { PrologueScreen } from '../ui/prologue.js';
@@ -1672,7 +1672,7 @@ export class Game {
     const cfg: PuzzleConfig = { ...config, id: puzzleId, onSkip: () => {}, onSolve: () => {}, onHelp: () => {} };
     if (config.data && typeof config.data === 'object') {
       // translate on a copy so replaying the same puzzle never double translates
-      cfg.data = JSON.parse(JSON.stringify(config.data)) as unknown;
+      cfg.data = JSON.parse(JSON.stringify(config.data)) as PuzzleData;
     }
     // Callback dari JSON bab berbentuk daftar operasi, bukan fungsi.
     const runOps = (ops: unknown): void => {

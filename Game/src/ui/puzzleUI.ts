@@ -8,13 +8,38 @@ import { assetUrl } from '../core/paths.js';
 /** Help unlocks after two minutes without progress, per the design document. */
 const HELP_DELAY_MS = 120000;
 
+export interface PuzzleData {
+  [key: string]: unknown;
+  code?: string;
+  choices?: string[];
+  answer?: string;
+  solution?: unknown;
+  initial?: number[];
+  sequence?: number[];
+  pairs?: string[];
+  rightOrder?: string[];
+  word?: string;
+  digits?: number;
+  hints?: unknown[];
+  pieces?: Array<{ id: string; rotation?: number; image?: string } & Record<string, unknown>>;
+  gridSize?: { cols: number; rows: number };
+  dates?: Array<{ day: number | string; month: string } & Record<string, unknown>>;
+  events?: Array<{ title: string; description: string } & Record<string, unknown>>;
+  clues?: Array<{ id: string; name: string } & Record<string, unknown>>;
+  categories?: Array<{ id: string; name: string; slots?: number } & Record<string, unknown>>;
+  landmarks?: Array<{ name: string; direction: number } & Record<string, unknown>>;
+  instructions?: unknown[];
+  rings?: number;
+  speeds?: number[];
+}
+
 export interface PuzzleConfig {
   id: string;
   type: 'dial' | 'jigsaw' | 'calendar' | 'evidence' | 'navigation' | 'timing' | 'morse' | 'keypad' | 'mirror' | 'knock' | 'cable' | 'cipher';
   title: string;
   description: string;
-  data: any;
-  onSolve: (result: any) => void;
+  data: PuzzleData;
+  onSolve: (result: unknown) => void;
   onSkip: () => void;
   onHelp: () => void;
 }
@@ -436,7 +461,7 @@ export class PuzzleScreen implements UIElement {
           `).join('')}
         </div>
         <div class="dial-hints">
-          ${hints.map((h: any) => `<p>${h}</p>`).join('')}
+          ${hints.map((h) => `<p>${String(h)}</p>`).join('')}
         </div>
         <button class="ui-btn primary dial-submit" data-i18n="ui.confirm"></button>
       </div>
@@ -506,7 +531,7 @@ export class PuzzleScreen implements UIElement {
         </div>
         <div class="jigsaw-pieces">
           ${shuffled.map((piece, i) => `
-            <div class="jigsaw-piece" draggable="true" data-piece="${piece.id}" data-index="${i}" style="background-image: url(${assetUrl(piece.image)}); transform: rotate(${piece.rotation || 0}deg);">
+            <div class="jigsaw-piece" draggable="true" data-piece="${piece.id}" data-index="${i}" style="background-image: url(${assetUrl(piece.image ?? '')}); transform: rotate(${piece.rotation || 0}deg);">
               <button class="rotate-btn" data-piece="${piece.id}">↻</button>
             </div>
           `).join('')}
@@ -516,7 +541,7 @@ export class PuzzleScreen implements UIElement {
     `;
 
     const rotations: Record<string, number> = {};
-    pieces.forEach((p: any) => rotations[p.id] = p.rotation || 0);
+    pieces.forEach((p) => { rotations[p.id] = p.rotation || 0; });
 
     const pieces_el = container.querySelectorAll<HTMLElement>('.jigsaw-piece');
     const slots = container.querySelectorAll<HTMLElement>('.jigsaw-slot');
@@ -601,7 +626,7 @@ export class PuzzleScreen implements UIElement {
     container.querySelector('.jigsaw-submit')?.addEventListener('click', (ev) => {
       const order: string[] = Array.isArray(config.data?.solution)
         ? config.data.solution
-        : pieces.map((p: any) => p.id);
+        : pieces.map((p) => p.id);
 
       let correct = true;
       let filled = 0;
@@ -631,7 +656,7 @@ export class PuzzleScreen implements UIElement {
     container.innerHTML = `
       <div class="calendar-puzzle">
         <div class="calendar-events">
-          ${events.map((evt: any, i: number) => `
+          ${events.map((evt, i: number) => `
             <div class="event-card" draggable="true" data-event="${i}">
               <span class="event-title">${evt.title}</span>
               <span class="event-desc">${evt.description}</span>
@@ -639,7 +664,7 @@ export class PuzzleScreen implements UIElement {
           `).join('')}
         </div>
         <div class="calendar-grid">
-          ${dates.map((date: any, i: number) => `
+          ${dates.map((date, i: number) => `
             <div class="calendar-day" data-date="${date}" data-index="${i}">
               <span class="day-number">${date.day}</span>
               <span class="day-month">${date.month}</span>
@@ -725,20 +750,20 @@ export class PuzzleScreen implements UIElement {
     container.querySelector('.calendar-submit')?.addEventListener('click', (ev) => {
       const order: number[] = Array.isArray(config.data?.solution)
         ? config.data.solution
-        : dates.map((_: any, i: number) => i);
+        : dates.map((_date, i: number) => i);
 
       // Baca penempahan dari DOM, bukan dari catatan yang menumpuk: begitu
       // kartu dipindah, catatan lama ikut usang dan bisa membuat jawaban benar
       // dianggap salah.
       const assignments: Record<number, number> = {};
-      events.forEach((_: any, i: number) => {
+      events.forEach((_evt, i: number) => {
         const card = container.querySelector<HTMLElement>(`.event-card[data-event="${i}"]`);
         const day = card?.closest('.calendar-day') as HTMLElement | null;
         if (day) assignments[i] = parseInt(day.dataset.index!, 10);
       });
 
-      const complete = events.every((_: any, i: number) => Number.isInteger(assignments[i]));
-      const correct = complete && events.every((_: any, i: number) => assignments[i] === order[i]);
+      const complete = events.every((_evt, i: number) => Number.isInteger(assignments[i]));
+      const correct = complete && events.every((_evt, i: number) => assignments[i] === order[i]);
 
       if (!correct) {
         this.wrongFeedback(ev.currentTarget as HTMLElement);
@@ -754,14 +779,14 @@ export class PuzzleScreen implements UIElement {
     container.innerHTML = `
       <div class="evidence-puzzle">
         <div class="evidence-clues">
-          ${clues.map((clue: any) => `
+          ${clues.map((clue) => `
             <div class="evidence-clue" draggable="true" data-clue="${clue.id}">
               <span>${clue.name}</span>
             </div>
           `).join('')}
         </div>
         <div class="evidence-board">
-          ${categories.map((cat: any) => `
+          ${categories.map((cat) => `
             <div class="evidence-category" data-category="${cat.id}">
               <h4 data-i18n="journal.categories.${cat.id}">${cat.name}</h4>
               <div class="evidence-slots">
@@ -840,7 +865,7 @@ export class PuzzleScreen implements UIElement {
     });
 
     container.querySelector('.evidence-submit')?.addEventListener('click', (ev) => {
-      const solution: Record<string, string> | undefined = config.data?.solution;
+      const solution = config.data?.solution as Record<string, string> | undefined;
 
       // Bangun ulang dari DOM: catatan penempatan yang menumpuk menyimpan
       // bekas kategori lama, sehingga jawaban benar bisa dianggap salah.
@@ -854,12 +879,12 @@ export class PuzzleScreen implements UIElement {
 
       let correct = true;
       if (solution) {
-        clues.forEach((clue: any) => {
+        clues.forEach((clue) => {
           const category = Object.keys(placements).find(cat => placements[cat].includes(clue.id));
           if (!category || solution[clue.id] !== category) correct = false;
         });
       } else {
-        correct = clues.every((clue: any) =>
+        correct = clues.every((clue) =>
           Object.keys(placements).some(cat => placements[cat].includes(clue.id))
         );
       }
@@ -890,7 +915,7 @@ export class PuzzleScreen implements UIElement {
         </div>
         <div class="nav-instruction">${instructions[currentStep] || ''}</div>
         <div class="nav-landmarks">
-          ${landmarks.map((lm: any, i: number) => `
+          ${landmarks.map((lm, i: number) => `
             <button class="ui-btn landmark-btn ${i === 0 ? 'active' : ''}" data-landmark="${i}">
               ${lm.name} (${lm.direction}°)
             </button>
@@ -911,7 +936,7 @@ export class PuzzleScreen implements UIElement {
     const showStep = (index: number): void => {
       landmarks_el.forEach(b => b.classList.remove('active'));
       landmarks_el[index]?.classList.add('active');
-      if (instruction && instructions[index]) instruction.textContent = instructions[index];
+      if (instruction && instructions[index]) instruction.textContent = String(instructions[index]);
     };
 
     container.querySelectorAll<HTMLElement>('.nav-turn').forEach(btn => {
@@ -930,7 +955,7 @@ export class PuzzleScreen implements UIElement {
         // dan menyelesaikan puzzle tanpa navigasi apa pun.
         landmarks_el.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        if (instruction && instructions[i]) instruction.textContent = instructions[i];
+        if (instruction && instructions[i]) instruction.textContent = String(instructions[i]);
       });
     });
 
@@ -943,7 +968,7 @@ export class PuzzleScreen implements UIElement {
       if (delta <= 22.5) {
         currentStep++;
         if (currentStep >= landmarks.length) {
-          config.onSolve({ success: true, path: landmarks.map((l: any) => l.name) });
+          config.onSolve({ success: true, path: landmarks.map((l) => l.name) });
         } else {
           showStep(currentStep);
         }
