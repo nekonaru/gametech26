@@ -55,7 +55,7 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 | **36 bab JSON** | B1 sampai B30 plus B5B, B10ALT, B12B, B15-ALT, B26ALT, dan B29ALT; dua POV (Dimas/Raka), 4 bab cabang opsional |
 | **20 ending + epilog** | Pohon keputusan diuji unit untuk semua cabang, termasuk true ending |
 | **Indonesia + English** | Seluruh teks lewat i18n, simetri ID/EN diaudit otomatis |
-| **Pilih Babak & galeri** | Ulangi babak terbuka dari menu utama; galeri ending + pencapaian Detektif |
+| **Pilih Babak & galeri** | Ulangi babak terbuka dari menu utama; galeri ending + 4 pencapaian |
 
 ### Gameplay
 
@@ -63,7 +63,6 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 |-------|------------|
 | **Penanda 3 bentuk** | NPC (ketupat di atas kepala), objek dinding (ketupat bersayap), objek meja/lantai (chevron + pilar cahaya): beda bentuk, bukan cuma warna |
 | **Jurnal & papan petunjuk** | Clue, evidence board dengan penarikan kartu, ringkasan hari + daftar clue terlewat |
-| **6 puzzle unik** | Dial laci, struk robek, kalender dinding, papan petunjuk, jalan berputar, timing cincin; semua punya Bantuan dan Lewati |
 | **Bayang pengikut** | Bab B21 memakai scene lorong baru dan bayang yang mengikuti pemain lewat op startChase dan stopChase; nonaktif di Mode Naratif dan Horor Lembut |
 | **Stealth dan sembunyi** | Bab B22 menghadirkan patroli, meter deteksi, kerucut pandang patrol, cincin zona sembunyi, dan tempat sembunyi; jongkok mengurangi deteksi, lari menaikkannya |
 | **Crafting** | Resep kabel dan baterai menjadi senter darurat lewat panel Rakit di inventaris |
@@ -84,14 +83,14 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 
 | Fitur | Keterangan |
 |-------|------------|
-| **Gaya PS1** | Render internal 360p, vertex snapping, dithering, kuantisasi warna, kabut |
+| **Gaya PS1** | Vertex snapping, dithering, kuantisasi warna, kabut, grain; resolusi internal bisa diatur di Pengaturan |
 | **Audio adaptif** | 36 rekaman Mixkit + sintesis prosedural sebagai fallback; boot hanya memuat 8 SFX kecil, sisanya menyusul per bab |
 
 ### Teknis
 
 | Fitur | Keterangan |
 |-------|------------|
-| **Muat cepat** | Bundle game (±1,0 MB, ±266 KB gzip) baru diunduh sesudah tombol MULAI ditekan; halaman awal ±10 KB |
+| **Muat cepat** | Bundle game (±1,1 MB, ±310 KB gzip termasuk three.js) baru diunduh sesudah tombol MULAI ditekan; halaman awal ±10 KB |
 | **Simpan fleksibel** | 3 slot manual, autosave, checkpoint (IndexedDB); pengaturan di localStorage |
 | **Desktop + mobile** | WASD/mouse pointer-lock, atau joystick sentuh + tombol aksi; manifest PWA |
 
@@ -225,13 +224,12 @@ gametech26/
 │   │   ├── game/             # state, script runner op JSON, dialog, interaksi,
 │   │   │                     #   jurnal, manajer babak, tension, ending
 │   │   ├── ui/               # boot, menu, HUD, ponsel, dialog, galeri, puzzle
-│   │   └── puzzles/          # logika 6 puzzle
-│   ├── public/data/chapters/ # 24 naskah bab JSON (termasuk 2 bab cabang)
+│   ├── public/data/chapters/ # 36 naskah bab JSON (termasuk 4 bab cabang)
 │   ├── public/locales/       # teks ID/EN global + per bab (simetri diaudit)
 │   ├── public/assets/audio/  # 36 rekaman Mixkit (lisensi bebas komersial)
 │   ├── tools/                # 7 suite audit, auto-play, visual regression,
 │   │                         #   Lighthouse budget, bangun audio
-│   ├── docs/                 # kontrak penulisan babak untuk penulis naskah
+│   ├── docs/                 # kontrak penulisan babak, sumber aset, desain
 │   └── dist/                 # hasil build, ikut terkirim di repo ini
 ├── LICENSE
 └── README.md                 # dokumentasi ini
@@ -255,7 +253,8 @@ Sebelum setiap push (semuanya juga jalan di CI):
 
 ```bash
 npm run lint        # eslint, harus 0 errors
-npm test            # vitest, 45 test
+npm test            # vitest, 62 test
+npm run test:coverage  # coverage modul inti (ambang baris 75% di CI)
 npm run audit       # 7 suite validator: referensi konten, simetri locale,
                     #   jalur keluar bab, chapterEnd tiap bab, objektif,
                     #   siklus dialog
@@ -267,7 +266,7 @@ npm run lighthouse  # budget bobot + skor (LH_RUNS=3 di CI untuk meredam noise)
 ```bash
 node tools/auto-play-ci.mjs     # main penuh b01 sampai ending tanpa error/stall
                                 #   (butuh Playwright, dipasang otomatis di CI)
-node tools/visual-regression.mjs  # 4 view kanvas vs baseline JPEG
+node tools/visual-regression.mjs  # 12 view kanvas vs baseline JPEG
 UPDATE_BASELINE=1 node tools/visual-regression.mjs  # tulis ulang baseline
                                                     #   bila perubahan visual disengaja
 ```
@@ -310,7 +309,7 @@ Progres tersimpan di browser (IndexedDB + localStorage), bukan di file. Untuk mu
 <details>
 <summary><b>Bab cabang tidak muncul di Pilih Babak?</b></summary>
 
-Sengaja. Bab cabang (`branch: true`, mis. B10ALT dan B15-ALT) hanya bisa dicapai lewat pilihan cerita di dalam game, bukan dari menu. Menyelesaikannya tetap membuka babak linear berikutnya.
+Sengaja. Bab cabang (`branch: true`, mis. B10ALT, B15-ALT, B26ALT, dan B29ALT) hanya bisa dicapai lewat pilihan cerita di dalam game, bukan dari menu. Menyelesaikannya tetap membuka babak linear berikutnya.
 
 </details>
 
