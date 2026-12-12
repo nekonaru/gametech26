@@ -1,3 +1,21 @@
+## v13.0.0
+
+Paket cabang: tiga bab alternatif baru di balik pilihan pintu b27, b28, dan b30, plus lapisan save diketikan penuh di tempat lain.
+
+## Fitur baru
+
+- **B27ALT Jalan Belakang Warung.** Pintu kedai mendapat pilihan ketiga ke jalan belakang warung Mak Yah.
+- **B28ALT Menyeberang Ladang.** Pintu balai mendapat pilihan ketiga menyeberang Ladang Joy menuju tepi hutan.
+- **B30ALT Fajar yang Tertunda.** Pulang saat fajar mendapat pilihan berhenti sejenak di tepi hutan. Total bab kini 39 file JSON.
+
+## Peningkatan
+
+- **Kebersihan lint.** Tipe any eksplisit dihapus dari lapisan chapter, journal, phone, tension, endings, state, interaction, dialog, settings, particles, dan script, menurunkan warning dari 55 menjadi 18.
+
+## Perbaikan bug
+
+- **Pemulihan baterai ponsel.** Baterai atau sinyal tersimpan bernilai nol kini pulih sebagai nol, bukan terisi penuh lagi.
+
 ## v12.0.0
 
 Penyempurnaan indra: sinkron tempo jalan patrol, nama pembicara berwarna, rak buku Kenney di balai desa, dan gerbang coverage lebih ketat.
