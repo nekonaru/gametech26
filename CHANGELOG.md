@@ -1,3 +1,20 @@
+## v15.0.0
+
+A branch endings update: two new endings hidden in alternate chapters, plus a viewport accessibility fix.
+
+## New features
+
+- **Ending 21 Gang Belakang Kedai.** Staying in the back lane in b27alt ends Raka story without replying to Dimas.
+- **Ending 22 Fajar di Tepi Hutan.** Staying at the forest edge in b30alt ends Dimas story at dawn. The gallery now lists 22 endings.
+
+## Improvements
+
+- **Viewport zoom.** The viewport meta no longer blocks user scaling, clearing the last Lighthouse accessibility note.
+
+## Bug fixes
+
+- **Branch exit races.** Branch chapter exits now resolve through dialog choices, so an ending choice can no longer race a trailing chapterEnd.
+
 ## v14.0.0
 
 A polish update: two more branch chapters completing the b24 to b30 door pattern, fully typed puzzle data, and tree LOD.

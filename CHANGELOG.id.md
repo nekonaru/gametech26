@@ -1,3 +1,20 @@
+## v15.0.0
+
+Paket ending cabang: dua ending baru tersembunyi di bab alternatif, plus perbaikan aksesibilitas viewport.
+
+## Fitur baru
+
+- **Ending 21 Gang Belakang Kedai.** Tinggal di gang belakang pada b27alt mengakhiri kisah Raka tanpa membalas pesan Dimas.
+- **Ending 22 Fajar di Tepi Hutan.** Tinggal di tepi hutan pada b30alt mengakhiri kisah Dimas saat fajar. Galeri kini memuat 22 ending.
+
+## Peningkatan
+
+- **Zoom viewport.** Meta viewport tidak lagi memblokir penskalaan pengguna, menghilangkan catatan aksesibilitas Lighthouse terakhir.
+
+## Perbaikan bug
+
+- **Balapan keluar cabang.** Keluar bab cabang kini selesai lewat pilihan dialog, sehingga pilihan ending tidak lagi berlomba dengan chapterEnd yang mengikuti.
+
 ## v14.0.0
 
 Paket poles: dua bab cabang lagi melengkapi pola pintu b24 sampai b30, data puzzle diketikan penuh, dan LOD pohon.
