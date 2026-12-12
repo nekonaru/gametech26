@@ -39,7 +39,7 @@ export class JournalManager {
   constructor() {
     this.initializeClueDefinitions();
     eventBus.on(GameEvents.CLUE_FOUND, this.onClueFound.bind(this));
-    eventBus.on('journal:addNote', (data: any) => this.addNote(data.text, data.chapter));
+    eventBus.on<{ text?: unknown; chapter?: unknown }>('journal:addNote', (data) => this.addNote(String(data?.text ?? ''), String(data?.chapter ?? '')));
     eventBus.on('journal:open', this.openJournal.bind(this));
     eventBus.on('evidenceBoard:open', this.openEvidenceBoard.bind(this));
     i18n.subscribe(() => this.rebuildDefinitions());
@@ -199,16 +199,17 @@ export class JournalManager {
     eventBus.emit('ui:openEvidenceBoard', { boardData });
   }
 
-  serialize(): any {
+  serialize(): { clues: Array<[string, ClueData]>; notes: NoteData[] } {
     return {
       clues: Array.from(this.clues.entries()),
       notes: this.notes
     };
   }
 
-  deserialize(data: any): void {
-    this.clues = new Map(data.clues || []);
-    this.notes = data.notes || [];
+  deserialize(data: unknown): void {
+    const saved = data as { clues?: Array<[string, ClueData]>; notes?: NoteData[] } | null | undefined;
+    this.clues = new Map(saved?.clues ?? []);
+    this.notes = saved?.notes ?? [];
   }
 }
 

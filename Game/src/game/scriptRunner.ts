@@ -859,8 +859,8 @@ export class ScriptRunner {
 
   private waitForChoice(): Promise<string | null> {
     return new Promise(resolve => {
-      const handler = (data: any) => {
-        const choice = data?.choice ?? null;
+      const handler = (data: unknown) => {
+        const choice = (data as { choice?: string } | null)?.choice ?? null;
         eventBus.off('dialog:choice', handler);
         if (this.resolveChoice === wrapped) this.resolveChoice = null;
         this.waitingForInput = false;
@@ -901,7 +901,7 @@ export class ScriptRunner {
       echo: state.echo,
       endingsUnlocked: state.endingsUnlocked,
       playtimeSec: state.playtime
-    } as any);
+    } as unknown as Omit<import('../core/save.js').SaveData, 'saveVersion' | 'createdAt' | 'checksum'>);
   }
 
   private handleEcho(op: ScriptOperation): void {
@@ -979,7 +979,7 @@ export class ScriptRunner {
     eventBus.emit('dialog:choice', { choice });
   }
 
-  handlePuzzleComplete(puzzleId: string, _result: any): void {
+  handlePuzzleComplete(puzzleId: string, _result: unknown): void {
     if (this.currentScript) {
       const puzzleOp = this.currentScript.onEnter.find(op => op.op === 'startPuzzle' && op.id === puzzleId);
       if (puzzleOp?.onComplete) {

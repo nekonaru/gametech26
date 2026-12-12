@@ -382,16 +382,17 @@ export class EndingManager {
     this.evaluated = false;
   }
 
-  serialize(): any {
+  serialize(): { currentEnding: string | null; evaluated: boolean } {
     return {
       currentEnding: this.currentEnding,
       evaluated: this.evaluated
     };
   }
 
-  deserialize(data: any): void {
-    this.currentEnding = data.currentEnding || null;
-    this.evaluated = data.evaluated || false;
+  deserialize(data: unknown): void {
+    const saved = data as { currentEnding?: string | null; evaluated?: boolean } | null | undefined;
+    this.currentEnding = saved?.currentEnding ?? null;
+    this.evaluated = saved?.evaluated ?? false;
   }
 }
 

@@ -76,7 +76,7 @@ export class InteractionManager {
     }
   }
 
-  registerInteractable(data: InteractableObject | any): void {
+  registerInteractable(data: InteractableObject): void {
     if (data.mesh) {
       const interactable: InteractableObject = {
         id: data.id,
