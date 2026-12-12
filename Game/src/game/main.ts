@@ -4,7 +4,7 @@ import { eventBus, GameEvents } from '../core/events.js';
 import { settingsManager } from '../core/settings.js';
 import { achievementManager } from '../core/achievements.js';
 import { i18n, t } from '../core/i18n.js';
-import { saveManager } from '../core/save.js';
+import { saveManager, SaveData, SaveSlot } from '../core/save.js';
 import { audioManager } from '../core/audio.js';
 import { inputManager } from '../core/input.js';
 import { FPSController } from '../render/camera.js';
@@ -13,7 +13,7 @@ import { ParticleSystem } from '../render/particles.js';
 import { sceneFactory, BuiltScene, updateFigures, updateDynamics, setDrawerOpen, setDrawerSenterVisible, animatePickup, hidePickupInstantly } from '../render/scenes.js';
 import { getSoftDotTexture, getDiamondTexture, getGoalDiamondTexture, getWallDiamondTexture, getBeamTexture } from '../render/textures.js';
 import { gameState } from './state.js';
-import { scriptRunner } from './scriptRunner.js';
+import { scriptRunner, ScriptOperation } from './scriptRunner.js';
 import { interactionManager } from './interaction.js';
 import { journalManager } from './journal.js';
 import { phoneManager, PhoneMessage } from './phone.js';
@@ -27,7 +27,7 @@ import { loadSchedules, isWithinHours, ScheduleEntry } from './schedule.js';
 import { QteScreen } from '../ui/qte.js';
 import { CreditsScreen } from '../ui/credits.js';
 import { ambienceDirector } from './ambience.js';
-import { endingManager } from './endings.js';
+import { endingManager, EndingResult } from './endings.js';
 import { BootScreen, LanguageSelectScreen } from '../ui/boot.js';
 import { confirmAction } from '../ui/base.js';
 import { TransitionLayer } from '../ui/transitions.js';
@@ -39,14 +39,26 @@ import { JournalScreen, EvidenceBoardScreen } from '../ui/journal.js';
 import { InventoryScreen } from '../ui/inventory.js';
 import { PhoneScreen } from '../ui/phone.js';
 import { DialogScreen } from '../ui/dialog.js';
-import { GalleryScreen, ChapterSelectScreen } from '../ui/gallery.js';
-import { PuzzleScreen } from '../ui/puzzleUI.js';
+import { GalleryScreen, ChapterSelectScreen, EndingData } from '../ui/gallery.js';
+import { PuzzleScreen, PuzzleConfig } from '../ui/puzzleUI.js';
 import { showControlsHint, maybeShowControlsOnce, hideControlsHint } from '../ui/controls.js';
 import { EndingScreen } from '../ui/ending.js';
 import { PrologueScreen } from '../ui/prologue.js';
 
 type ScreenName =
   | 'boot' | 'language' | 'menu' | 'playing' | 'paused' | 'ending' | 'prologue';
+
+/** SaveData di disk membawa bab/journal/scriptRunner di luar skema resmi. */
+type LoadedSaveData = SaveData & {
+  chapterManager?: unknown;
+  journal?: unknown;
+  scriptRunner?: {
+    objectiveId?: string;
+    objectiveText?: string;
+    doneObjectives?: string[];
+    objectiveTexts?: Record<string, string>;
+  } | null;
+};
 
 /** Setengah sisi kubus penanda objek interaktif. */
 const PROP_HALF = 0.28;
@@ -317,7 +329,7 @@ export class Game {
     // state penuh (bab + naskah + jurnal + inventori) dilakukan di sini supaya
     // hasilnya selalu bisa dilanjutkan, lengkap dengan indikator singkat.
     eventBus.on('save:auto', () => { void this.performAutoSave(); });
-    eventBus.on<any>('hud:objective', (data) => {
+    eventBus.on<{ text?: unknown }>('hud:objective', (data) => {
       if (data && typeof data.text === 'string') {
         this.hud?.setObjective(t(data.text));
         // Label mengambang pada penanda `goalFor` selalu menampilkan objektif
@@ -325,7 +337,7 @@ export class Game {
         this.refreshGoalLabels(data.text);
       }
     });
-    eventBus.on<any>('hud:interactionPrompt', (data) => {
+    eventBus.on<{ show?: unknown; text?: unknown; goal?: unknown }>('hud:interactionPrompt', (data) => {
       if (!data) return;
       this.hud?.setInteractionPrompt(
         data.show ? t(String(data.text)) : '',
@@ -339,7 +351,7 @@ export class Game {
     // Tombol kontrol layar sentuh (HUD). Memakai penjaga yang sama persis
     // dengan pintasan keyboard supaya tidak ada jalur alternatif yang bisa
     // membuka overlay saat dialog/teka-teki sedang menutup layar.
-    eventBus.on<any>('hud:touchAction', (data) => {
+    eventBus.on<{ action?: unknown }>('hud:touchAction', (data) => {
       const action = String(data?.action ?? '');
       const playing = this.gameState === 'playing';
       if (action === 'run') {
@@ -374,14 +386,14 @@ export class Game {
           break;
       }
     });
-    eventBus.on<any>('achievement:unlocked', (data) => {
+    eventBus.on<{ id?: unknown }>('achievement:unlocked', (data) => {
       if (data && typeof data.id === 'string') this.showAchievementToast(data.id);
     });
     eventBus.on('ui:incomingCall', () => this.showPhone());
     eventBus.on('ui:openPhone', () => this.showPhone());
-    eventBus.on<any>('player:flashlight', (data) => this.setFlashlight(!!data.on));
-    eventBus.on<any>('player:teleport', (data) => this.fpsController?.teleport(new THREE.Vector3(...data.pos), data.yaw));
-    eventBus.on<any>('camera:anim', (data) => {
+    eventBus.on<{ on?: unknown }>('player:flashlight', (data) => this.setFlashlight(!!data.on));
+    eventBus.on<{ pos: [number, number, number]; yaw?: number }>('player:teleport', (data) => this.fpsController?.teleport(new THREE.Vector3(...data.pos), data.yaw));
+    eventBus.on<{ kind?: string; duration?: number; eyeHeight?: number; pitch?: number }>('camera:anim', (data) => {
       this.fpsController?.startViewAnim({
         kind: data?.kind,
         duration: data?.duration,
@@ -389,12 +401,12 @@ export class Game {
         pitch: data?.pitch
       });
     });
-    eventBus.on<any>('chapter:complete', (data) => this.completeChapter(data.chapterId));
-    eventBus.on<any>('puzzle:start', (data) => this.startPuzzle(data.id, data.config));
+    eventBus.on<{ chapterId: string }>('chapter:complete', (data) => this.completeChapter(data.chapterId));
+    eventBus.on<{ id: string; config: PuzzleConfig }>('puzzle:start', (data) => this.startPuzzle(data.id, data.config));
     // Barang baru masuk inventaris: konfirmasi singkat lewat toast, supaya
     // pemain tahu benda puzzle barusan masuk tas. Prop benda di dunia 3D ikut
     // mengecil dan hilang (animasi pickup), penanda menyelanya ikut padam.
-    eventBus.on<any>('inventory:added', (data) => {
+    eventBus.on<{ id?: unknown }>('inventory:added', (data) => {
       if (!data || typeof data.id !== 'string') return;
       const key = `item.${data.id}.name`;
       const name = i18n.hasKey(key) ? t(key) : data.id;
@@ -407,7 +419,7 @@ export class Game {
     // Puzzle dibatalkan pemain (tombol Batal / Esc): tutup layar teka-teki
     // tanpa solve maupun skip: timer berhenti di hide(), interaktif yang sama
     // bisa membuka ulang puzzle nanti, tidak ada progres yang hilang.
-    eventBus.on<any>('puzzle:cancelled', () => {
+    eventBus.on('puzzle:cancelled', () => {
       const el = this.puzzleScreen?.element;
       if (el && el.getClientRects().length > 0) this.returnFromOverlay();
     });
@@ -415,7 +427,7 @@ export class Game {
     eventBus.on('flashlight:missing', () => {
       this.showToast(t('inventory.title'), t('inventory.noSenter'));
     });
-    eventBus.on<any>('ending:reached', (data) => this.showEnding(data.ending));
+    eventBus.on<{ ending: string }>('ending:reached', (data) => this.showEnding(data.ending));
     eventBus.on<ChaseStartData>('chase:start', (data) => {
       // onEnter bab dipanggil SEBELUM SCENE_LOAD_COMPLETE membangun scene.
       // Tanpa antrean ini perintah startChase di onEnter hilang begitu saja.
@@ -491,7 +503,7 @@ export class Game {
         this.engine?.start();
       }
     });
-    eventBus.on<any>('lighting:preset', (data) => {
+    eventBus.on<{ preset?: unknown; transition?: number }>('lighting:preset', (data) => {
       if (data && typeof data.preset === 'string') {
         this.lighting?.applyPreset(data.preset, data.transition || 0);
         this.maybeDarkHint(data.preset);
@@ -529,7 +541,7 @@ export class Game {
     // Interaktif naskah dipakai (baik oleh pemain maupun penggerak otomatis):
     // pintu scene di dekat titik itu ikut terbuka: pintu depan berayun saat
     // seseorang "keluar rumah", bukan membuka dialog di balik daun yang buntu.
-    eventBus.on<any>('interactable:used', (data) => {
+    eventBus.on<{ id?: unknown }>('interactable:used', (data) => {
       if (data && typeof data.id === 'string') this.openDoorForUse(data.id);
       // Telusuri laci setelah isinya diambil: senter baru hilang dari bak di
       // momen pemain memeriksanya: konsisten dengan dialog "laci kosong",
@@ -545,14 +557,14 @@ export class Game {
     // Laci ruang tengah hanya meluncur terbuka setelah kunci angka dipecahkan
     // (b01: dial 0705 dari jam dinding; b04: dial kwitansi): persis seperti
     // narasinya: "kunci sudah terpasang, tapi tutupnya dijaga empat angka".
-    eventBus.on<any>('puzzle:solved', (data) => {
+    eventBus.on<{ id?: unknown }>('puzzle:solved', (data) => {
       if (!data || typeof data.id !== 'string') return;
       const chapter = gameState.get('currentChapter');
       const fromDrawer = (chapter === 'b01' && data.id === 'b01_laci') ||
         (chapter === 'b04' && data.id === 'p1');
       if (fromDrawer) setDrawerOpen(true);
     });
-    eventBus.on<any>(GameEvents.DIALOG_START, (data) => {
+    eventBus.on<{ speaker?: string; text?: string; choices?: unknown[] }>(GameEvents.DIALOG_START, (data) => {
       // Dialog TIDAK melepas kunci kursor lagi: seluruh kontrol dialog memakai
       // keyboard (Spasi lanjut, Esc lewati, W/S + Spasi memilih, 1-4 langsung,
       // H riwayat, P auto-play). Kursor tetap terkunci supaya kamera tidak
@@ -573,15 +585,15 @@ export class Game {
       }
       this.refreshPointerHint();
     });
-    eventBus.on<any>('engine:update', (data) => this.updateGameSystems(data.deltaTime));
+    eventBus.on<{ deltaTime: number }>('engine:update', (data) => this.updateGameSystems(data.deltaTime));
 
     // Percikan horor dari TensionDirector sebelumnya menguap begitu saja
     // karena tidak ada pendengar. Sekarang diterjemahkan jadi umpan balik
     // visual singkat di HUD supaya tegangan terasa oleh pemain.
-    eventBus.on<any>('ui:sensoryText', (data) => {
+    eventBus.on<{ text?: unknown }>('ui:sensoryText', (data) => {
       if (data && typeof data.text === 'string') this.hud?.showSensoryText(data.text);
     });
-    eventBus.on<any>('horror:flicker', (data) => {
+    eventBus.on<{ duration?: number }>('horror:flicker', (data) => {
       const duration = data?.duration || 900;
       this.hud?.flashHorror(0.55, duration);
       // Lampu benar-benar berkedip, bukan hanya vignette HUD. Horor lembut
@@ -590,7 +602,7 @@ export class Game {
       this.lighting?.flicker(duration, soft ? 0.3 : 0.8);
       this.fpsController?.addShake(soft ? 0.12 : 0.3);
     });
-    eventBus.on<any>('horror:breath', (data) => {
+    eventBus.on<{ duration?: number }>('horror:breath', (data) => {
       this.hud?.flashHorror(0.8, data?.duration || 1200);
       this.fpsController?.addShake(0.45);
       audioManager.playProcedural('breath', {
@@ -598,12 +610,12 @@ export class Game {
         position: this.relativeToHead(0.7, -0.35, -0.05)
       });
     });
-    eventBus.on<any>('horror:temperature', (data) => this.hud?.flashHorror(0.4, data?.duration || 1500));
-    eventBus.on<any>('horror:jumpscare', (data) => {
+    eventBus.on<{ duration?: number }>('horror:temperature', (data) => this.hud?.flashHorror(0.4, data?.duration || 1500));
+    eventBus.on<{ duration?: number }>('horror:jumpscare', (data) => {
       this.hud?.flashHorror(1, Math.min(data?.duration || 700, 900));
       this.fpsController?.addShake(1);
     });
-    eventBus.on<any>('horror:whisper', (data) => {
+    eventBus.on<{ text?: unknown; duration?: number }>('horror:whisper', (data) => {
       if (data && typeof data.text === 'string') {
         this.hud?.showSensoryText(data.text, data.duration || 4000);
       }
@@ -615,11 +627,11 @@ export class Game {
       });
       this.fpsController?.addShake(0.2);
     });
-    eventBus.on<any>('horror:shadow', () => {
+    eventBus.on('horror:shadow', () => {
       this.hud?.flashHorror(0.45, 800);
       this.fpsController?.addShake(0.35);
     });
-    eventBus.on<any>('horror:footsteps', () => {
+    eventBus.on('horror:footsteps', () => {
       this.hud?.flashHorror(0.3, 700);
       // Tiga langkah mendekat dari belakang, masing-masing lebih dekat dan
       // lebih keras, diputar berurutan tiap 0,9 detik selama durasi peristiwa.
@@ -637,7 +649,7 @@ export class Game {
         }, i * 900);
       });
     });
-    eventBus.on<any>('horror:door', () => {
+    eventBus.on('horror:door', () => {
       this.hud?.flashHorror(0.35, 700);
       this.fpsController?.addShake(0.2);
     });
@@ -851,7 +863,7 @@ export class Game {
   private async continueGame(): Promise<void> {
     // Sumber yang sama dengan label tombol di menu utama.
     const latest = await saveManager.getContinueSave();
-    if (latest) {
+    if (latest?.data) {
       await this.loadSaveData(latest.data);
     } else {
       await this.newGame();
@@ -893,11 +905,11 @@ export class Game {
     this.returnFromOverlay();
   }
 
-  private async loadGame(slot: any): Promise<void> {
-    await this.loadSaveData(slot.data);
+  private async loadGame(slot: SaveSlot): Promise<void> {
+    if (slot.data) await this.loadSaveData(slot.data);
   }
 
-  private async loadSaveData(data: any): Promise<void> {
+  private async loadSaveData(data: LoadedSaveData): Promise<void> {
     if (!data) return;
     if (!data.currentChapter) {
       // Save lama tanpa bab (autosave sisa "permainan baru"). Memuatnya akan
@@ -978,14 +990,17 @@ export class Game {
     }, next.durationMs);
   }
 
-  private buildSaveData(): any {
+  private buildSaveData(): Omit<SaveData, 'saveVersion' | 'createdAt' | 'checksum'> & Record<string, unknown> {
+    // Payload tersimpan adalah superset GameState (hari/jam datar, playtime,
+    // bab/journal/scriptRunner) yang dibaca jalur muat lama; bentuk SaveData
+    // resmi dilengkapi checksum oleh SaveManager saat menulis.
     return {
       ...gameState.getState(),
       chapterManager: chapterManager.serialize(),
       journal: journalManager.serialize(),
       scriptRunner: scriptRunner.serialize(),
       savedAt: Date.now()
-    };
+    } as unknown as Omit<SaveData, 'saveVersion' | 'createdAt' | 'checksum'> & Record<string, unknown>;
   }
 
   private exitGame(): void {
@@ -1013,7 +1028,7 @@ export class Game {
     this.showMainMenu();
   }
 
-  private getEndingGalleryData(): any[] {
+  private getEndingGalleryData(): EndingData[] {
     const endings = endingManager.getAllEndings();
     return endings.map(e => ({
       id: e.id,
@@ -1651,22 +1666,23 @@ export class Game {
     await TransitionLayer.fadeIn(800);
   }
 
-  private startPuzzle(puzzleId: string, config: any): void {
+  private startPuzzle(puzzleId: string, config: PuzzleConfig): void {
     if (!config || typeof config !== 'object') return;
 
-    const cfg: any = { ...config, id: puzzleId, onSkip: () => {}, onSolve: () => {}, onHelp: () => {} };
+    const cfg: PuzzleConfig = { ...config, id: puzzleId, onSkip: () => {}, onSolve: () => {}, onHelp: () => {} };
     if (config.data && typeof config.data === 'object') {
       // translate on a copy so replaying the same puzzle never double translates
-      cfg.data = JSON.parse(JSON.stringify(config.data));
+      cfg.data = JSON.parse(JSON.stringify(config.data)) as unknown;
     }
-    const runOps = (ops: any): void => {
-      if (Array.isArray(ops)) void scriptRunner.executeOperations(ops);
+    // Callback dari JSON bab berbentuk daftar operasi, bukan fungsi.
+    const runOps = (ops: unknown): void => {
+      if (Array.isArray(ops)) void scriptRunner.executeOperations(ops as ScriptOperation[]);
     };
-    const originalSolve = config.onSolve;
-    const originalSkip = config.onSkip;
-    const originalHelp = config.onHelp;
+    const originalSolve: unknown = config.onSolve;
+    const originalSkip: unknown = config.onSkip;
+    const originalHelp: unknown = config.onHelp;
 
-    cfg.onSolve = (result: any) => {
+    cfg.onSolve = (result: unknown) => {
       runOps(originalSolve);
       achievementManager.markPuzzleSolved(puzzleId);
       eventBus.emit('puzzle:solved', { id: puzzleId, result });
@@ -1686,7 +1702,7 @@ export class Game {
     if (typeof cfg.title === 'string') cfg.title = t(cfg.title);
     if (typeof cfg.description === 'string') cfg.description = t(cfg.description);
     if (cfg.data && Array.isArray(cfg.data.hints)) {
-      cfg.data.hints = cfg.data.hints.map((h: any) => t(String(h)));
+      cfg.data.hints = cfg.data.hints.map((h: unknown) => t(String(h)));
     }
     this.translatePuzzleData(cfg);
 
@@ -1700,49 +1716,41 @@ export class Game {
     this.showScreen(this.puzzleScreen!);
     this.puzzleScreen?.startPuzzle(cfg);
     const hints = cfg.data && Array.isArray(cfg.data.hints) ? cfg.data.hints : [];
-    if (hints.length) this.puzzleScreen?.setHelpText(hints.map((h: any) => String(h)).join('\n'));
+    if (hints.length) this.puzzleScreen?.setHelpText(hints.map((h: unknown) => String(h)).join('\n'));
   }
 
-  private translatePuzzleData(config: any): void {
-    const data = config?.data;
-    if (!data) return;
-    const tr = (value: any): any => (typeof value === 'string' && i18n.hasKey(value) ? t(value) : value);
+  private translatePuzzleData(config: PuzzleConfig): void {
+    const data = config.data as Record<string, unknown> | null | undefined;
+    if (!data || typeof data !== 'object') return;
+    const tr = (value: unknown): unknown => (typeof value === 'string' && i18n.hasKey(value) ? t(value) : value);
+    const list = (key: string): Array<Record<string, unknown>> =>
+      Array.isArray(data[key]) ? data[key] as Array<Record<string, unknown>> : [];
 
-    if (Array.isArray(data.dates)) {
-      data.dates.forEach((date: any) => {
-        if (date) date.month = tr(date.month);
-      });
-    }
-    if (Array.isArray(data.events)) {
-      data.events.forEach((event: any) => {
-        if (!event) return;
-        event.title = tr(event.title);
-        event.description = tr(event.description);
-      });
-    }
-    if (Array.isArray(data.clues)) {
-      data.clues.forEach((clue: any) => {
-        if (clue && clue.id) clue.name = journalManager.getClueTitle(clue.id) || clue.name;
-      });
-    }
-    if (Array.isArray(data.categories)) {
-      data.categories.forEach((category: any) => {
-        if (!category) return;
-        const key = `journal.categories.${category.id}`;
-        category.name = i18n.hasKey(key) ? t(key) : tr(category.name);
-      });
-    }
-    if (Array.isArray(data.landmarks)) {
-      data.landmarks.forEach((landmark: any) => {
-        if (landmark) landmark.name = tr(landmark.name);
-      });
-    }
+    list('dates').forEach(date => {
+      if (date) date.month = tr(date.month);
+    });
+    list('events').forEach(event => {
+      if (!event) return;
+      event.title = tr(event.title);
+      event.description = tr(event.description);
+    });
+    list('clues').forEach(clue => {
+      if (clue && clue.id) clue.name = journalManager.getClueTitle(String(clue.id)) || clue.name;
+    });
+    list('categories').forEach(category => {
+      if (!category) return;
+      const key = `journal.categories.${String(category.id)}`;
+      category.name = i18n.hasKey(key) ? t(key) : tr(category.name);
+    });
+    list('landmarks').forEach(landmark => {
+      if (landmark) landmark.name = tr(landmark.name);
+    });
     if (Array.isArray(data.instructions)) {
-      data.instructions = data.instructions.map((step: any) => tr(String(step)));
+      data.instructions = (data.instructions as unknown[]).map(step => tr(String(step)));
     }
   }
 
-  private showEnding(ending: any): void {
+  private showEnding(ending: string | EndingResult): void {
     if (this.gameState === 'ending') return;
     const id = typeof ending === 'string' ? ending : ending?.id;
     if (!id) return;
@@ -1762,7 +1770,7 @@ export class Game {
     this.hideAllScreens();
     audioManager.stopAll();
 
-    this.endingScreen?.setEnding(view as any, isNew);
+    this.endingScreen?.setEnding(view, isNew);
     this.endingScreen?.show();
     this.refreshPointerHint();
   }
@@ -1824,8 +1832,8 @@ export class Game {
   }
 
   private evaluateEnding(): void {
-    const ending = endingManager.evaluateEnding();
-    this.showEnding(ending ?? endingManager.getEnding('ending_8') ?? { id: 'ending_8' });
+    const ending = endingManager.evaluateEnding() ?? endingManager.getEnding('ending_8');
+    if (ending) this.showEnding(ending);
   }
 
   private buildSceneForCurrentChapter(): void {
@@ -2244,7 +2252,7 @@ export class Game {
    * melewati dialog/puzzle sengaja tidak diikuti supaya wadah seperti laci
    * tidak ikut "terambil" bersama isinya.
    */
-  private collectGiveItems(ops: any[] | undefined, out: Set<string> = new Set()): Set<string> {
+  private collectGiveItems(ops: ScriptOperation[] | undefined, out: Set<string> = new Set()): Set<string> {
     if (!Array.isArray(ops)) return out;
     for (const op of ops) {
       if (!op || typeof op !== 'object') continue;
@@ -2267,7 +2275,7 @@ export class Game {
     const script = scriptRunner.getCurrentScript();
     if (!script) return null;
     const CONTAINERS = new Set(['kotak_sekring', 'kompor', 'laci']);
-    for (const inter of script.interactables as any[]) {
+    for (const inter of script.interactables) {
       if (!this.collectGiveItems(inter.onUse).has(itemId)) continue;
       if (inter.id === itemId) return inter.id;
       if (CONTAINERS.has(inter.id)) return null;
@@ -2999,15 +3007,16 @@ export class Game {
       if (mesh.geometry && obj.type !== 'Sprite' && !mesh.geometry.userData.cached) {
         mesh.geometry.dispose();
       }
-      const material: any = mesh.material;
-      const disposeMat = (m: any): void => {
+      const material: THREE.Material | THREE.Material[] = mesh.material as THREE.Material | THREE.Material[];
+      const disposeMat = (m: THREE.Material): void => {
         if (!m || typeof m.dispose !== 'function' || m.userData?.cached) return;
         // Material tidak membuang teksturnya sendiri. Label penanda memakai
         // CanvasTexture baru tiap bab, jadi kalau tidak ikut dibuang di sini
         // memorinya tumbuh tiap ganti scene. Pemilik bersama (textures.ts)
         // ditandai `userData.cached` dan dilewati.
+        const record = m as unknown as Record<string, unknown>;
         for (const key of ['map', 'alphaMap', 'emissiveMap', 'normalMap']) {
-          const tex = m[key];
+          const tex = record[key] as THREE.Texture | undefined;
           if (tex && !tex.userData?.cached && typeof tex.dispose === 'function') tex.dispose();
         }
         m.dispose();
@@ -3041,7 +3050,7 @@ export class Game {
     }
   }
 
-  private showScreen(screen: any): void {
+  private showScreen(screen: { show(): void } | null | undefined): void {
     hideControlsHint(); // panel petunjuk jangan menumpuk di bawah layar lain
     this.hideAllScreens();
     screen?.show();
@@ -3109,10 +3118,10 @@ export async function createGame(canvas: HTMLCanvasElement): Promise<Game> {
   await gameInstance.initialize(canvas);
   // Debug handle for console/QA scripting. Always on in dev; opt-in in a build
   // via localStorage.setItem('asap-debug', '1') before the game boots.
-  const debugEnabled = (import.meta as any).env?.DEV
+  const debugEnabled = (import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV
     || (typeof localStorage !== 'undefined' && localStorage.getItem('asap-debug') === '1');
   if (typeof window !== 'undefined' && debugEnabled) {
-    (window as any).__asap = {
+    (window as unknown as Record<string, unknown>).__asap = {
       game: gameInstance,
       // sceneFactory ikut terekspos supaya QA bisa membangun adegan tertentu
       // dari console (mis. mengukur draw call renderer.info tanpa masuk bab).

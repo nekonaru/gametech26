@@ -80,7 +80,8 @@ describe('stealth', () => {
     d.dispose();
   });
 
-  it('load membaca rute dan zona dari fetch', async () => {    vi.stubGlobal('fetch', vi.fn(async () => ({
+  it('load membaca rute dan zona dari fetch', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({
       ok: true,
       json: async () => ({ routes: [ROUTE], hideZones: [ZONE] })
     })));
@@ -130,5 +131,21 @@ describe('stealth', () => {
     d.setHideZone('sembunyi_uji', false);
     expect(rings.get('sembunyi_uji')?.visible).toBe(false);
     d.dispose();
+  });
+
+  it('dispose menghentikan patrol dan mereset deteksi', () => {
+    const d = directorWith([ROUTE]);
+    const parent = new THREE.Group();
+    d.startPatrol('uji', parent);
+    d.update(1, {
+      playerPosition: new THREE.Vector3(0.5, 0, -2.5),
+      sceneId: 'uji', crouching: false, running: false, inDialog: false, paused: false
+    });
+    expect(d.getDetection()).toBeGreaterThan(0);
+    d.dispose();
+    const active = (d as unknown as { active: Map<string, unknown> }).active;
+    expect(active.size).toBe(0);
+    expect(d.getDetection()).toBe(0);
+    expect(parent.children).toHaveLength(0);
   });
 });
