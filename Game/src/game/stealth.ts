@@ -169,6 +169,12 @@ export class StealthDirector {
   private setPatrolMoving(patrol: ActivePatrol, moving: boolean): void {
     if (patrol.moving === moving) return;
     patrol.moving = moving;
+    if (moving && patrol.walkAction) {
+      // Sinkronkan tempo langkah dengan kecepatan rute: klip Walking_A
+      // diasumsikan wajar pada sekitar 1,4 m/s.
+      const speed = Math.max(0.2, patrol.route.speed ?? 1.5);
+      patrol.walkAction.timeScale = Math.max(0.6, Math.min(1.8, speed / 1.4));
+    }
     if (moving) {
       if (patrol.idleAction && patrol.walkAction) patrol.idleAction.crossFadeTo(patrol.walkAction, 0.22, false);
       else patrol.walkAction?.play();

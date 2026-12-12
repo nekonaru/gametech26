@@ -22,8 +22,8 @@ export default defineConfig({
         'src/core/achievements.ts'
       ],
       thresholds: {
-        lines: 82,
-        functions: 85
+        lines: 83,
+        functions: 87
       }
     }
   }

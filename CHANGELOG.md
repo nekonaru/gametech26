@@ -1,3 +1,22 @@
+## v12.0.0
+
+A senses refinement: patrol walk pace sync, Coloured speaker names, a Kenney bookcase in the village hall, and a stricter coverage gate.
+
+## New features
+
+- **Walk pace sync.** Patrol walk animation time scale follows the route speed, clamped between 0.6 and 1.8.
+- **Speaker colours.** Dialog speaker names and history entries use the same deterministic hash palette as the avatar.
+- **Village hall bookcase.** An open Kenney bookcase from the CC0 Furniture Kit stands against the back wall beside the concrete panel.
+
+## Improvements
+
+- **Coverage gate raised.** Line threshold is now 83 percent with a stealth dispose test, 70 tests total.
+- **Lint hygiene.** Explicit any types were removed from the main game handlers, lowering warnings from 109 to 55.
+
+## Bug fixes
+
+- **Ending fallback.** Evaluating an ending when no ending data is loaded no longer passes a partial object to the ending screen.
+
 ## v11.0.0
 
 A senses update: eased doors, spatial patrol footsteps, more colour vision palettes, Kenney furniture, and a stricter coverage gate.

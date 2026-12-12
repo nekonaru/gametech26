@@ -102,10 +102,21 @@ export class DialogScreen implements UIElement {
     this.hide();
   }
 
+  /** Warna deterministik per nama pembicara dari hash yang sama dengan avatar. */
+  private speakerColor(name: string): string {
+    const palette = ['#8a4a3a', '#3a5a7a', '#5a7a4a', '#7a5a8a', '#a37a2c', '#4a7a78'];
+    let hash = 0;
+    for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    return palette[hash % palette.length];
+  }
+
   /** Nama pembicara plus avatar inisial berwana dari hash nama (deterministik). */
   private setSpeaker(name: string): void {
     const speakerEl = this.element.querySelector('#dialog-speaker') as HTMLElement;
-    if (speakerEl) speakerEl.textContent = name;
+    if (speakerEl) {
+      speakerEl.textContent = name;
+      speakerEl.style.color = name ? this.speakerColor(name) : '';
+    }
     const avatar = this.element.querySelector('#dialog-avatar') as HTMLElement | null;
     if (!avatar) return;
     if (!name) {
@@ -113,11 +124,8 @@ export class DialogScreen implements UIElement {
       avatar.classList.add('hidden');
       return;
     }
-    const palette = ['#8a4a3a', '#3a5a7a', '#5a7a4a', '#7a5a8a', '#a37a2c', '#4a7a78'];
-    let hash = 0;
-    for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
     avatar.textContent = name.trim().charAt(0).toUpperCase() || '?';
-    avatar.style.background = palette[hash % palette.length];
+    avatar.style.background = this.speakerColor(name);
     avatar.classList.remove('hidden');
   }
 
@@ -328,7 +336,7 @@ export class DialogScreen implements UIElement {
       : this.history;
     list.innerHTML = visible.map(entry => `
       <div class="history-entry">
-        <span class="history-speaker">${entry.speaker}:</span>
+        <span class="history-speaker" style="color:${this.speakerColor(entry.speaker)}">${entry.speaker}:</span>
         <span class="history-text">${entry.text}</span>
       </div>
     `).join('');

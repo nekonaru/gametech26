@@ -1132,6 +1132,7 @@ export function buildBalai(kit: Kit): void {
   kit.group.add(concretePanel);
   benchRow(kit, -1.0, 4, 3.2);
   benchRow(kit, 2.4, 4, 3.2);
+  addExternalProp(kit, 'kenney-bookcase-open.glb', 6.9, -4.6, 0);
 
   // Mimbar + papan tulis: pusat perhatian ruang rapat.
   box(kit, 3.2, 0.9, 1.0, palette.woodDark, 0, 0.45, -4.4, true);
