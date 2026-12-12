@@ -1017,7 +1017,10 @@ export function makeHingedDoor(
   const st = {
     angle: opts.startOpen ? opts.openAngle : 0,
     target: opts.startOpen ? opts.openAngle : 0,
-    lastT: -1
+    lastT: -1,
+    animFrom: opts.startOpen ? opts.openAngle : 0,
+    animStartT: -1,
+    animDur: 0.55
   };
   opts.leaf.rotation.y = st.angle;
 
@@ -1025,13 +1028,22 @@ export function makeHingedDoor(
   target.position.set(...opts.targetPos);
   opts.leaf.add(target);
 
+  const setTarget = (value: number): void => {
+    if (st.target === value) return;
+    st.animFrom = st.angle;
+    st.animStartT = performance.now() / 1000;
+    st.target = value;
+  };
+
   addDynamicTick((t) => {
-    const dt = st.lastT < 0 ? 0 : Math.min(0.1, Math.max(0, t - st.lastT));
     st.lastT = t;
-    if (st.angle !== st.target) {
-      st.angle += (st.target - st.angle) * Math.min(1, dt * 7);
-      if (Math.abs(st.target - st.angle) < 0.004) st.angle = st.target;
+    if (st.animStartT >= 0) {
+      const k = Math.max(0, Math.min(1, (t - st.animStartT) / st.animDur));
+      // easeInOutCubic: mulai pelan, meluncur, mereda sebelum mentok.
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      st.angle = st.animFrom + (st.target - st.animFrom) * e;
       opts.leaf.rotation.y = st.angle;
+      if (k >= 1) st.animStartT = -1;
     }
     if (opts.collar) {
       // Proxy aktif hanya saat target tertutup dan daun hampir sampai -
@@ -1047,9 +1059,9 @@ export function makeHingedDoor(
     interactive: opts.interactive,
     target,
     center: new THREE.Vector3(...opts.center),
-    open: () => { st.target = opts.openAngle; },
-    close: () => { st.target = 0; },
-    toggle: () => { st.target = Math.abs(st.target) > opts.openAngle / 2 ? 0 : opts.openAngle; },
+    open: () => setTarget(opts.openAngle),
+    close: () => setTarget(0),
+    toggle: () => setTarget(Math.abs(st.target) > opts.openAngle / 2 ? 0 : opts.openAngle),
     isOpen: () => st.target !== 0
   };
 }

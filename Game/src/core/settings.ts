@@ -66,6 +66,8 @@ export interface AccessibilitySettings {
   reduceCameraShake: boolean;
   /** Matikan gerak antarmuka dan guncangan kamera dari Pengaturan. */
   reduceMotion: boolean;
+  /** Palet pengganti per jenis buta warna. */
+  colorVision: 'normal' | 'deuteranopia' | 'protanopia' | 'tritanopia';
   softHorror: boolean;
   highContrast: boolean;
   colorBlindFriendly: boolean;
@@ -165,6 +167,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
     reduceFlashing: false,
     reduceCameraShake: false,
     reduceMotion: false,
+    colorVision: 'normal',
     softHorror: false,
     highContrast: false,
     colorBlindFriendly: false,
@@ -372,6 +375,10 @@ export class SettingsManager {
           pad[key] = defaults[key];
         }
       }
+    }
+    const cv = settings.accessibility?.colorVision;
+    if (cv !== 'normal' && cv !== 'deuteranopia' && cv !== 'protanopia' && cv !== 'tritanopia') {
+      settings.accessibility.colorVision = DEFAULT_SETTINGS.accessibility.colorVision;
     }
   }
 

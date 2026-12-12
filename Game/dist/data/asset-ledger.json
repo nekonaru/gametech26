@@ -62,6 +62,33 @@
       "attribution": "",
       "sha256": "C7F026A611B7859903C61EC7FD4574944157223E9E7796413DD6E2A66EAEAC7A",
       "modified": "Dipakai sebagai peta roughness panel beton dinding balai desa."
+    },
+    {
+      "file": "assets/external/models/kenney-lounge-sofa.glb",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "attribution": "",
+      "sha256": "1886B811C0D3AD0D8525A4FD43ADF4112C497C8E0ED906F06877CA3517F4C7DD",
+      "modified": "Dipakai apa adanya sebagai sofa sudut kedai kopi."
+    },
+    {
+      "file": "assets/external/models/kenney-chair-modern.glb",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "attribution": "",
+      "sha256": "245132697E633E907E2B48C86D56F6C8543604A3440A055D1C71C06CE11D2858",
+      "modified": "Dipakai apa adanya sebagai kursi sudut kedai kopi."
+    },
+    {
+      "file": "assets/external/models/kenney-lamp-floor.glb",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "attribution": "",
+      "sha256": "6466993748D8E184DE9EC5B6B0AF613867C50C0CE320D1898B1DB9E4C27C2561",
+      "modified": "Dipakai apa adanya sebagai lampu lantai sudut kedai kopi."
     }
   ]
 }

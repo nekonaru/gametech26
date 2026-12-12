@@ -3,6 +3,7 @@
  * Konsumen mengimpor semuanya lewat barrel src/render/scenes.ts.
  */
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { assetUrl } from '../../core/paths.js';
 import { Kit, palette, mat, anchor, boxGeo, cylGeo, coneGeo, sphereGeo, torusGeo, box, cylinder, floor, wall, ceiling, lampAt, tree, scatterTrees, table, chair, shelf, poster, benchRow, crate, bed, rug, sofa, addGroupProxy, wardrobe, fridge, stove, kitchenCounter, tvSet, radioBox, calendarSheet, mirrorPanel, pictureFrame, wallClock, envelope, wallet, plate, cup, screwdriver, fuseBox, hangingLamp, ceilingFan, signBoard, banner, sachetStrip, motorbike, bicycle, scarecrow, haystack, basket, sack, woodPile, bucket, doorPanel, chestOfDrawers, phoneDevice, shoesPair, firePit, setSceneBounds } from './kit.js';
 import { addDynamicTick, addFireFlicker, figure } from './dynamics.js';
@@ -370,9 +371,41 @@ export function buildExteriorRumah(kit: Kit): void {
   sealPerimeter(kit, kit.bounds, { style: 'hedge', sides: ['s'], gap: { side: 's', halfWidth: 1.6 }, seed: 59 });
 }
 
+const externalPropCache = new Map<string, THREE.Object3D>();
+const externalPropLoader = new GLTFLoader();
+
+/**
+ * Pasang model glTF eksternal secara asinkron. Kegagalan muat hanya berarti
+ * prop itu absen di sesi ini; scene tetap utuh dari builder proseduralnya.
+ */
+function addExternalProp(kit: Kit, file: string, x: number, z: number, rotY: number, scale = 1): void {
+  const place = (template: THREE.Object3D): void => {
+    const clone = template.clone(true);
+    clone.position.set(x, 0, z);
+    clone.rotation.y = rotY;
+    clone.scale.setScalar(scale);
+    kit.group.add(clone);
+  };
+  const cached = externalPropCache.get(file);
+  if (cached) {
+    place(cached);
+    return;
+  }
+  void externalPropLoader
+    .loadAsync(assetUrl(`assets/external/models/${file}`))
+    .then(gltf => {
+      externalPropCache.set(file, gltf.scene);
+      place(gltf.scene);
+    })
+    .catch(() => undefined);
+}
+
 export function buildKedai(kit: Kit): void {
   roomShell(kit, 13, 10, 3.2, { floorColor: palette.floorStone, doorZ: true });
   addPbrCrates(kit, 5.2, -3.6, 0.3);
+  addExternalProp(kit, 'kenney-lounge-sofa.glb', 4.6, 1.6, -Math.PI / 2);
+  addExternalProp(kit, 'kenney-chair-modern.glb', 3.2, -1.4, 2.4);
+  addExternalProp(kit, 'kenney-lamp-floor.glb', 5.8, 0.4, 0);
 
   // --- Bar: meja bar, mesin espresso, etalase kue, dan barista ---
   box(kit, 4.5, 1.1, 0.8, palette.woodDark, -3.5, 0.55, -3.4, true);

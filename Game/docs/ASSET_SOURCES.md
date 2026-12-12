@@ -17,6 +17,9 @@ karena repo ini publik dan `dist/` ikut dikomit.
 | `textures/concrete_diff_1k.jpg` | Poly Haven `concrete_floor_02` 1K | CC0-1.0 |
 | `textures/concrete_nor_gl_1k.jpg` | Poly Haven `concrete_floor_02` 1K | CC0-1.0 |
 | `textures/concrete_rough_1k.jpg` | Poly Haven `concrete_floor_02` 1K | CC0-1.0 |
+| `models/kenney-lounge-sofa.glb` | Kenney Furniture Kit | CC0-1.0 |
+| `models/kenney-chair-modern.glb` | Kenney Furniture Kit | CC0-1.0 |
+| `models/kenney-lamp-floor.glb` | Kenney Furniture Kit | CC0-1.0 |
 
 Detail hash, penulis, dan modifikasi ada di ledger JSON. Kredit CC BY, bila
 kelak ada, ditambahkan ke kolom `attribution` pada ledger dan ditampilkan di

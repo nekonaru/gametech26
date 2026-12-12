@@ -18,7 +18,7 @@ export class EndingManager {
   private endings: Map<string, EndingResult> = new Map();
   private currentEnding: string | null = null;
   private evaluated = false;
-  private raw: any[] | null = null;
+  private raw: Array<Record<string, unknown>> | null = null;
 
   constructor() {
     eventBus.on('ending:evaluate', this.evaluateEnding.bind(this));
@@ -34,8 +34,9 @@ export class EndingManager {
       try {
         const response = await fetch(assetUrl('data/endings.json'));
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const payload = await response.json();
-        const list: any[] = Array.isArray(payload) ? payload : (payload?.endings ?? []);
+        const payload = await response.json() as { endings?: unknown } | unknown[] | null;
+        const endingsField = (payload as { endings?: unknown } | null)?.endings;
+        const list = (Array.isArray(payload) ? payload : (Array.isArray(endingsField) ? endingsField : [])) as Array<Record<string, unknown>>;
         if (list.length) this.raw = list;
       } catch (error) {
         console.warn('Ending data unavailable, using built-in endings:', error);
@@ -52,7 +53,7 @@ export class EndingManager {
 
   private buildFromRaw(): void {
     const locale = i18n.getLocale();
-    const pick = (item: any, base: string): string => {
+    const pick = (item: Record<string, unknown>, base: string): string => {
       const primary = locale === 'en' ? item[`${base}_en`] : item[`${base}_id`];
       const fallback = locale === 'en' ? item[`${base}_id`] : item[`${base}_en`];
       return String(primary ?? fallback ?? '');

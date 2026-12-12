@@ -1,3 +1,23 @@
+## v11.0.0
+
+Paket indra: pintu bereasing halus, langkah kaki patrol spasial, palet penglihatan warna tambahan, furnitur Kenney, dan gerbang coverage lebih ketat.
+
+## Fitur baru
+
+- **Pintu bereasing.** Pintu berengsel kini berayun dengan easeInOutCubic selama 0,55 detik dan bisa disela di tengah ayunan.
+- **Langkah kaki patrol.** Patrol stealth memancarkan langkah spasial mengikuti jarak tempuh dan kedekatan pemain.
+- **Palet penglihatan warna.** Palet protanopia dan tritanopia bergabung dengan deuteranopia di Pengaturan Aksesibilitas.
+- **Furnitur Kenney.** Sofa lounge, kursi modern, dan lampu lantai dari Furniture Kit CC0 menghiasi sudut kedai kopi.
+
+## Peningkatan
+
+- **Gerbang coverage naik.** Ambang baris kini 82 persen dengan tes kebisingan dan zona sembunyi.
+- **Kebersihan lint.** Tipe any eksplisit dihapus dari lapisan save, audio, dialog, ending, dan skrip, menurunkan warning dari 113 menjadi 109.
+
+## Perbaikan bug
+
+- **Sanitasi settings.** Nilai penglihatan warna di luar enum kembali ke normal saat muat dan impor.
+
 ## v10.0.0
 
 Paket rasa bermain: stamina lari, ducking musik mengikuti tegangan, LOD patrol, slot simpan lebih informatif, dan gerbang coverage lebih ketat.

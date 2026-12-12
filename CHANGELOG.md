@@ -1,3 +1,23 @@
+## v11.0.0
+
+A senses update: eased doors, spatial patrol footsteps, more colour vision palettes, Kenney furniture, and a stricter coverage gate.
+
+## New features
+
+- **Eased doors.** Hinged doors now swing with an easeInOutCubic over 0.55 seconds, interruptible mid swing.
+- **Patrol footsteps.** Stealth patrols emit spatial footsteps tied to stride distance and player proximity.
+- **Colour vision palettes.** Protanopia and tritanopia palettes join deuteranopia in Accessibility settings.
+- **Kenney furniture.** A lounge sofa, modern chair, and floor lamp from the CC0 Furniture Kit dress the coffee shop corner.
+
+## Improvements
+
+- **Coverage gate raised.** Line threshold is now 82 percent with noise and hide zone tests.
+- **Lint hygiene.** Explicit any types were removed from save, audio, dialogue, endings, and script layers, lowering warnings from 113 to 109.
+
+## Bug fixes
+
+- **Settings sanitize.** Colour vision values outside the enum fall back to normal on load and import.
+
 ## v10.0.0
 
 A feel update: sprint stamina, tension driven music ducking, patrol LOD, richer save slots, and a stricter coverage gate.

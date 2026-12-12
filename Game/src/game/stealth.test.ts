@@ -80,8 +80,7 @@ describe('stealth', () => {
     d.dispose();
   });
 
-  it('load membaca rute dan zona dari fetch', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => ({
+  it('load membaca rute dan zona dari fetch', async () => {    vi.stubGlobal('fetch', vi.fn(async () => ({
       ok: true,
       json: async () => ({ routes: [ROUTE], hideZones: [ZONE] })
     })));
@@ -103,6 +102,33 @@ describe('stealth', () => {
     expect(active.size).toBe(1);
     d.stopPatrol('pagi');
     expect(active.size).toBe(0);
+    d.dispose();
+  });
+
+  it('kebisingan menarik patrol ke titik sumber', () => {
+    const route: PatrolRoute = { ...ROUTE, speed: 1.5, waitMs: 0 };
+    const d = directorWith([route]);
+    const parent = new THREE.Group();
+    d.startPatrol('uji', parent);
+    d.makeNoise(3, -8, 7);
+    d.update(1, {
+      playerPosition: new THREE.Vector3(-20, 0, -20),
+      sceneId: 'uji', crouching: false, running: false, inDialog: false, paused: false
+    });
+    const active = (d as unknown as { active: Map<string, { mesh: THREE.Object3D }> }).active;
+    const patrol = [...active.values()][0];
+    expect(patrol.mesh.position.z).toBeLessThan(-2.5);
+    d.dispose();
+  });
+
+  it('menonaktifkan zona menyembunyikan cincinnya', () => {
+    const d = directorWith([ROUTE], [ZONE]);
+    const parent = new THREE.Group();
+    d.attach(parent, 'uji');
+    const rings = (d as unknown as { rings: Map<string, THREE.Mesh> }).rings;
+    expect(rings.get('sembunyi_uji')?.visible).toBe(true);
+    d.setHideZone('sembunyi_uji', false);
+    expect(rings.get('sembunyi_uji')?.visible).toBe(false);
     d.dispose();
   });
 });

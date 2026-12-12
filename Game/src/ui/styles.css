@@ -47,6 +47,20 @@ body > .hud {
   --clr-accent2: #2b6cb0;
   --clr-danger: #ffcf3f;
 }
+/* Protanopia: merah sulit dibaca, jadi aksen biru digeser ke ungu terang dan
+   bahaya tetap kuning kontras tinggi. */
+.cb-protanopia {
+  --clr-accent: #8ea8ff;
+  --clr-accent2: #5a76e8;
+  --clr-danger: #ffd23f;
+}
+/* Tritanopia: biru sulit dibaca, jadi aksen digeser ke merah muda dan bahaya
+   ke sian agar tetap terpisah dari aksen. */
+.cb-tritanopia {
+  --clr-accent: #ff6b81;
+  --clr-accent2: #d13d55;
+  --clr-danger: #35c4d8;
+}
 
 /* ==========================================================================
    Lapisan semantik dan gerak. Komponen memakai token ini, bukan nilai mentah,
