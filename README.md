@@ -52,7 +52,7 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 
 | Fitur | Keterangan |
 |-------|------------|
-| **39 bab JSON** | B1 sampai B30 plus B5B, B10ALT, B12B, B15-ALT, B26ALT, B27ALT, B28ALT, B29ALT, dan B30ALT; dua POV (Dimas/Raka), 7 bab cabang opsional |
+| **41 bab JSON** | B1 sampai B30 plus B5B, B10ALT, B12B, B15-ALT, B24ALT, B25ALT, B26ALT, B27ALT, B28ALT, B29ALT, dan B30ALT; dua POV (Dimas/Raka), 9 bab cabang opsional |
 | **20 ending + epilog** | Pohon keputusan diuji unit untuk semua cabang, termasuk true ending |
 | **Indonesia + English** | Seluruh teks lewat i18n, simetri ID/EN diaudit otomatis |
 | **Pilih Babak & galeri** | Ulangi babak terbuka dari menu utama; galeri ending + 4 pencapaian |
@@ -227,7 +227,7 @@ gametech26/
 │   │   ├── game/             # state, script runner op JSON, dialog, interaksi,
 │   │   │                     #   jurnal, manajer babak, tension, ending
 │   │   ├── ui/               # boot, menu, HUD, ponsel, dialog, galeri, puzzle
-│   ├── public/data/chapters/ # 39 naskah bab JSON (termasuk 7 bab cabang)
+│   ├── public/data/chapters/ # 41 naskah bab JSON (termasuk 9 bab cabang)
 │   ├── public/locales/       # teks ID/EN global + per bab (simetri diaudit)
 │   ├── public/assets/audio/  # 36 rekaman Mixkit (lisensi bebas komersial)
 │   ├── tools/                # 7 suite audit, auto-play, visual regression,
