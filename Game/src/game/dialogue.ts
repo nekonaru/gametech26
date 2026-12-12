@@ -38,7 +38,7 @@ export class DialogueManager {
     this.autoPlay = text.autoPlay;
   }
 
-  private onDialogStart(data: { speaker?: string; text: string; choices?: any[] }): void {
+  private onDialogStart(data: { speaker?: string; text: string; choices?: unknown[] }): void {
     this.active = true;
     this.currentSpeaker = data.speaker || '';
     this.currentText = data.text;

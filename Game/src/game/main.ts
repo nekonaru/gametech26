@@ -678,7 +678,9 @@ export class Game {
     root.style.setProperty('--text-scale', String(scale));
     root.classList.toggle('no-text-bg', !text.textBackground);
     root.classList.toggle('high-contrast', !!acc.highContrast);
-    root.classList.toggle('cb-friendly', !!acc.colorBlindFriendly);
+    root.classList.toggle('cb-friendly', !!acc.colorBlindFriendly || acc.colorVision === 'deuteranopia');
+    root.classList.toggle('cb-protanopia', acc.colorVision === 'protanopia');
+    root.classList.toggle('cb-tritanopia', acc.colorVision === 'tritanopia');
     root.classList.toggle('reduce-motion', !!acc.reduceMotion);
     // Skala UI: dikompensasi CSS (zoom + ukuran 1/zoom) supaya tepi viewport
     // tetap pas. Batasi 0.85-1.4 karena nilai ekstrem membuat tombol kecil

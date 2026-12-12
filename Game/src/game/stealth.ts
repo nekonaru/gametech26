@@ -5,6 +5,7 @@ import { assetUrl } from '../core/paths.js';
 import { eventBus } from '../core/events.js';
 import { gameState } from './state.js';
 import { isWithinHours } from './schedule.js';
+import { audioManager } from '../core/audio.js';
 
 export interface PatrolRoute {
   id: string;
@@ -39,6 +40,7 @@ interface ActivePatrol {
   moving: boolean;
   yaw: number;
   cone: THREE.Mesh | null;
+  strideAccum: number;
 }
 
 export interface StealthContext {
@@ -114,7 +116,7 @@ export class StealthDirector {
     const patrol: ActivePatrol = {
       id, mesh: lod, route, index: 0, waitUntil: 0,
       isFallback: true, mixer: null, idleAction: null, walkAction: null,
-      moving: false, yaw: 0, cone
+      moving: false, yaw: 0, cone, strideAccum: 0
     };
     this.active.set(id, patrol);
     // Muat karakter sekali dan tukar mesh kapsul begitu siap. Tanpa ini
@@ -252,6 +254,21 @@ export class StealthDirector {
             patrol.mesh.position.x += (dx / distance) * step;
             patrol.mesh.position.z += (dz / distance) * step;
             moved = true;
+            patrol.strideAccum += step;
+            if (patrol.strideAccum >= 1.8) {
+              patrol.strideAccum -= 1.8;
+              const toPlayer = Math.hypot(
+                ctx.playerPosition.x - patrol.mesh.position.x,
+                ctx.playerPosition.z - patrol.mesh.position.z
+              );
+              const volume = Math.max(0, 1 - toPlayer / 14) * 0.32;
+              if (volume > 0.02) {
+                audioManager.playProcedural('footstep', {
+                  category: 'sfx', volume, spatial: true,
+                  position: [patrol.mesh.position.x, 1, patrol.mesh.position.z]
+                });
+              }
+            }
             // Hadap mengikuti arah gerak dengan peredaman bebas framerate.
             // Model KayKit menghadap -Z lokal, jadi yaw perlu offset PI dari
             // atan2 sebelum peredaman sudut terpendek diterapkan.

@@ -494,6 +494,10 @@ export class SettingsScreen implements UIElement {
         <label data-i18n="settings.reduceMotion"></label>
         <div class="setting-control"></div>
       </div>
+      <div class="setting-group">
+        <label data-i18n="settings.colorVision"></label>
+        <div class="setting-control"></div>
+      </div>
     `;
 
     const groups = panel.querySelectorAll<HTMLElement>('.setting-group');
@@ -527,6 +531,18 @@ export class SettingsScreen implements UIElement {
 
     const motionCheck = createCheckbox(acc.reduceMotion ?? false, (v) => settingsManager.update('accessibility', { reduceMotion: v }));
     groups[8].querySelector('.setting-control')!.appendChild(motionCheck);
+
+    const cvSelect = createSelect(
+      [
+        { value: 'normal', text: 'Normal' },
+        { value: 'deuteranopia', text: 'Deuteranopia' },
+        { value: 'protanopia', text: 'Protanopia' },
+        { value: 'tritanopia', text: 'Tritanopia' }
+      ],
+      acc.colorVision ?? 'normal',
+      (v) => settingsManager.update('accessibility', { colorVision: v as 'normal' | 'deuteranopia' | 'protanopia' | 'tritanopia' })
+    );
+    groups[9].querySelector('.setting-control')!.appendChild(cvSelect);
   }
 
   private renderDataTab(): void {
