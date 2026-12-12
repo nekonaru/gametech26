@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { StealthDirector, HideZone, PatrolRoute } from './stealth.js';
 import { gameState } from './state.js';
 
@@ -77,6 +77,20 @@ describe('stealth', () => {
     d.startPatrol('pagi', parent);
     const active = (d as unknown as { active: Map<string, unknown> }).active;
     expect(active.size).toBe(0);
+    d.dispose();
+  });
+
+  it('load membaca rute dan zona dari fetch', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ routes: [ROUTE], hideZones: [ZONE] })
+    })));
+    const d = new StealthDirector();
+    await d.load();
+    const internals = d as unknown as StealthInternals;
+    expect(internals.routes.get('uji')?.scene).toBe('uji');
+    expect(internals.hideZones).toHaveLength(1);
+    vi.unstubAllGlobals();
     d.dispose();
   });
 

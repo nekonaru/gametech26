@@ -662,6 +662,21 @@ input[type="checkbox"].ui-checkbox {
 .detection-fill.detected-mid { background: #ff7a3c; }
 .detection-fill.detected-high { background: var(--clr-danger); }
 .detection.hidden-state .detection-fill { background: var(--clr-success); }
+.stamina {
+  position: absolute;
+  top: 140px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  background: rgba(10, 10, 15, 0.78);
+  border: 1px solid var(--panel-border);
+  font-size: 12px;
+}
+.stamina-fill { width: 100%; height: 100%; background: var(--clr-success); transition: width var(--motion-quick) var(--ease-enter); }
+.stamina-fill.stamina-low { background: var(--clr-danger); }
 .detection-hidden { color: var(--clr-success); }
 .interaction-prompt {
   position: absolute;

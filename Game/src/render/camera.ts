@@ -54,6 +54,9 @@ export class FPSController {
   private canJump = false;
   private isCrouching = false;
   private isRunning = false;
+  /** Stamina lari 0..1: habis dalam ±6 detik, pulih penuh ±4 detik. */
+  private stamina = 1;
+  private staminaExhausted = false;
   private playerHeight = 1.72;
   private crouchHeight = 1.0;
   private cameraHeight = 1.62;
@@ -192,6 +195,11 @@ export class FPSController {
 
   getYawObject(): THREE.Object3D {
     return this.yawObject;
+  }
+
+  /** Sisa stamina lari 0..1 untuk HUD. */
+  getStamina(): number {
+    return this.stamina;
   }
 
   getPitchObject(): THREE.Object3D {
@@ -526,8 +534,17 @@ export class FPSController {
       return;
     }
 
-    const speed = this.isRunning ? this.runSpeed : (this.isCrouching ? this.crouchSpeed : this.moveSpeed);
     const [moveX, moveZ] = this.input.getMovementVector();
+    const movingInput = Math.hypot(moveX, moveZ) > 0.05;
+    if (this.input.isRunning() && movingInput && !this.staminaExhausted) {
+      this.stamina = Math.max(0, this.stamina - deltaTime / 6);
+      if (this.stamina <= 0) this.staminaExhausted = true;
+    } else {
+      this.stamina = Math.min(1, this.stamina + deltaTime / 4);
+      if (this.staminaExhausted && this.stamina >= 0.3) this.staminaExhausted = false;
+    }
+    const effectiveRun = this.isRunning && !this.staminaExhausted;
+    const speed = effectiveRun ? this.runSpeed : (this.isCrouching ? this.crouchSpeed : this.moveSpeed);
 
     this.direction.set(0, 0, 0);
     if (moveZ !== 0) this.direction.z = moveZ;
@@ -552,7 +569,7 @@ export class FPSController {
     this.velocity.x = THREE.MathUtils.lerp(this.velocity.x, targetX, 10 * deltaTime);
     this.velocity.z = THREE.MathUtils.lerp(this.velocity.z, targetZ, 10 * deltaTime);
 
-    this.isRunning = this.input.isRunning();
+    this.isRunning = this.input.isRunning() && !this.staminaExhausted;
     const crouchPressed = this.input.isJustPressed('crouch');
     if (crouchPressed) {
       this.setCrouch(!this.isCrouching);

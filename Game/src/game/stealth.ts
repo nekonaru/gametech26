@@ -93,9 +93,14 @@ export class StealthDirector {
     if (!route || this.active.has(id)) return;
     if (route.activeHours && !isWithinHours(gameState.get('jam'), route.activeHours[0], route.activeHours[1])) return;
     const mesh = new THREE.Mesh(this.geometry, this.material);
+    mesh.position.set(0, 0.7, 0);
+    // LOD: kapsul murah tampil di kejauhan, karakter penuh di jarak dekat.
+    // Akar LOD yang bergerak dan berputar; kedua level anak tanpa offset hadap.
+    const lod = new THREE.LOD();
     const first = route.points[0] ?? [0, 0];
-    mesh.position.set(first[0], 0.7, first[1]);
-    parent.add(mesh);
+    lod.position.set(first[0], 0, first[1]);
+    lod.addLevel(mesh, 15);
+    parent.add(lod);
     // Kerucut pandang di tanah: sektor lingkaran diputar datar lalu diputar
     // agar pusat sektor menunjuk -Z lokal (arah hadap model).
     const coneGeo = new THREE.CircleGeometry(route.viewDistance ?? 6, 20, -0.62, 1.24);
@@ -104,10 +109,10 @@ export class StealthDirector {
     const cone = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({
       color: 0xffb35c, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide
     }));
-    cone.position.y = -0.62;
-    mesh.add(cone);
+    cone.position.y = 0.08;
+    lod.add(cone);
     const patrol: ActivePatrol = {
-      id, mesh, route, index: 0, waitUntil: 0,
+      id, mesh: lod, route, index: 0, waitUntil: 0,
       isFallback: true, mixer: null, idleAction: null, walkAction: null,
       moving: false, yaw: 0, cone
     };
@@ -138,24 +143,16 @@ export class StealthDirector {
 
   private swapToCharacter(patrol: ActivePatrol): void {
     if (!this.characterTemplate) return;
-    const parent = patrol.mesh.parent;
-    if (!parent) return;
+    const lod = patrol.mesh as THREE.LOD;
+    if (!lod.isLOD) return;
     const clone = cloneSkeleton(this.characterTemplate);
-    clone.position.copy(patrol.mesh.position);
-    clone.position.y = 0;
-    clone.rotation.y = patrol.yaw;
+    clone.position.set(0, 0, 0);
+    clone.rotation.set(0, 0, 0);
     clone.traverse(obj => {
       const mesh = obj as THREE.Mesh;
       if (mesh.isMesh) mesh.frustumCulled = false;
     });
-    parent.add(clone);
-    if (patrol.cone) {
-      patrol.cone.removeFromParent();
-      patrol.cone.position.y = 0.08;
-      clone.add(patrol.cone);
-    }
-    patrol.mesh.removeFromParent();
-    patrol.mesh = clone;
+    lod.addLevel(clone, 0);
     patrol.isFallback = false;
     patrol.mixer = new THREE.AnimationMixer(clone);
     const idle = this.characterClips.find(c => /idle/i.test(c.name) && !/2h|jump|sit|lie/i.test(c.name));

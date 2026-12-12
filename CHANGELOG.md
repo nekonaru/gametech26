@@ -1,3 +1,23 @@
+## v10.0.0
+
+A feel update: sprint stamina, tension driven music ducking, patrol LOD, richer save slots, and a stricter coverage gate.
+
+## New features
+
+- **Sprint stamina.** Running drains over about six seconds and recovers while walking, with a HUD bar that appears when stamina is not full.
+- **Patrol LOD.** The animated character shows up close and swaps to the cheap capsule beyond fifteen meters.
+- **Save slot details.** Load cards now show the clue count beside playtime and date.
+
+## Improvements
+
+- **Music ducking.** Background music ducks as tension rises, checked four times per second.
+- **Coverage gate raised.** Line threshold is now 80 percent with loader tests for schedules, crafting, and patrol data.
+- **Lint hygiene.** Explicit any types were removed from save, audio, and script layers, lowering warnings from 119 to 113.
+
+## Bug fixes
+
+- **Save slot typing.** Slot parsing uses typed records instead of any.
+
 ## v9.0.0
 
 A refinement update: offline precache, more achievements, dialog avatars, a second PBR surface, and stricter quality gates.
