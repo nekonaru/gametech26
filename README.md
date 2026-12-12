@@ -65,6 +65,7 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 | **Jurnal & papan petunjuk** | Clue, evidence board dengan penarikan kartu, ringkasan hari + daftar clue terlewat |
 | **Bayang pengikut** | Bab B21 memakai scene lorong baru dan bayang yang mengikuti pemain lewat op startChase dan stopChase; nonaktif di Mode Naratif dan Horor Lembut |
 | **Stealth dan sembunyi** | Bab B22 menghadirkan patroli, meter deteksi, kerucut pandang patrol, cincin zona sembunyi, dan tempat sembunyi; jongkok mengurangi deteksi, lari menaikkannya |
+| **Stamina lari** | Lari menguras stamina ±6 detik dan pulih saat berjalan; bar HUD muncul saat tidak penuh |
 | **Crafting** | Resep kabel dan baterai menjadi senter darurat lewat panel Rakit di inventaris |
 | **Pilihan terkunci** | Opsi dialog yang syaratnya belum terpenuhi tetap tampil dengan alasan singkat |
 | **Rekaman echo** | Bab B23 mengumpulkan rekaman lewat ponsel dan membuka dua jalur ending baru |
@@ -253,8 +254,8 @@ Sebelum setiap push (semuanya juga jalan di CI):
 
 ```bash
 npm run lint        # eslint, harus 0 errors
-npm test            # vitest, 62 test
-npm run test:coverage  # coverage modul inti (ambang baris 75% di CI)
+npm test            # vitest, 67 test
+npm run test:coverage  # coverage modul inti (ambang baris 80% di CI)
 npm run audit       # 7 suite validator: referensi konten, simetri locale,
                     #   jalur keluar bab, chapterEnd tiap bab, objektif,
                     #   siklus dialog

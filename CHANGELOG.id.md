@@ -1,3 +1,23 @@
+## v10.0.0
+
+Paket rasa bermain: stamina lari, ducking musik mengikuti tegangan, LOD patrol, slot simpan lebih informatif, dan gerbang coverage lebih ketat.
+
+## Fitur baru
+
+- **Stamina lari.** Berlari menguras stamina dalam ±6 detik dan pulih saat berjalan, dengan bar HUD yang muncul saat stamina tidak penuh.
+- **LOD patrol.** Karakter beranimasi tampil dari dekat dan berganti ke kapsul murah di jarak lebih dari lima belas meter.
+- **Detail slot simpan.** Kartu muat kini menampilkan jumlah clue di samping waktu main dan tanggal.
+
+## Peningkatan
+
+- **Ducking musik.** Musik latar meredup seiring tegangan naik, diperiksa empat kali per detik.
+- **Gerbang coverage naik.** Ambang baris kini 80 persen dengan tes pemuatan jadwal, crafting, dan data patrol.
+- **Kebersihan lint.** Tipe any eksplisit dihapus dari lapisan save, audio, dan skrip, menurunkan warning dari 119 menjadi 113.
+
+## Perbaikan bug
+
+- **Pengetikan slot save.** Parsing slot memakai record bertipe, bukan any.
+
 ## v9.0.0
 
 Paket penyempurnaan: precache offline, pencapaian tambahan, avatar dialog, permukaan PBR kedua, dan gerbang kualitas lebih ketat.
