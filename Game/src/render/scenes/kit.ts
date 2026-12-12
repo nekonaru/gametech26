@@ -396,7 +396,7 @@ export function tree(kit: Kit, x: number, z: number, h = 4, trunkColor = palette
   lod.addLevel(near, 0);
   const far = new THREE.Mesh(coneGeo(1.1, h + 2.2, 5), mat(palette.leafDark));
   far.position.y = h / 2 + (h + 2.2) / 2 - 0.4;
-  lod.addLevel(far, 25);
+  lod.addLevel(far, 40);
   kit.group.add(lod);
 }
 

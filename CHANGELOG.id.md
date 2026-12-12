@@ -6,7 +6,7 @@ Paket poles: dua bab cabang lagi melengkapi pola pintu b24 sampai b30, data puzz
 
 - **B24ALT Gubuk Belakang Balai.** Pintu balai mendapat pilihan ketiga ke radio gubuk briefing.
 - **B25ALT Memutar dari Kedai.** Pintu cermin mendapat pilihan ketiga memutar lewat jalan desa. Total bab kini 41 file JSON.
-- **LOD pohon.** Pohon individual menukar dua mahkotanya menjadi satu kerucut di jarak lebih dari 25 meter, collider batang tetap sama.
+- **LOD pohon.** Pohon individual menukar dua mahkotanya menjadi satu kerucut di jarak lebih dari 40 meter, collider batang tetap sama.
 
 ## Peningkatan
 

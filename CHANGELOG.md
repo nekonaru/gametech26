@@ -6,7 +6,7 @@ A polish update: two more branch chapters completing the b24 to b30 door pattern
 
 - **B24ALT Gubuk Belakang Balai.** The hall door gains a third choice to the briefing hut radio.
 - **B25ALT Memutar dari Kedai.** The mirror door gains a third choice around through the village road. The chapter set now has 41 JSON files.
-- **Tree LOD.** Individual trees swap their two crowns for one cone beyond 25 meters, keeping the trunk collider unchanged.
+- **Tree LOD.** Individual trees swap their two crowns for one cone beyond 40 meters, keeping the trunk collider unchanged.
 
 ## Improvements
 
