@@ -1,3 +1,22 @@
+## v12.0.0
+
+Penyempurnaan indra: sinkron tempo jalan patrol, nama pembicara berwarna, rak buku Kenney di balai desa, dan gerbang coverage lebih ketat.
+
+## Fitur baru
+
+- **Sinkron tempo jalan.** Animasi jalan patrol mengikuti kecepatan rute dengan skala waktu antar 0,6 dan 1,8.
+- **Warna pembicara.** Nama pembicara dialog dan entri riwayat memakai palet hash deterministik yang sama dengan avatar.
+- **Rak buku balai.** Rak buku terbuka Kenney dari Furniture Kit CC0 berdiri di dinding belakang balai di samping panel beton.
+
+## Peningkatan
+
+- **Gerbang coverage naik.** Ambang baris kini 83 persen dengan tes dispose stealth, total 70 tes.
+- **Kebersihan lint.** Tipe any eksplisit dihapus dari handler utama permainan, menurunkan warning dari 109 menjadi 55.
+
+## Perbaikan bug
+
+- **Fallback ending.** Evaluasi ending saat data ending belum termuat tidak lagi melewatkan objek parsial ke layar ending.
+
 ## v11.0.0
 
 Paket indra: pintu bereasing halus, langkah kaki patrol spasial, palet penglihatan warna tambahan, furnitur Kenney, dan gerbang coverage lebih ketat.

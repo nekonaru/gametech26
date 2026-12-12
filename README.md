@@ -78,6 +78,7 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 | **Aset CC0 terkurasi** | Karakter KayKit beranimasi dan tekstur PBR Poly Haven tercatat di ledger lisensi yang divalidasi CI |
 | **Offline dan pencapaian** | Service worker memprécache inti permainan; echo, crafting, dan foto membuka pencapaian baru |
 | **Palet buta warna** | Deuteranopia, protanopia, dan tritanopia dari Pengaturan, di samping aksen dan bahaya berkontras |
+| **Warna pembicara** | Nama dialog dan riwayat berwarna deterministik per pembicara, selaras dengan avatar inisial |
 | **Foto ponsel dan QTE** | Tab Kamera menyimpan foto frame ke save; op qte memberi momen tekan tepat waktu yang otomatis berhasil di Mode Naratif |
 | **Jadwal dan pesan** | Jadwal NPC memicu sapaan sensorik dan jam aktif patrol; op phoneMessage menambah pesan masuk |
 
