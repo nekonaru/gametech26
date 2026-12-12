@@ -68,6 +68,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Aset eksternal CC0 pertama: karakter KayKit beranimasi untuk patrol dan tekstur PBR Poly Haven, semuanya tercatat di `asset-ledger.json`
 - Polish v7: kerucut pandang patrol dan cincin sembunyi, SMAA plus OutputPass dan kerucut volumetrik senter khusus Remaster, landing dip dan kick FOV kamera, antrean toast, dan enam view regresi visual
 - Polish v9: precache offline service worker, pencapaian echo, crafting, dan foto, avatar pembicara dialog, sakelar Kurangi Gerakan, panel beton PBR di balai, dan ambang coverage 75 persen
+- Polish v11: pintu bereasing cubic, langkah kaki patrol spasial, palet protanopia dan tritanopia, furnitur Kenney CC0 di kedai, dan ambang coverage 82 persen
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
