@@ -1,0 +1,30 @@
+{
+  "id": {
+    "b24alt": {
+      "tempat": { "gubuk": "Gubuk Briefing" },
+      "obj": { "dengar": "Dengarkan radio lain di gubuk belakang balai" },
+      "pembuka": {
+        "1": "Gubuk kecil di belakang balai masih menyimpan radio kedua. Suaranya lebih pelan dari radio utama.",
+        "2": "Kode yang sama berputar di kepalaku. Aku mendengarkan sampai lagu pagi selesai."
+      },
+      "keluar": {
+        "1": "Radio gubuk berhenti di tengah lagu. Pagi di belakang balai terasa lebih sunyi.",
+        "2": "Aku kembali ke jalan dengan kode itu masih melekat di ingatan."
+      }
+    }
+  },
+  "en": {
+    "b24alt": {
+      "tempat": { "gubuk": "Briefing Hut" },
+      "obj": { "dengar": "Listen to the other radio in the hut behind the hall" },
+      "pembuka": {
+        "1": "The small hut behind the hall still holds a second radio. Its sound is quieter than the main one.",
+        "2": "The same code turns in my head. I listen until the morning song ends."
+      },
+      "keluar": {
+        "1": "The hut radio stops mid song. The morning behind the hall feels quieter.",
+        "2": "I return to the road with that code still stuck in my memory."
+      }
+    }
+  }
+}

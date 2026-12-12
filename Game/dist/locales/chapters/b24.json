@@ -25,7 +25,8 @@
         "1": "Pintu balai terbuka. Kode itu benar, tapi suara radio masih mengikuti dari dalam.",
         "2": "Aku bisa mengikuti suaranya atau kembali ke jalan.",
         "cA": "Ikuti radio sampai habis",
-        "cB": "Kembali ke jalan"
+        "cB": "Kembali ke jalan",
+        "cC": "Dengarkan radio di gubuk belakang"
       }
     }
   },
@@ -55,7 +56,8 @@
         "1": "The hall door opens. The code was right, but the radio still follows from inside.",
         "2": "I can follow the sound or go back to the road.",
         "cA": "Follow the radio to the end",
-        "cB": "Go back to the road"
+        "cB": "Go back to the road",
+        "cC": "Listen to the radio in the back hut"
       }
     }
   }
