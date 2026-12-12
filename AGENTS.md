@@ -18,7 +18,7 @@
 - `npm run dev` - dev server, port 3000
 - `npm run build` - `tsc` then `vite build` to `dist/`
 - `npm run lint` - eslint, must report 0 errors
-- `npm test` - vitest, 69 tests (plus `npm run test:coverage` with an 82% line threshold in CI)
+- `npm test` - vitest, 70 tests (plus `npm run test:coverage` with an 83% line threshold in CI)
 - `npm run audit` - 7 content validator suites
 - `node serve.cjs` - static server for `dist/`, port 8000, no dependencies
 - CI: `.github/workflows/ci.yml` (lint, test, audit, Lighthouse, auto-play, visual regression) + `deploy-pages.yml` (deploy to GitHub Pages on every push to `main`)
