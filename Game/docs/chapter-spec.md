@@ -1,7 +1,7 @@
 # Chapter Authoring Spec (Asap yang Tak Padam)
 
-Source of truth: `C:\Users\LOQ 15IRX9\Downloads\ASAP-YANG-TAK-PADAM-GDD.md`
-Read section 5 (variables/endings), section 7 (per-chapter detail), section 8 (puzzles), section 13 (language style), section 14.3 (script format).
+Source of truth: this spec, `src/game/scriptRunner.ts` (ops), `src/game/state.ts` (variables), and the audit validators in `tools/`.
+Read the current chapter JSON examples in `public/data/chapters/` for concrete shapes.
 
 ## Files you produce
 
@@ -63,8 +63,9 @@ Notes:
 
 ## Available operations (only these; unknown ops log a warning)
 
-Flow: `dialog {node}`, `objective {id, text}` (text is an i18n key), `wait {duration: ms}`,
-`checkpoint {id}`, `chapterEnd`, `ending {id}` (`ending_1`..`ending_9`), `cutscene {scene}`.
+Flow: `dialog {node}`, `choice {options}`, `objective {id, text}` (text is an i18n key), `wait {duration: ms}`,
+`cameraAnim {kind, duration, eyeHeight, pitch}`, `teleport {pos, yaw}`,
+`checkpoint {id}`, `chapterEnd`, `ending {id}` (`ending_1`..`ending_20`), `cutscene {scene}`.
 
 State: `setFlag {flag, value}`, `addVar {name, value}` (direct set of a GameVariables member),
 `if {condition, then: [], else: []}`, `giveClue {id}`, `giveItem {id}`, `removeItem {id}`.
@@ -75,11 +76,18 @@ Variables (dedicated ops): `addEmpati {value}`, `addNurani {value}`,
 `setB20Pilihan {value}` (`selamatkan_lapor` | `diam` | `biarkan`), `calculateKeyakinan`,
 `setPOV {pov}`, `setTime {hari, jam}`, `teleport {pos, yaw}`.
 
-Scene: `loadScene {scene}` (loads another chapter file by id), `setLighting {preset, transition}`,
+Scene: `loadScene {scene}` (loads another chapter file by id), `gotoScene {scene, spawn, yaw}`, `setLighting {preset, transition}`,
 `playSound {key, options}`, `startPuzzle {id, config}`, `echo {from, to, data}`, `setEcho {key, value}`.
 
-Condition expression syntax (strings, evaluated with `vars`, `flags`, `clues` in scope):
-`"vars.investigasi >= 4"`, `"flags.b05_ask_A === true"`, `"clues.includes('c3')"`, `"!vars.terimaRudi"`.
+Mechanics: `startChase {pos, speed}` / `stopChase` (shadow follower, auto-off in Narrative Mode and Soft Horror),
+`startPatrol {id}` / `stopPatrol {id}` (routes in `public/data/patrols.json`; route `activeHours` gates by chapter `jam`),
+`setHideZone {id, enabled}`, `setNoise {pos, radius}` (nearby patrol investigates the point),
+`craft {recipe}` (recipes in `public/data/recipes.json`), `giveEcho {id}` (recordings in `public/data/echoes.json`, grouped in the phone Echo tab),
+`setPerception {value|delta}` (writes `keyakinan`), `qte {key, timeout, success[], fail[]}` (always resolves; Narrative Mode auto-succeeds),
+`phoneMessage {from, text}` (delivers a phone message with toast).
+
+Condition expression syntax (strings, evaluated with `vars`, `flags`, `clues`, `inventory` in scope):
+`"vars.investigasi >= 4"`, `"flags.b05_ask_A === true"`, `"clues.includes('c3')"`, `"!inventory.includes('obeng')"`, `"vars.deteksi < 0.35"`.
 
 ## Lighting presets (exact names)
 
@@ -88,7 +96,7 @@ Condition expression syntax (strings, evaluated with `vars`, `flags`, `clues` in
 ## Scene ids (use the one already assigned to your chapter in `src/game/chapter.ts`)
 
 `rumah_dimas`, `kedai_kopi`, `bus`, `warung_mak_yah`, `gubuk_briefing`, `hutan_kecil`,
-`jalan_desa`, `ladang_joy`, `balai_desa`, `tepi_hutan`, `hutan_berputar`, `hutan_api`,
+`jalan_desa`, `lorong_bayang`, `ladang_joy`, `balai_desa`, `tepi_hutan`, `hutan_berputar`, `hutan_api`,
 plus extras allowed: `pasar`, `proyek`, `terminal`, `mimpi`, `penjara`, `ladang_joy_pondok`.
 
 ## Puzzle config for `startPuzzle`
@@ -110,7 +118,10 @@ plus extras allowed: `pasar`, `proyek`, `terminal`, `mimpi`, `penjara`, `ladang_
 placed in your locale file for `id` and `en`. Puzzle types: `dial` (data: digits, hints),
 `jigsaw` (data: pieces[{id,image,rotation}], gridSize{cols,rows}), `calendar` (data: dates[{day,month}], events[{title,description}]),
 `evidence` (data: clues[{id,name}], categories[{id,name,slots}]), `navigation` (data: landmarks[{name,direction}], instructions[]),
-`timing` (data: rings, speeds[]).
+`timing` (data: rings, speeds[]), `morse` (data: code, choices[]), `keypad` (data: answer),
+`mirror` (data: solution[] angles, initial[] angles), `knock` (data: sequence[] pad indexes),
+`cable` (data: pairs[] ids, rightOrder[] ids), `cipher` (data: word).
+Dialog choices may also carry `onSelect[]` ops and a `condition` plus `reasonKey`; locked choices stay visible with their reason.
 
 ## Ops whitelist summary for interactables
 
@@ -142,5 +153,4 @@ Investigation score = number of clue ids owned (c1, c2a, c2b, c3, c4, c5, c6 -> 
 
 ## Validation
 
-Run `node -e "JSON.parse(require('fs').readFileSync('<file>','utf8'))"` on every file you write.
-Do not modify any file outside `public/data/chapters/` and `public/locales/chapters/`.
+Register the chapter in `src/game/chapter.ts` (add `branch: true` when it is only reached via `loadScene`), then run `npm run audit` from `Game/` and fix every reported problem. New external assets additionally need an entry in `public/data/asset-ledger.json` (see `docs/ASSET_SOURCES.md`).

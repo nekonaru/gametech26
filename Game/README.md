@@ -49,12 +49,13 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 
 - `src/shell.ts` gerbang boot 3 KB (tombol MULAI + impor dinamis game); `src/main.ts` entry game yang tunda-muat
 - `src/core` events, i18n, settings, save IndexedDB, audio (rekaman + sintesis fallback + lazy-load per bab), input, achievements
-- `src/render` material PSX, post process 360p dengan dithering, kamera, partikel, pencahayaan, 18 pembangun adegan
+- `src/render` material PSX, post process PS1 dengan dithering, kamera, partikel, pencahayaan, 19 pembangun adegan
 - `src/game` state, script runner op JSON, dialog, interaksi, jurnal, manajer babak, tension, ending, main
 - `src/ui` boot, menu, pengaturan, simpan muat, HUD, jurnal, papan petunjuk, ponsel, dialog, galeri, puzzle, ending, prolog
 - `public/data` data babak (36 file), clue, ending, variabel, item, patrol, resep, echo, jadwal, ledger aset
 - `public/locales` terjemahan ID dan EN, termasuk terjemahan per babak
 - `docs/chapter-spec.md` kontrak penulisan babak untuk penulis naskah
+- `docs/ASSET_SOURCES.md` ledger aset eksternal berlisensi terbuka
 - `tools/` 7 suite audit, auto-play, visual regression, Lighthouse budget
 
 ## Yang sudah selesai
@@ -76,18 +77,18 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Crafting resep dari `public/data/recipes.json` lewat panel Rakit di inventaris
 - Sistem Jejak Silang (echo), ponsel masuk panggilan, jurnal clue, dan papan petunjuk dengan penarikan kartu
 - Variabel sesuai GDD: nurani 0 sampai 4, empati 0 sampai 3, investigasi 0 sampai 7 (dihitung dari poin clue, clue bonus bernilai 0), keyakinan 0 sampai 9, percaya Dimas, dan flag percabangan
-- 6 puzzle unik: dial laci (B4), struk robek (B13), kalender dinding (B13), papan petunjuk (B18), jalan berputar (B19), dan timing cincin (B20). Semua punya tombol Bantuan dan Lewati
+- 12 tipe puzzle: dial laci (B4), struk robek (B13), kalender dinding (B13), papan petunjuk (B18), jalan berputar (B19), timing cincin (B20), Morse dan keypad (B24), cermin (B25), ketukan (B26), roda sandi (B27), dan kabel (B28). Semua punya tombol Bantuan dan Lewati
 - Tombol Bantuan terkunci selama dua menit pertama, sesuai GDD
 - Simpan IndexedDB: tiga slot manual, autosave, dan checkpoint; pengaturan di localStorage; pencapaian di profil global
-- Pencapaian "Detektif" untuk menyelesaikan semua puzzle tanpa tombol Lewati, lengkap dengan notifikasi dan tampilan di Galeri Ending
+- Pencapaian global: "Detektif" (semua puzzle tanpa Lewati), "Gema Pertama", "Tangan Terampil", dan "Saksi Bisu", lengkap dengan notifikasi dan tampilan di Galeri Ending
 - Pilih Babak dari menu utama untuk mengulang babak yang sudah terbuka
 - Ringkasan Hari menampilkan jumlah poin clue dan daftar clue yang terlewat
-- Terjemahan penuh ID/EN, seluruh teks diambil dari i18n, tidak ada teks keras di kode (diaudit 83 rujukan `t()` statis di kode, 300 kunci locale id/en)
-- Gaya PS1: render internal 360p, vertex snapping, dithering, kuantisasi warna, kabut, dan gerak snap
+- Terjemahan penuh ID/EN, seluruh teks diambil dari i18n, tidak ada teks keras di kode (diaudit 145 rujukan `t()` di kode, 357 kunci locale id/en yang simetris)
+- Gaya PS1: vertex snapping, dithering, kuantisasi warna, kabut, dan gerak snap; resolusi internal diatur di Pengaturan (bawaan seukuran tampilan), mode Remaster menambah SMAA, ACES, dan bayangan senter
 - Desktop dan mobile controls, layar peringatan konten, manifest PWA
 - Penanda interaksi 3 bentuk (npc di atas kepala, wall bersayap, ground chevron + pilar), dibedakan lewat geometri/tekstur bukan warna
 - Bundle game tunda-muat: halaman awal hanya cangkang ±10 KB, chunk game diimpor dinamis sesudah tombol MULAI
-- Regresi visual di CI: 4 view kanvas dibanding baseline JPEG (ambang 1,5%, dapur 4%)
+- Regresi visual di CI: 12 view kanvas dibanding baseline JPEG (ambang 1,5%, dapur dan balai 4%)
 - Audio rekaman bebas lisensi (Mixkit) untuk 36 kunci suara, dengan sintesis prosedural sebagai fallback offline. Boot hanya memuat 8 SFX kecil; ambience, musik, dan SFX tiap bab diminta `loadChapter` via `ensureAudio` di latar
 
 ## Aset dan lisensi
@@ -100,11 +101,10 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 ## Penyimpangan dan pekerjaan yang belum ada
 
 - Tidak ada file audio per babak. 36 rekaman umum dipakai lintas babak, dimuat malas per bab di latar; sintesis prosedural hanya dipakai sebagai fallback bila unduhan gagal atau belum tiba
-- Tidak ada aset 3D, tekstur, atau font eksternal. Semua adegan dibangun prosedural dari geometri sederhana; folder `assets/` hanya berisi audio
+- Aset 3D dan tekstur eksternal berlisensi CC0 ada di `public/assets/external/` (model KayKit dan tekstur Poly Haven), semuanya tercatat di `public/data/asset-ledger.json` dan divalidasi CI; folder `assets/audio/` hanya berisi audio Mixkit. Font eksternal belum dipakai, UI memakai font sistem monospace
 - Ikon PWA lengkap: `favicon.svg` + `favicon.ico` (16/32/48), PNG 192 dan 512 untuk purpose any maupun maskable, Apple touch icon 180 px, serta `og-image.png` 1200x630 untuk pratinjau tautan. Sumber vektor di folder `brand/` pada repo root
 - Konfirmasi dan pilihan destruktif memakai dialog dalam game (`confirmAction`), bukan dialog bawaan browser
-- Tidak ada sistem pencapaian selain "Detektif", baru ada satu pencapaian karena GDD hanya menyebut satu
-- Profil pencapaian dan galeri ending memakai localStorage, belum tersinkron antar perangkat
+- Pencapaian global memakai profil localStorage, belum tersinkron antar perangkat
 
 ## Audit dan pengujian
 
@@ -112,7 +112,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - `tools/validate-locales.mjs` memastikan setiap kunci `text`/`prompt`/`label` di naskah tersedia di bahasa Indonesia dan Inggris, serta kedua bahasa saling simetris, tidak ada kunci mentah yang tampil di layar
 - `tools/audit-objective-guards.mjs` melaporkan operasi `objective` tanpa syarat `if` pada jalur yang bisa diulang pemain; ScriptRunner menolak id yang sudah digantikan supaya objektif maju terus
 - `tools/auto-play.js` adalah harness smoke-test tanpa pointer: memajukan simulasi sendiri, membuka dialog/puzzle, dan kini mengingat pemakaian interaktif per cakupan bab+objektif. Salin ke `dist/tools/` kalau diuji terhadap build
-- `npm test` menjalankan 45 unit test Vitest (state, settings, events, endings, audio keys)
-- `tools/visual-regression.mjs` memfoto 4 view kanvas dan membandingkannya dengan baseline JPEG memakai pixelmatch; `UPDATE_BASELINE=1` menulis ulang baseline bila perubahan visual disengaja
+- `npm test` menjalankan 62 unit test Vitest (state, settings, events, endings, audio keys, jadwal, crafting, stealth, echo, achievements); `npm run test:coverage` melaporkan coverage modul inti dengan ambang baris 75 persen
+- `tools/visual-regression.mjs` memfoto 12 view kanvas dan membandingkannya dengan baseline JPEG memakai pixelmatch; `UPDATE_BASELINE=1` menulis ulang baseline bila perubahan visual disengaja, `VISUAL_ONLY=<berkas>` membatasi pada satu view
 - `npm run lighthouse` menguji skor kategori + bobot byte terhadap budget (`LH_RUNS=3` di CI)
 - `tools/screenshot-sink.cjs` menerima screenshot in-page (POST base64 ke port 8099) untuk dokumentasi visual
