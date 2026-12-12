@@ -76,6 +76,8 @@ export class Game {
   private echoData: Record<string, EchoEntry> = {};
   private schedules: ScheduleEntry[] = [];
   private perceptionTimer = 0;
+  private musicDuckTimer = 0;
+  private lastMusicLevel = -1;
   private flashlight: THREE.SpotLight | null = null;
   private flashlightCone: THREE.Mesh | null = null;
 
@@ -1144,6 +1146,17 @@ export class Game {
     this.lighting?.update(deltaTime);
     tensionDirector.update(deltaTime);
     const tensionNow = tensionDirector.getTension();
+    // Musik meredup mengikuti tegangan: horor terasa lebih sunyi saat bahaya,
+    // tanpa mengubah volume dasar dari Pengaturan. Diperiksa tiap 0,25 detik.
+    this.musicDuckTimer += deltaTime;
+    if (this.musicDuckTimer >= 0.25) {
+      this.musicDuckTimer = 0;
+      const level = 1 - tensionNow * 0.35;
+      if (Math.abs(level - this.lastMusicLevel) > 0.03) {
+        this.lastMusicLevel = level;
+        audioManager.setCategoryVolume('music', settingsManager.get('audio').music * level);
+      }
+    }
     this.updatePerception(deltaTime, busy);
     this.updatePropPulse();
     // Figur warga bernapas, mengayun lengan, sesekali menoleh, dan saat
@@ -1161,6 +1174,7 @@ export class Game {
       paused: busy
     });
     this.hud?.setDetection(this.stealthDirector?.getDetection() ?? 0, this.stealthDirector?.isHidden() ?? false);
+    this.hud?.setStamina(this.fpsController?.getStamina() ?? 1);
     // Pendengar mengikuti kepala pemain: tanpa ini semua suara spasial
     // (bisikan, langkah di belakang, napas) dihitung relatif titik dunia (0,0,0)
     // dan terdengar arahnya salah dari layar mana pun pemain berdiri.

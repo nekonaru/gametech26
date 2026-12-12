@@ -46,6 +46,8 @@ export class HUD implements UIElement {
   private detectionElement: HTMLElement | null = null;
   private detectionFill: HTMLElement | null = null;
   private detectionHidden: HTMLElement | null = null;
+  private staminaElement: HTMLElement | null = null;
+  private staminaFill: HTMLElement | null = null;
   private readonly onQuickSettings = (): void => eventBus.emit('ui:openSettings', {});
 
   constructor() {
@@ -85,6 +87,10 @@ export class HUD implements UIElement {
         <span class="detection-label" data-i18n="ui.detection"></span>
         <div class="detection-bar"><div class="detection-fill"></div></div>
         <span class="detection-hidden" data-i18n="ui.hidden"></span>
+      </div>
+      <div id="stamina" class="stamina hidden" aria-live="polite">
+        <span class="detection-label" data-i18n="ui.stamina"></span>
+        <div class="detection-bar"><div class="stamina-fill"></div></div>
       </div>
       <div id="flashlight-indicator" class="flashlight-indicator hidden">
         <span class="flashlight-icon">🔦</span>
@@ -205,6 +211,8 @@ export class HUD implements UIElement {
     this.detectionElement = this.element.querySelector('#detection');
     this.detectionFill = this.element.querySelector('.detection-fill');
     this.detectionHidden = this.element.querySelector('.detection-hidden');
+    this.staminaElement = this.element.querySelector('#stamina');
+    this.staminaFill = this.element.querySelector('.stamina-fill');
     this.flashlightElement = this.element.querySelector('#flashlight-indicator');
     this.interactionPromptElement = this.element.querySelector('#interaction-prompt');
     this.pointerHintElement = this.element.querySelector('#pointer-hint');
@@ -564,6 +572,17 @@ export class HUD implements UIElement {
       this.detectionFill.classList.toggle('detected-high', clamped >= 0.8);
     }
     if (this.detectionHidden) this.detectionHidden.classList.toggle('hidden', !hidden);
+  }
+
+  /** Bar stamina: hanya tampil saat stamina tidak penuh. */
+  setStamina(value: number): void {
+    if (!this.staminaElement) return;
+    const clamped = Math.max(0, Math.min(1, value));
+    this.staminaElement.classList.toggle('hidden', clamped > 0.99);
+    if (this.staminaFill) {
+      this.staminaFill.style.width = `${Math.round(clamped * 100)}%`;
+      this.staminaFill.classList.toggle('stamina-low', clamped < 0.3);
+    }
   }
 
   setVisible(visible: boolean): void {

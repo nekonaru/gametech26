@@ -151,6 +151,7 @@
     "hint": "Hint",
     "objective": "Objective",
     "detection": "Detection",
+    "stamina": "Stamina",
     "hidden": "Hidden",
     "objectiveTag": "Goal",
     "arrivedAt": "Arriving at",

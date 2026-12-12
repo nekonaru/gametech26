@@ -140,17 +140,18 @@ export class LoadGameScreen implements UIElement {
 
       const data = slot?.data;
       if (slot && data) {
-        const raw = data as any;
+        const raw = data as unknown as Record<string, unknown> & { location?: { hari?: unknown; jam?: unknown } };
         const playtime = this.formatTime(Number(raw.playtimeSec ?? raw.playtime ?? 0) || 0);
         const date = new Date(data.createdAt || Date.now()).toLocaleString();
         const hari = raw.hari ?? raw.location?.hari ?? '-';
         const jam = raw.jam ?? raw.location?.jam ?? '';
         const pov = data.pov ? String(data.pov).toUpperCase() : '';
+        const clueCount = Array.isArray(raw.clues) ? raw.clues.length : 0;
         slotEl.innerHTML = `
           <div class="slot-info">
             <div class="slot-label">${config.label}</div>
             <div class="slot-meta">${t('ui.day')} ${hari} - ${jam} (${pov})</div>
-            <div class="slot-meta">${playtime} | ${date}</div>
+            <div class="slot-meta">${playtime} | ${clueCount} ${t('journal.clues')} | ${date}</div>
           </div>
           <div class="slot-actions">
             ${this.mode === 'save' && !config.readOnly

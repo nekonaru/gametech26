@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CraftingDirector, Recipe } from './crafting.js';
 import { gameState } from './state.js';
 
@@ -39,5 +39,24 @@ describe('crafting', () => {
     const d = new CraftingDirector();
     expect(d.getRecipes()).toEqual([]);
     expect(d.craft('senter_rusak')).toBe(false);
+  });
+
+  it('load membaca resep dari fetch', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ recipes: RECIPES })
+    })));
+    const d = new CraftingDirector();
+    await d.load();
+    expect(d.getRecipes()).toHaveLength(1);
+    vi.unstubAllGlobals();
+  });
+
+  it('load dengan fetch gagal membiarkan daftar kosong', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('putus'); }));
+    const d = new CraftingDirector();
+    await d.load();
+    expect(d.getRecipes()).toEqual([]);
+    vi.unstubAllGlobals();
   });
 });
