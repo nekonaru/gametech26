@@ -319,6 +319,38 @@
       "cukongInvestigated": false,
       "epilog_id": "Lorong bayang mengering saat fajar. Raka tidak pernah kembali ke sana.",
       "epilog_en": "The shadow lane dries out at dawn. Raka never returns there."
+    },
+    {
+      "id": "ending_21",
+      "name_id": "Gang Belakang Kedai",
+      "name_en": "The Back Lane Behind the Shop",
+      "description_id": "Raka tinggal di gang belakang kedai dan tidak pernah membalas pesan Dimas.",
+      "description_en": "Raka stays in the back lane behind the shop and never replies to Dimas message.",
+      "requirements": { "chapter": "b27alt" },
+      "dimasFate_id": "Menunggu balasan yang tidak pernah datang",
+      "dimasFate_en": "Waits for a reply that never comes",
+      "rudiFate_id": "Tidak pernah menemukan Raka di gang itu",
+      "rudiFate_en": "Never finds Raka in that lane",
+      "joyFound": false,
+      "cukongInvestigated": false,
+      "epilog_id": "Gang belakang kedai tetap sepi. Pesan di ponsel lama itu tidak pernah terbaca.",
+      "epilog_en": "The back lane stays quiet. The message on the old phone is never read."
+    },
+    {
+      "id": "ending_22",
+      "name_id": "Fajar di Tepi Hutan",
+      "name_en": "Dawn at the Forest Edge",
+      "description_id": "Dimas berhenti di tepi hutan saat fajar dan tidak pernah pulang ke rumah.",
+      "description_en": "Dimas stops at the forest edge at dawn and never goes home.",
+      "requirements": { "chapter": "b30alt" },
+      "dimasFate_id": "Tinggal di tepi hutan sampai pagi berikutnya",
+      "dimasFate_en": "Stays at the forest edge until the next morning",
+      "rudiFate_id": "Tidak pernah menemuinya di jalan pulang",
+      "rudiFate_en": "Never meets him on the way home",
+      "joyFound": false,
+      "cukongInvestigated": false,
+      "epilog_id": "Tepi hutan tetap terang saat semua orang sudah pulang. Langkah itu berhenti di sana.",
+      "epilog_en": "The forest edge stays bright while everyone else has gone home. The steps stop there."
     }
   ]
 }

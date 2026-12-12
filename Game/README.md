@@ -61,7 +61,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 ## Yang sudah selesai
 
 - 41 babak (B1 sampai B30 termasuk B5B, B10ALT, B12B, B15-ALT, B24ALT, B25ALT, B26ALT, B29ALT, B27ALT, B28ALT, dan B30ALT) seluruhnya dibaca dari JSON di `public/data/chapters`
-- 20 ending dan epilog, matriks syarat diuji untuk semua cabang (ending 1 sampai 20)
+- 22 ending dan epilog, matriks syarat diuji untuk semua cabang (ending 1 sampai 22)
 - Bab B26 sampai B30 memakai puzzle ketukan, roda sandi, kabel, QTE, jadwal NPC, dan pesan ponsel
 - Mode foto ponsel dan kamera, kualitas adaptif FPS, remap tombol gamepad, filter galeri, pencarian riwayat dialog, dan layar Kredit
 - Bab B25 dengan puzzle cermin, op kebisingan yang menarik patrol, dan ending 16
@@ -72,6 +72,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v12: sinkron tempo jalan patrol, warna nama pembicara dialog dan riwayat, rak buku Kenney CC0 di balai, pengetikan penuh handler utama, dan ambang coverage 83 persen
 - Polish v13: bab cabang B27ALT, B28ALT, dan B30ALT lewat pilihan pintu ketiga, pengetikan serialize dan handler pendukung, warning lint turun ke 18
 - Polish v14: bab cabang B24ALT dan B25ALT, data puzzle diketikan penuh, LOD pohon individual, warning lint turun ke 1
+- Polish v15: ending 21 Gang Belakang Kedai dan ending 22 Fajar di Tepi Hutan dari bab cabang, zoom pengguna diizinkan di viewport
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru

@@ -9,7 +9,9 @@
       },
       "jalan": {
         "1": "Jalan belakang berakhir di belakang warung Mak Yah. Balai terlihat dari kejauhan.",
-        "2": "Aku keluar ke pagi yang sama, hanya tanpa melewati keramaian kedai."
+        "2": "Aku keluar ke pagi yang sama, hanya tanpa melewati keramaian kedai.",
+        "cA": "Tinggal di gang belakang kedai",
+        "cB": "Keluar menuju balai"
       }
     }
   },
@@ -23,7 +25,9 @@
       },
       "jalan": {
         "1": "The back lane ends behind Mak Yah stall. The village hall is visible in the distance.",
-        "2": "I step out into the same morning, just without passing the coffee shop crowd."
+        "2": "I step out into the same morning, just without passing the coffee shop crowd.",
+        "cA": "Stay in the back lane behind the shop",
+        "cB": "Leave toward the village hall"
       }
     }
   }

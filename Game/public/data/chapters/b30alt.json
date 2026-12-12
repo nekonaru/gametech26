@@ -49,9 +49,6 @@
         {
           "op": "dialog",
           "node": "b30alt.jalan"
-        },
-        {
-          "op": "chapterEnd"
         }
       ]
     }
@@ -74,7 +71,26 @@
       },
       {
         "speaker": "Dimas",
-        "text": "b30alt.jalan.2"
+        "text": "b30alt.jalan.2",
+        "choices": [
+          {
+            "text": "b30alt.jalan.cA",
+            "onSelect": [
+              {
+                "op": "ending",
+                "id": "ending_22"
+              }
+            ]
+          },
+          {
+            "text": "b30alt.jalan.cB",
+            "onSelect": [
+              {
+                "op": "chapterEnd"
+              }
+            ]
+          }
+        ]
       }
     ]
   }

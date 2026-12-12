@@ -9,7 +9,9 @@
       },
       "jalan": {
         "1": "Burung pagi mulai berisik di pepohonan. Asap dapur terlihat dari rumah-rumah desa.",
-        "2": "Aku berdiri lagi dan pulang dengan langkah yang sama seperti saat datang."
+        "2": "Aku berdiri lagi dan pulang dengan langkah yang sama seperti saat datang.",
+        "cA": "Tetap di tepi hutan sampai fajar habis",
+        "cB": "Pulang sekarang"
       }
     }
   },
@@ -23,7 +25,9 @@
       },
       "jalan": {
         "1": "Morning birds grow loud in the trees. Kitchen smoke is visible from village houses.",
-        "2": "I stand again and go home with the same steps as when I arrived."
+        "2": "I stand again and go home with the same steps as when I arrived.",
+        "cA": "Stay at the forest edge until dawn is spent",
+        "cB": "Go home now"
       }
     }
   }
