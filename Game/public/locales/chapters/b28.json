@@ -15,7 +15,8 @@
         "1": "Sinyal kembali. Radio balai memutar lagu pagi yang sama seperti tujuh hari lalu.",
         "2": "Aku bisa tinggal mendengarkan atau pergi sekarang.",
         "cA": "Dengarkan sampai lagu selesai",
-        "cB": "Pergi sekarang"
+        "cB": "Pergi sekarang",
+        "cC": "Menyeberang ladang menuju hutan"
       }
     }
   },
@@ -35,7 +36,8 @@
         "1": "The signal returns. The hall radio plays the same morning song as seven days ago.",
         "2": "I can stay and listen or leave now.",
         "cA": "Listen until the song ends",
-        "cB": "Leave now"
+        "cB": "Leave now",
+        "cC": "Cross the field to the forest"
       }
     }
   }

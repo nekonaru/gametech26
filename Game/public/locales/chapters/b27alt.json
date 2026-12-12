@@ -1,0 +1,30 @@
+{
+  "id": {
+    "b27alt": {
+      "tempat": { "warung": "Warung Mak Yah" },
+      "obj": { "jalan": "Lewat jalan belakang warung menuju balai" },
+      "pembuka": {
+        "1": "Gang belakang kedai lebih sepi dari jalan depan. Bau kopi kering masih menempel di dinding.",
+        "2": "Pesan Dimas tetap di layar. Aku berjalan pelan supaya tidak ada yang menoleh."
+      },
+      "jalan": {
+        "1": "Jalan belakang berakhir di belakang warung Mak Yah. Balai terlihat dari kejauhan.",
+        "2": "Aku keluar ke pagi yang sama, hanya tanpa melewati keramaian kedai."
+      }
+    }
+  },
+  "en": {
+    "b27alt": {
+      "tempat": { "warung": "Mak Yah Stall" },
+      "obj": { "jalan": "Take the back lane behind the stall to the hall" },
+      "pembuka": {
+        "1": "The back lane behind the coffee shop is quieter than the front road. Dry coffee smell clings to the walls.",
+        "2": "Dimas message is still on my screen. I walk slowly so nobody turns to look."
+      },
+      "jalan": {
+        "1": "The back lane ends behind Mak Yah stall. The village hall is visible in the distance.",
+        "2": "I step out into the same morning, just without passing the coffee shop crowd."
+      }
+    }
+  }
+}

@@ -22,7 +22,8 @@
         "1": "Pintu kedai terbuka ke pagi yang sibuk. Pesan Dimas masih di layarku.",
         "2": "Aku bisa membalasnya sekarang atau menyimpannya.",
         "cA": "Balas pesan Dimas sekarang",
-        "cB": "Simpan untuk nanti"
+        "cB": "Simpan untuk nanti",
+        "cC": "Lewat jalan belakang warung"
       }
     }
   },
@@ -49,7 +50,8 @@
         "1": "The shop door opens into a busy morning. Dimas's message is still on my screen.",
         "2": "I can reply now or keep it for later.",
         "cA": "Reply to Dimas now",
-        "cB": "Save it for later"
+        "cB": "Save it for later",
+        "cC": "Take the back lane behind the stall"
       }
     }
   }

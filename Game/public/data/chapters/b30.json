@@ -64,9 +64,6 @@
         {
           "op": "dialog",
           "node": "b30.pulang"
-        },
-        {
-          "op": "chapterEnd"
         }
       ]
     }
@@ -99,7 +96,26 @@
       },
       {
         "speaker": "Dimas",
-        "text": "b30.pulang.2"
+        "text": "b30.pulang.2",
+        "choices": [
+          {
+            "text": "b30.pulang.cA",
+            "onSelect": [
+              {
+                "op": "chapterEnd"
+              }
+            ]
+          },
+          {
+            "text": "b30.pulang.cB",
+            "onSelect": [
+              {
+                "op": "loadScene",
+                "scene": "b30alt"
+              }
+            ]
+          }
+        ]
       }
     ]
   }
