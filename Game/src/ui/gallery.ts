@@ -229,7 +229,7 @@ export class ChapterSelectScreen implements UIElement {
   element: HTMLElement;
   private onBack: () => void;
   private onSelect: (chapterId: string) => void;
-  private chapters: Array<{ id: string; name: string; hari: number; jam: string; pov: string; completed: boolean; clues: number }> = [];
+  private chapters: Array<{ id: string; name: string; hari: number; jam: string; pov: string; completed: boolean; clues: number; unlocked: boolean }> = [];
 
   constructor(onBack: () => void, onSelect: (chapterId: string) => void) {
     this.onBack = onBack;
@@ -299,23 +299,24 @@ export class ChapterSelectScreen implements UIElement {
     const list = this.element.querySelector('#chapter-list') as HTMLElement;
     if (!list) return;
 
+    const lockIcon = '<svg class="chapter-lock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
     list.innerHTML = this.chapters.map(chapter => `
-      <div class="chapter-item ${chapter.completed ? 'completed' : ''}" data-chapter="${chapter.id}">
+      <div class="chapter-item ${chapter.completed ? 'completed' : ''} ${chapter.unlocked ? 'unlocked' : 'locked'}" data-chapter="${chapter.id}"${chapter.unlocked ? '' : ' aria-disabled="true"'}>
         <div class="chapter-info">
           <div class="chapter-name">${chapter.name}</div>
           <div class="chapter-meta">
             <span>${t('ui.day')} ${chapter.hari} - ${chapter.jam}</span>
             <span>${chapter.pov}</span>
             <span>${chapter.clues}/7 clues</span>
+            ${chapter.unlocked ? '' : `<span class="chapter-locked-label">${t('ending.locked')}</span>`}
           </div>
         </div>
-        <div class="chapter-status">
-          ${chapter.completed ? '✓' : '▶'}
-        </div>
+        <div class="chapter-status" title="${chapter.unlocked ? '' : t('ending.locked')}">${chapter.completed ? '✓' : chapter.unlocked ? '▶' : lockIcon}</div>
       </div>
     `).join('');
 
-    list.querySelectorAll<HTMLElement>('.chapter-item').forEach(item => {
+    // Bab terkunci tidak dipasangi klik: tidak ada transisi layar yang gagal dan kembali ke menu.
+    list.querySelectorAll<HTMLElement>('.chapter-item.unlocked').forEach(item => {
       item.addEventListener('click', () => {
         const id = item.dataset.chapter!;
         this.onSelect(id);

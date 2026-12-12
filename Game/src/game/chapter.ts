@@ -202,9 +202,10 @@ export class ChapterManager {
     eventBus.emit('save:auto', {});
   }
 
-  getChapterSelectData(): Array<{ id: string; name: string; hari: number; jam: string; pov: string; completed: boolean; clues: number }> {
+  getChapterSelectData(): Array<{ id: string; name: string; hari: number; jam: string; pov: string; completed: boolean; clues: number; unlocked: boolean }> {
     // Bab cabang tidak ditampilkan: tidak bisa dipilih langsung (hanya lewat
     // alur cerita), jadi menampilkannya hanya membuat daftar penuh entri mati.
+    // `unlocked` mengikuti penjaga selectChapter persis: tersedia atau selesai.
     return this.chapters.filter(c => !c.branch).map(c => ({
       id: c.id,
       name: c.name,
@@ -212,7 +213,8 @@ export class ChapterManager {
       jam: c.jam,
       pov: c.pov,
       completed: c.completed,
-      clues: c.cluesFound
+      clues: c.cluesFound,
+      unlocked: c.available || c.completed
     }));
   }
 
