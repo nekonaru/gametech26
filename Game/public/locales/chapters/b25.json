@@ -21,7 +21,8 @@
         "1": "Pantulanku di cermin terlambat setengah detik. Aku menatapnya lebih lama dari yang seharusnya.",
         "2": "Pintu belakang terbuka. Aku bisa pergi sekarang atau tetap tinggal.",
         "cA": "Pergi lewat pintu cermin",
-        "cB": "Tetap di kedai"
+        "cB": "Tetap di kedai",
+        "cC": "Memutar lewat jalan desa"
       }
     }
   },
@@ -47,7 +48,8 @@
         "1": "My reflection in the mirror lags half a second. I stare at it longer than I should.",
         "2": "The back door is open. I can leave now or stay.",
         "cA": "Leave through the mirror door",
-        "cB": "Stay in the shop"
+        "cB": "Stay in the shop",
+        "cC": "Circle around through the village road"
       }
     }
   }

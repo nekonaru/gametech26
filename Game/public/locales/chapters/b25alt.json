@@ -1,0 +1,30 @@
+{
+  "id": {
+    "b25alt": {
+      "tempat": { "jalan": "Jalan Desa" },
+      "obj": { "putar": "Memutar lewat jalan desa menjauhi kedai" },
+      "pembuka": {
+        "1": "Aku tidak melewati pintu cermin. Jalan desa terasa lebih aman hari ini.",
+        "2": "Pantulan di kaca kedai masih tertinggal di mataku. Aku berjalan menjauhinya."
+      },
+      "jalan": {
+        "1": "Jalan desa berbelok ke ladang. Kedai sudah tidak terlihat lagi dari sini.",
+        "2": "Aku sampai di ujung jalan tanpa bayangan yang mengikuti."
+      }
+    }
+  },
+  "en": {
+    "b25alt": {
+      "tempat": { "jalan": "Village Road" },
+      "obj": { "putar": "Circle through the village road away from the shop" },
+      "pembuka": {
+        "1": "I do not pass through the mirror door. The village road feels safer today.",
+        "2": "My reflection in the shop glass is still stuck in my eyes. I walk away from it."
+      },
+      "jalan": {
+        "1": "The village road bends toward the fields. The shop is no longer visible from here.",
+        "2": "I reach the end of the road with no shadow following."
+      }
+    }
+  }
+}
