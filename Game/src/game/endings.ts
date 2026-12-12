@@ -297,6 +297,28 @@ export class EndingManager {
       cukongInvestigated: false,
       epilog: 'Lorong bayang mengering saat fajar. Raka tidak pernah kembali ke sana.'
     });
+
+    this.endings.set('ending_21', {
+      id: 'ending_21',
+      name: t('ending.ending21'),
+      description: 'Raka tinggal di gang belakang kedai dan tidak pernah membalas pesan Dimas.',
+      dimasFate: 'Menunggu balasan yang tidak pernah datang',
+      rudiFate: 'Tidak pernah menemukan Raka di gang itu',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Gang belakang kedai tetap sepi. Pesan di ponsel lama itu tidak pernah terbaca.'
+    });
+
+    this.endings.set('ending_22', {
+      id: 'ending_22',
+      name: t('ending.ending22'),
+      description: 'Dimas berhenti di tepi hutan saat fajar dan tidak pernah pulang ke rumah.',
+      dimasFate: 'Tinggal di tepi hutan sampai pagi berikutnya',
+      rudiFate: 'Tidak pernah menemuinya di jalan pulang',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Tepi hutan tetap terang saat semua orang sudah pulang. Langkah itu berhenti di sana.'
+    });
   }
 
   evaluateEnding(): EndingResult | null {
