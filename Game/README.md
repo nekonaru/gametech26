@@ -52,7 +52,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - `src/render` material PSX, post process PS1 dengan dithering, kamera, partikel, pencahayaan, 19 pembangun adegan
 - `src/game` state, script runner op JSON, dialog, interaksi, jurnal, manajer babak, tension, ending, main
 - `src/ui` boot, menu, pengaturan, simpan muat, HUD, jurnal, papan petunjuk, ponsel, dialog, galeri, puzzle, ending, prolog
-- `public/data` data babak (36 file), clue, ending, variabel, item, patrol, resep, echo, jadwal, ledger aset
+- `public/data` data babak (39 file), clue, ending, variabel, item, patrol, resep, echo, jadwal, ledger aset
 - `public/locales` terjemahan ID dan EN, termasuk terjemahan per babak
 - `docs/chapter-spec.md` kontrak penulisan babak untuk penulis naskah
 - `docs/ASSET_SOURCES.md` ledger aset eksternal berlisensi terbuka
@@ -60,7 +60,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 
 ## Yang sudah selesai
 
-- 36 babak (B1 sampai B30 termasuk B5B, B10ALT, B12B, B15-ALT, B26ALT, dan B29ALT) seluruhnya dibaca dari JSON di `public/data/chapters`
+- 39 babak (B1 sampai B30 termasuk B5B, B10ALT, B12B, B15-ALT, B26ALT, B29ALT, B27ALT, B28ALT, dan B30ALT) seluruhnya dibaca dari JSON di `public/data/chapters`
 - 20 ending dan epilog, matriks syarat diuji untuk semua cabang (ending 1 sampai 20)
 - Bab B26 sampai B30 memakai puzzle ketukan, roda sandi, kabel, QTE, jadwal NPC, dan pesan ponsel
 - Mode foto ponsel dan kamera, kualitas adaptif FPS, remap tombol gamepad, filter galeri, pencarian riwayat dialog, dan layar Kredit
@@ -70,6 +70,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v9: precache offline service worker, pencapaian echo, crafting, dan foto, avatar pembicara dialog, sakelar Kurangi Gerakan, panel beton PBR di balai, dan ambang coverage 75 persen
 - Polish v11: pintu bereasing cubic, langkah kaki patrol spasial, palet protanopia dan tritanopia, furnitur Kenney CC0 di kedai, dan ambang coverage 82 persen
 - Polish v12: sinkron tempo jalan patrol, warna nama pembicara dialog dan riwayat, rak buku Kenney CC0 di balai, pengetikan penuh handler utama, dan ambang coverage 83 persen
+- Polish v13: bab cabang B27ALT, B28ALT, dan B30ALT lewat pilihan pintu ketiga, pengetikan serialize dan handler pendukung, warning lint turun ke 18
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru

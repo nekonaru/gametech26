@@ -2,6 +2,10 @@ import * as THREE from 'three';
 import { SettingsManager } from '../core/settings.js';
 import { getSoftDotTexture } from './textures.js';
 
+interface RainUserData { area: THREE.Box3 }
+interface StandardUserData { spread: THREE.Vector3; position: THREE.Vector3; velocity: THREE.Vector3; loop?: boolean }
+interface EmberUserData { basePosition: THREE.Vector3; spread: number }
+
 export class ParticleSystem {
   private scene: THREE.Scene;
   private settings: SettingsManager;
@@ -214,13 +218,13 @@ export class ParticleSystem {
       const userData = points.userData;
 
       if (userData.isFog) {
-        this.updateFogParticles(points, geometry, material, userData, deltaTime);
+        this.updateFogParticles(points, geometry, material, userData as RainUserData, deltaTime);
       } else if (userData.isEmber) {
-        this.updateEmberParticles(points, geometry, material, userData, deltaTime);
+        this.updateEmberParticles(points, geometry, material, userData as EmberUserData, deltaTime);
       } else if (userData.isRain) {
-        this.updateRain(points, geometry, userData, deltaTime);
+        this.updateRain(points, geometry, userData as RainUserData, deltaTime);
       } else {
-        this.updateStandardParticles(points, geometry, material, userData, deltaTime);
+        this.updateStandardParticles(points, geometry, material, userData as StandardUserData, deltaTime);
       }
     });
   }
@@ -230,7 +234,7 @@ export class ParticleSystem {
    * kotak begitu menyentuh tanah, supaya hujan terus turun tanpa kedip
    * lifetime. Vises kecil antar butir membuat gerakannya tidak seragam.
    */
-  private updateRain(points: THREE.Points, geometry: THREE.BufferGeometry, userData: any, deltaTime: number): void {
+  private updateRain(points: THREE.Points, geometry: THREE.BufferGeometry, userData: RainUserData, deltaTime: number): void {
     const positions = geometry.getAttribute('position');
     const velocities = geometry.getAttribute('velocity');
     const area: THREE.Box3 = userData.area;
@@ -286,7 +290,7 @@ export class ParticleSystem {
     return points;
   }
 
-  private updateStandardParticles(points: THREE.Points, geometry: THREE.BufferGeometry, material: THREE.PointsMaterial, userData: any, deltaTime: number): void {
+  private updateStandardParticles(points: THREE.Points, geometry: THREE.BufferGeometry, material: THREE.PointsMaterial, userData: StandardUserData, deltaTime: number): void {
     const positions = geometry.getAttribute('position');
     const lifetimes = geometry.getAttribute('lifetime');
     const initialLifetimes = geometry.getAttribute('initialLifetime');
@@ -315,7 +319,7 @@ export class ParticleSystem {
     lifetimes.needsUpdate = true;
   }
 
-  private updateFogParticles(points: THREE.Points, geometry: THREE.BufferGeometry, material: THREE.PointsMaterial, userData: any, deltaTime: number): void {
+  private updateFogParticles(points: THREE.Points, geometry: THREE.BufferGeometry, material: THREE.PointsMaterial, userData: RainUserData, deltaTime: number): void {
     const positions = geometry.getAttribute('position');
     const alphas = geometry.getAttribute('alpha');
     const count = positions.count;
@@ -339,7 +343,7 @@ export class ParticleSystem {
     alphas.needsUpdate = true;
   }
 
-  private updateEmberParticles(points: THREE.Points, geometry: THREE.BufferGeometry, material: THREE.PointsMaterial, userData: any, deltaTime: number): void {
+  private updateEmberParticles(points: THREE.Points, geometry: THREE.BufferGeometry, material: THREE.PointsMaterial, userData: EmberUserData, deltaTime: number): void {
     const positions = geometry.getAttribute('position');
     const lifetimes = geometry.getAttribute('lifetime');
     const initialLifetimes = geometry.getAttribute('initialLifetime');

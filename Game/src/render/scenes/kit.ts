@@ -265,7 +265,7 @@ export function cachedGeo(key: string, make: () => THREE.BufferGeometry): THREE.
   return geo;
 }
 
-export type GeoArgs<T extends abstract new (...args: any) => any> = ConstructorParameters<T>;
+export type GeoArgs<T extends abstract new (...args: never[]) => unknown> = ConstructorParameters<T>;
 
 export function boxGeo(...args: GeoArgs<typeof THREE.BoxGeometry>): THREE.BoxGeometry {
   return cachedGeo(`b|${args.join(',')}`, () => new THREE.BoxGeometry(...args)) as THREE.BoxGeometry;

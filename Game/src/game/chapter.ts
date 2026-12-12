@@ -1,7 +1,7 @@
 import { eventBus, GameEvents } from '../core/events.js';
 import { gameState } from './state.js';
 import { scriptRunner } from './scriptRunner.js';
-import { saveManager } from '../core/save.js';
+import { saveManager, SaveData } from '../core/save.js';
 
 export interface ChapterData {
   id: string;
@@ -67,10 +67,13 @@ export class ChapterManager {
       { id: 'b26', name: 'Jalan Pagi', hari: 7, jam: '08:00', pov: 'dimas', sceneId: 'jalan_desa', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false },
       { id: 'b26alt', name: 'Jalan Memutar', hari: 7, jam: '08:30', pov: 'dimas', sceneId: 'hutan_kecil', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false, branch: true },
       { id: 'b27', name: 'Pesan Terakhir', hari: 7, jam: '09:30', pov: 'raka', sceneId: 'kedai_kopi', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false },
+      { id: 'b27alt', name: 'Jalan Belakang Warung', hari: 7, jam: '09:45', pov: 'raka', sceneId: 'warung_mak_yah', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false, branch: true },
       { id: 'b28', name: 'Sinyal Balai', hari: 7, jam: '10:00', pov: 'dimas', sceneId: 'balai_desa', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false },
+      { id: 'b28alt', name: 'Menyeberang Ladang', hari: 7, jam: '10:15', pov: 'dimas', sceneId: 'ladang_joy', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false, branch: true },
       { id: 'b29', name: 'Lari Terakhir', hari: 7, jam: '11:00', pov: 'raka', sceneId: 'lorong_bayang', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false },
       { id: 'b29alt', name: 'Menunggu di Tepi', hari: 7, jam: '11:15', pov: 'raka', sceneId: 'tepi_hutan', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false, branch: true },
       { id: 'b30', name: 'Fajar', hari: 7, jam: '12:00', pov: 'dimas', sceneId: 'jalan_desa', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false },
+      { id: 'b30alt', name: 'Fajar yang Tertunda', hari: 7, jam: '12:15', pov: 'dimas', sceneId: 'tepi_hutan', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false, branch: true },
       { id: 'b18', name: 'Kepingan Terakhir', hari: 7, jam: '08:00', pov: 'raka', sceneId: 'tepi_hutan', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false },
       { id: 'b19', name: 'Jebakan Arwah', hari: 7, jam: '20:00', pov: 'dimas', sceneId: 'hutan_berputar', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false },
       { id: 'b20', name: 'Pilihan Akhir', hari: 7, jam: '21:00', pov: 'raka', sceneId: 'hutan_api', pos: [0, 0, 0], yaw: 0, completed: false, cluesFound: 0, available: false },
@@ -157,7 +160,7 @@ export class ChapterManager {
       jam: chapter.jam,
       pov: chapter.pov,
       location: { sceneId: chapter.sceneId, pos: chapter.pos, yaw: chapter.yaw }
-    } as any);
+    } as unknown as Omit<SaveData, 'saveVersion' | 'createdAt' | 'checksum'>);
 
     await scriptRunner.loadChapter(chapterId);
   }
@@ -211,24 +214,26 @@ export class ChapterManager {
     }));
   }
 
-  serialize(): any {
+  serialize(): { chapters: ChapterData[]; currentChapterIndex: number } {
     return {
       chapters: this.chapters,
       currentChapterIndex: this.currentChapterIndex
     };
   }
 
-  deserialize(data: any): void {
-    if (data.chapters) {
+  deserialize(data: unknown): void {
+    const saved = data as { chapters?: ChapterData[]; currentChapterIndex?: number } | null | undefined;
+    if (!saved) return;
+    if (saved.chapters) {
       // Save lama tidak menyimpan penanda `branch`; selalu ambil dari definisi
       // supaya bab cabang tetap dikenali dan tidak masuk urutan linear.
-      this.chapters = data.chapters.map((c: any) => ({
+      this.chapters = saved.chapters.map((c: ChapterData) => ({
         ...c,
         branch: this.chapterDefinitions.get(c.id)?.branch
       }));
     }
-    if (data.currentChapterIndex !== undefined) {
-      this.currentChapterIndex = data.currentChapterIndex;
+    if (saved.currentChapterIndex !== undefined) {
+      this.currentChapterIndex = saved.currentChapterIndex;
     }
   }
 }

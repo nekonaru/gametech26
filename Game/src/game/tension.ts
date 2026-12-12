@@ -119,7 +119,7 @@ export class TensionDirector {
     ];
   }
 
-  private onSettingsChanged(settings: any): void {
+  private onSettingsChanged(settings: ReturnType<typeof settingsManager.getSettings>): void {
     this.softHorror = settings.accessibility?.softHorror || false;
     this.narrative = settings.accessibility?.narrativeMode === true;
   }
@@ -285,16 +285,17 @@ export class TensionDirector {
     this.events.push(event);
   }
 
-  serialize(): any {
+  serialize(): { tension: number; baseTension: number } {
     return {
       tension: this.tension,
       baseTension: this.baseTension
     };
   }
 
-  deserialize(data: any): void {
-    this.tension = data.tension || 0;
-    this.baseTension = data.baseTension || 0;
+  deserialize(data: unknown): void {
+    const saved = data as { tension?: number; baseTension?: number } | null | undefined;
+    this.tension = saved?.tension ?? 0;
+    this.baseTension = saved?.baseTension ?? 0;
   }
 }
 

@@ -15,7 +15,9 @@
       },
       "pulang": {
         "1": "Rumah sudah terlihat dari ujung jalan.",
-        "2": "Aku pulang. Sisanya adalah cerita yang kubawa pulang bersamaku."
+        "2": "Aku pulang. Sisanya adalah cerita yang kubawa pulang bersamaku.",
+        "cA": "Pulang sekarang",
+        "cB": "Tunda pulang, berhenti di tepi hutan"
       }
     }
   },
@@ -35,7 +37,9 @@
       },
       "pulang": {
         "1": "Home is visible from the end of the road.",
-        "2": "I go home. The rest is the story I carry back with me."
+        "2": "I go home. The rest is the story I carry back with me.",
+        "cA": "Go home now",
+        "cB": "Delay going home, stop at the forest edge"
       }
     }
   }

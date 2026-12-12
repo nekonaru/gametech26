@@ -118,7 +118,7 @@ export class GameStateManager {
 
   set<K extends keyof GameState>(key: K, value: GameState[K]): void {
     this.saveToHistory();
-    (this.state as any)[key] = value;
+    (this.state as unknown as Record<string, unknown>)[key] = value;
     this.notify();
   }
 
@@ -128,13 +128,13 @@ export class GameStateManager {
     this.notify();
   }
 
-  setVariable(name: keyof GameVariables, value: any): void {
+  setVariable(name: keyof GameVariables, value: unknown): void {
     this.saveToHistory();
-    (this.state.variables as any)[name] = value;
+    (this.state.variables as unknown as Record<string, unknown>)[name] = value;
     this.notify();
   }
 
-  getVariable(name: keyof GameVariables): any {
+  getVariable<K extends keyof GameVariables>(name: K): GameVariables[K] {
     return this.state.variables[name];
   }
 

@@ -222,7 +222,7 @@ export class PhoneManager {
     });
   }
 
-  serialize(): any {
+  serialize(): { messages: PhoneMessage[]; calls: PhoneCall[]; flashlightOn: boolean; battery: number; signal: number } {
     return {
       messages: this.messages,
       calls: this.calls,
@@ -232,12 +232,13 @@ export class PhoneManager {
     };
   }
 
-  deserialize(data: any): void {
-    this.messages = data.messages || [];
-    this.calls = data.calls || [];
-    this.flashlightOn = data.flashlightOn || false;
-    this.battery = data.battery || 1;
-    this.signal = data.signal || 1;
+  deserialize(data: unknown): void {
+    const saved = data as { messages?: PhoneMessage[]; calls?: PhoneCall[]; flashlightOn?: boolean; battery?: number; signal?: number } | null | undefined;
+    this.messages = saved?.messages ?? [];
+    this.calls = saved?.calls ?? [];
+    this.flashlightOn = saved?.flashlightOn ?? false;
+    this.battery = saved?.battery ?? 1;
+    this.signal = saved?.signal ?? 1;
   }
 }
 

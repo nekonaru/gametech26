@@ -15,7 +15,7 @@ export interface DialogNode {
 
 export interface DialogChoice {
   text: string;
-  next: string;
+  next?: string;
   condition?: () => boolean;
   reasonKey?: string;
   locked?: boolean;
@@ -55,8 +55,8 @@ export class DialogScreen implements UIElement {
     i18n.subscribe(() => this.updateText());
     settingsManager.subscribe(() => this.updateSettings());
 
-    eventBus.on<any>(GameEvents.DIALOG_START, (data) => this.onScriptLine(data));
-    eventBus.on<any>('dialog:choices', (data) => this.onScriptChoices(data?.choices ?? []));
+    eventBus.on<{ speaker?: string; text: string }>(GameEvents.DIALOG_START, (data) => this.onScriptLine(data));
+    eventBus.on<{ choices?: unknown[] }>('dialog:choices', (data) => this.onScriptChoices(data?.choices ?? []));
     eventBus.on(GameEvents.DIALOG_END, () => this.onScriptEnd());
   }
 
@@ -77,15 +77,18 @@ export class DialogScreen implements UIElement {
     this.startTyping(data.text);
   }
 
-  private onScriptChoices(choices: any[]): void {
-    const translated = (choices || []).map((c: any) => ({
-      text: t(String(c.text)),
-      next: typeof c.next === 'string' && c.next !== 'undefined' ? c.next : undefined,
-      important: !!c.important,
-      once: !!c.once,
-      locked: !!c.locked,
-      reason: c.reasonKey ? t(String(c.reasonKey)) : ''
-    }));
+  private onScriptChoices(choices: unknown[]): void {
+    const translated = (choices || []).map((raw) => {
+      const c = raw as Record<string, unknown>;
+      return {
+        text: t(String(c.text)),
+        next: typeof c.next === 'string' && c.next !== 'undefined' ? c.next : undefined,
+        important: !!c.important,
+        once: !!c.once,
+        locked: !!c.locked,
+        reason: c.reasonKey ? t(String(c.reasonKey)) : ''
+      };
+    });
     if (this.element.style.display === 'none' || !this.element.isConnected) {
       this.show();
     }

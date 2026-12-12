@@ -1,3 +1,21 @@
+## v13.0.0
+
+A branching update: three new alternate chapters behind the door choices of b27, b28, and b30, plus typed save layers everywhere else.
+
+## New features
+
+- **B27ALT Jalan Belakang Warung.** The coffee shop door gains a third choice to the back lane behind Mak Yah stall.
+- **B28ALT Menyeberang Ladang.** The village hall door gains a third choice across Joy field to the forest edge.
+- **B30ALT Fajar yang Tertunda.** Going home at dawn gains a choice to pause at the forest edge first. The chapter now has 39 JSON files.
+
+## Improvements
+
+- **Lint hygiene.** Explicit any types were removed from chapter, journal, phone, tension, endings, state, interaction, dialog, settings, particles, and script layers, lowering warnings from 55 to 18.
+
+## Bug fixes
+
+- **Phone battery restore.** A saved battery or signal of zero now restores as zero instead of resetting to full.
+
 ## v12.0.0
 
 A senses refinement: patrol walk pace sync, Coloured speaker names, a Kenney bookcase in the village hall, and a stricter coverage gate.

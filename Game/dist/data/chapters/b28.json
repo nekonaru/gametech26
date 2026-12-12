@@ -137,6 +137,15 @@
                 "op": "chapterEnd"
               }
             ]
+          },
+          {
+            "text": "b28.pintu.cC",
+            "onSelect": [
+              {
+                "op": "loadScene",
+                "scene": "b28alt"
+              }
+            ]
           }
         ]
       }

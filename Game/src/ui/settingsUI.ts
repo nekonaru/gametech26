@@ -173,7 +173,7 @@ export class SettingsScreen implements UIElement {
     const presetSelect = createSelect(
       [{value: 'low', text: t('settings.low')}, {value: 'medium', text: t('settings.medium')}, {value: 'high', text: t('settings.high')}, {value: 'custom', text: t('settings.custom')}],
       gfx.preset,
-      (v) => settingsManager.updateGraphics({ preset: v as any })
+      (v) => settingsManager.updateGraphics({ preset: v as 'low' | 'medium' | 'high' | 'custom' })
     );
     groups[0].querySelector('.setting-control')!.appendChild(presetSelect);
 
@@ -187,7 +187,7 @@ export class SettingsScreen implements UIElement {
         {value: '240', text: '240p'}
       ],
       gfx.internalResolution.toString(),
-      (v) => settingsManager.updateGraphics({ internalResolution: parseInt(v) as any })
+      (v) => settingsManager.updateGraphics({ internalResolution: parseInt(v) as 0 | 240 | 360 | 480 | 720 | 1080 })
     );
     groups[1].querySelector('.setting-control')!.appendChild(resSelect);
 
@@ -218,7 +218,7 @@ export class SettingsScreen implements UIElement {
     const fpsSelect = createSelect(
       [{value: '30', text: '30'}, {value: '60', text: '60'}, {value: '0', text: 'Unlimited'}],
       gfx.maxFps.toString(),
-      (v) => settingsManager.updateGraphics({ maxFps: parseInt(v) as any })
+      (v) => settingsManager.updateGraphics({ maxFps: parseInt(v) as 30 | 60 | 0 })
     );
     groups[10].querySelector('.setting-control')!.appendChild(fpsSelect);
 
@@ -354,7 +354,7 @@ export class SettingsScreen implements UIElement {
     const joyPosSelect = createSelect(
       [{value: 'left', text: 'Left'}, {value: 'right', text: 'Right'}],
       controls.joystickPosition,
-      (v) => settingsManager.update('controls', { joystickPosition: v as any })
+      (v) => settingsManager.update('controls', { joystickPosition: v as 'left' | 'right' })
     );
     groups[5].querySelector('.setting-control')!.appendChild(joyPosSelect);
 
@@ -519,7 +519,7 @@ export class SettingsScreen implements UIElement {
     const hintSelect = createSelect(
       [{value: 'none', text: 'None'}, {value: 'low', text: 'Low'}, {value: 'medium', text: 'Medium'}, {value: 'high', text: 'High'}],
       acc.puzzleHintLevel,
-      (v) => settingsManager.update('accessibility', { puzzleHintLevel: v as any })
+      (v) => settingsManager.update('accessibility', { puzzleHintLevel: v as 'none' | 'low' | 'medium' | 'high' })
     );
     groups[5].querySelector('.setting-control')!.appendChild(hintSelect);
 

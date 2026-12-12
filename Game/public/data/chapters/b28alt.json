@@ -1,0 +1,81 @@
+{
+  "id": "b28alt",
+  "hari": 7,
+  "jam": "10:15",
+  "pov": "dimas",
+  "scene": "ladang_joy",
+  "scenes": {
+    "ladang_joy": {
+      "spawn": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "label": "b28alt.tempat.ladang",
+      "lighting": "pagi_desa"
+    }
+  },
+  "onEnter": [
+    {
+      "op": "setLighting",
+      "preset": "pagi_desa",
+      "transition": 1.5
+    },
+    {
+      "op": "objective",
+      "id": "seberang",
+      "text": "b28alt.obj.seberang"
+    },
+    {
+      "op": "dialog",
+      "node": "b28alt.pembuka"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "seberang_ladang",
+      "prompt": "ui.interact",
+      "position": [
+        0,
+        0,
+        -6
+      ],
+      "once": true,
+      "goalFor": [
+        "seberang"
+      ],
+      "onUse": [
+        {
+          "op": "dialog",
+          "node": "b28alt.seberang"
+        },
+        {
+          "op": "chapterEnd"
+        }
+      ]
+    }
+  ],
+  "dialogs": {
+    "b28alt.pembuka": [
+      {
+        "speaker": "Dimas",
+        "text": "b28alt.pembuka.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b28alt.pembuka.2"
+      }
+    ],
+    "b28alt.seberang": [
+      {
+        "speaker": "Dimas",
+        "text": "b28alt.seberang.1"
+      },
+      {
+        "speaker": "Dimas",
+        "text": "b28alt.seberang.2"
+      }
+    ]
+  }
+}
