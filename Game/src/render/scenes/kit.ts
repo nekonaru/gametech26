@@ -378,13 +378,26 @@ export function lampAt(kit: Kit, x: number, y: number, z: number, color = palett
 }
 
 export function tree(kit: Kit, x: number, z: number, h = 4, trunkColor = palette.woodDark): void {
-  cylinder(kit, 0.14, 0.2, h, trunkColor, x, h / 2, z, true);
+  // LOD: bentuk penuh (batang + dua mahkota) dekat, satu kerucut jauh.
+  // Batang tetap satu-satunya collider seperti sebelumnya.
+  const lod = new THREE.LOD();
+  lod.position.set(x, 0, z);
+  const near = new THREE.Group();
+  const trunk = new THREE.Mesh(cylGeo(0.14, 0.2, h, 6), mat(trunkColor));
+  trunk.position.y = h / 2;
+  near.add(trunk);
+  kit.colliders.push(trunk);
   const crown = new THREE.Mesh(coneGeo(1.1, 2.4, 6), mat(palette.leaf));
-  crown.position.set(x, h + 0.6, z);
-  kit.group.add(crown);
+  crown.position.y = h + 0.6;
+  near.add(crown);
   const crown2 = new THREE.Mesh(coneGeo(0.8, 1.8, 6), mat(palette.leafDark));
-  crown2.position.set(x, h + 1.6, z);
-  kit.group.add(crown2);
+  crown2.position.y = h + 1.6;
+  near.add(crown2);
+  lod.addLevel(near, 0);
+  const far = new THREE.Mesh(coneGeo(1.1, h + 2.2, 5), mat(palette.leafDark));
+  far.position.y = h / 2 + (h + 2.2) / 2 - 0.4;
+  lod.addLevel(far, 25);
+  kit.group.add(lod);
 }
 
 export function scatterTrees(kit: Kit, count: number, radius: number, seedOffset = 0, minRadius = 4): void {
