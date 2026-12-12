@@ -254,8 +254,8 @@ Sebelum setiap push (semuanya juga jalan di CI):
 
 ```bash
 npm run lint        # eslint, harus 0 errors
-npm test            # vitest, 67 test
-npm run test:coverage  # coverage modul inti (ambang baris 80% di CI)
+npm test            # vitest, 69 test
+npm run test:coverage  # coverage modul inti (ambang baris 82% di CI)
 npm run audit       # 7 suite validator: referensi konten, simetri locale,
                     #   jalur keluar bab, chapterEnd tiap bab, objektif,
                     #   siklus dialog
