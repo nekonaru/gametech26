@@ -1,3 +1,18 @@
+## v16.0.0
+
+Ending cabang tambahan dan Pilih Babak yang lebih bersahabat: dua ending dari b24alt dan b28alt, penanda sedang dimainkan, dan dukungan keyboard.
+
+## Fitur baru
+
+- **Ending 23 Radio di Gubuk Belakang.** Tinggal bersama radio gubuk pada b24alt mengakhiri kisah Dimas di tengah lagu.
+- **Ending 24 Di Ladang Joy.** Tinggal di ladang pada b28alt mengakhiri kisah Dimas di bawah lagu balai. Galeri kini memuat 24 ending.
+- **Penanda sedang dimainkan.** Pilih Babak melabeli bab yang sedang berjalan dan menyorot barisnya.
+- **Pilih babak keyboard.** Bab terbuka bisa difokuskan dan merespons Enter dan Spasi, dengan cincin fokus terlihat. Bab terkunci tetap tidak bisa difokuskan dengan gemboknya.
+
+## Peningkatan
+
+- **Tes bab.** Tiga unit test kini mencakup ketersediaan pilih babak, penyelesaian, dan penanda current, total 73 tes.
+
 ## v15.0.1
 
 Perbaikan pilih babak: bab terkunci kini berikon gembok, bukan terlihat bisa diklik.

@@ -53,7 +53,7 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 | Fitur | Keterangan |
 |-------|------------|
 | **41 bab JSON** | B1 sampai B30 plus B5B, B10ALT, B12B, B15-ALT, B24ALT, B25ALT, B26ALT, B27ALT, B28ALT, B29ALT, dan B30ALT; dua POV (Dimas/Raka), 9 bab cabang opsional |
-| **22 ending + epilog** | Pohon keputusan diuji unit untuk semua cabang, termasuk true ending dan dua ending bab cabang |
+| **24 ending + epilog** | Pohon keputusan diuji unit untuk semua cabang, termasuk true ending dan empat ending bab cabang |
 | **Indonesia + English** | Seluruh teks lewat i18n, simetri ID/EN diaudit otomatis |
 | **Pilih Babak & galeri** | Ulangi babak terbuka dari menu utama; bab terkunci berikon gembok dan tidak bisa diklik; galeri ending + 4 pencapaian |
 
@@ -256,7 +256,7 @@ Sebelum setiap push (semuanya juga jalan di CI):
 
 ```bash
 npm run lint        # eslint, harus 0 errors
-npm test            # vitest, 72 test
+npm test            # vitest, 73 test
 npm run test:coverage  # coverage modul inti (ambang baris 83% di CI)
 npm run audit       # 7 suite validator: referensi konten, simetri locale,
                     #   jalur keluar bab, chapterEnd tiap bab, objektif,
