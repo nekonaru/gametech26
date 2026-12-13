@@ -1,3 +1,12 @@
+## v31.0.0
+
+The save manager joins the coverage gate through a fake IndexedDB and the localStorage fallback, at unchanged thresholds over a wider scope.
+
+## Improvements
+
+- **Coverage scope widened again.** save.ts now counts toward the gate at 100 percent lines measured, while thresholds stay at 93 percent lines and 95 percent functions over the wider scope. Measured coverage is 94.36 percent lines and 95.98 percent functions.
+- **Save flow tested.** Eleven new tests cover slot save and	continue selection, chapterless save rejection, corrupt fallback entries, export and import round-trips with checksum tamper rejection, structural validation including legacy saves without checksums, deletion, autosave, idempotent playtime tracking, IndexedDB store operations with failure rejection, and blocked IndexedDB falling back to localStorage. 149 tests total.
+
 ## v30.0.0
 
 The audio key collector and the localization manager join the coverage gate, and the line threshold rises again.

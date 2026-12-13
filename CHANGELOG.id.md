@@ -1,3 +1,12 @@
+## v31.0.0
+
+Manajer simpan bergabung ke gerbang coverage lewat IndexedDB palsu dan fallback localStorage, dengan ambang tetap pada ruang lebih luas.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** save.ts kini dihitung ke gerbang dengan 100 persen baris terukur, sementara ambang tetap 93 persen baris dan 95 persen fungsi pada ruang lingkup lebih luas. Coverage terukur 94,36 persen baris dan 95,98 persen fungsi.
+- **Alur simpan teruji.** Sebelas tes baru mencakup simpan slot dan pilihan lanjutkan, penolakan save tanpa bab, entri fallback korup, round-trip ekspor dan impor dengan penolakan tamper checksum, validasi struktur termasuk save lama tanpa checksum, penghapusan, autosave, pelacakan playtime idempoten, operasi store IndexedDB dengan penolakan gagal, dan IndexedDB terblokir yang jatuh ke localStorage. Total 149 tes.
+
 ## v30.0.0
 
 Pengumpul kunci audio dan manajer lokalisasi bergabung ke gerbang coverage, dan ambang baris naik lagi.

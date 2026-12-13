@@ -22,6 +22,7 @@ export default defineConfig({
         'src/game/tension.ts',
         'src/game/audioKeys.ts',
         'src/core/i18n.ts',
+        'src/core/save.ts',
         'src/game/stealth.ts',
         'src/game/crafting.ts',
         'src/game/schedule.ts',
