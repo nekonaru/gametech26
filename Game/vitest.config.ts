@@ -15,6 +15,7 @@ export default defineConfig({
       include: [
         'src/game/state.ts',
         'src/game/endings.ts',
+        'src/game/chapter.ts',
         'src/game/stealth.ts',
         'src/game/crafting.ts',
         'src/game/schedule.ts',
@@ -24,8 +25,8 @@ export default defineConfig({
         'src/core/achievements.ts'
       ],
       thresholds: {
-        lines: 86,
-        functions: 90
+        lines: 88,
+        functions: 92
       }
     }
   }
