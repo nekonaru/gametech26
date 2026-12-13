@@ -27,6 +27,9 @@
     "unlimited": "Tidak Terbatas",
     "none": "Tidak Ada",
     "normal": "Normal",
+    "pressKey": "Tekan tombol...",
+    "exportSave": "Ekspor Save",
+    "importSave": "Impor Save",
     "custom": "Kustom",
     "internalResolution": "Resolusi Internal",
     "resolutionNative": "Sesuai Layar",
@@ -312,7 +315,9 @@
     "hint": "Petunjuk: ",
     "morsePrompt": "Pilih pola yang sesuai dengan rekaman radio.",
     "mirrorPrompt": "Putar cermin sampai berkas lurus mengenai sasaran.",
-    "cancel": "Batal"
+    "cancel": "Batal",
+    "move": "Bergerak",
+    "act": "Beraksi"
   },
   "achievements": {
     "title": "Pencapaian",

@@ -549,27 +549,27 @@ export class SettingsScreen implements UIElement {
     const panel = this.element.querySelector('#tab-data') as HTMLElement;
     panel.innerHTML = `
       <div class="setting-group">
-        <label>Export Save</label>
+        <label data-i18n="settings.exportSave"></label>
         <div class="setting-control"></div>
       </div>
       <div class="setting-group">
-        <label>Import Save</label>
+        <label data-i18n="settings.importSave"></label>
         <div class="setting-control"></div>
       </div>
       <div class="setting-group">
-        <label>Reset Settings</label>
+        <label data-i18n="settings.resetSettings"></label>
         <div class="setting-control"></div>
       </div>
     `;
 
     const groups = panel.querySelectorAll<HTMLElement>('.setting-group');
-    const exportBtn = createButton('Export', () => this.exportSave());
+    const exportBtn = createButton(t('ui.export'), () => this.exportSave());
     groups[0].querySelector('.setting-control')!.appendChild(exportBtn);
 
-    const importBtn = createButton('Import', () => this.importSave());
+    const importBtn = createButton(t('ui.import'), () => this.importSave());
     groups[1].querySelector('.setting-control')!.appendChild(importBtn);
 
-    const resetBtn = createButton('Reset', () => {
+    const resetBtn = createButton(t('settings.resetSettings'), () => {
       void confirmAction(t('settings.resetConfirm'), {
         title: t('settings.resetSettings'),
         confirmLabel: t('ui.yes'),

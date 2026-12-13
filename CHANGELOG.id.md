@@ -1,3 +1,14 @@
+## v22.0.0
+
+Penyapuan lokalisasi: string Inggris hardcoded terakhir di antarmuka kini mengikuti bahasa terpilih.
+
+## Perbaikan bug
+
+- **Tab Data Pengaturan.** Label dan tombol Ekspor Save, Impor Save, dan Reset Pengaturan kini memakai string locale.
+- **Prompt rebind tombol.** Tombol yang sedang mendengarkan kini berbunyi Tekan tombol... dalam bahasa Indonesia, bukan Press key...
+- **Tombol puzzle.** Tombol bergerak navigasi dan beraksi timing kini membawa label puzzle.move dan puzzle.act sendiri, bukan berbagi Konfirmasi.
+- **Prompt hapus simpan.** String fallback Inggris untuk konfirmasi hapus dihapus demi teks konfirmasi terlokalisasi.
+
 ## v21.0.0
 
 Poles kecil ponsel dan Pilih Babak: hapus foto dari penampil, dan lihat progres bab sekilas.

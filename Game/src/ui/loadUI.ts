@@ -245,7 +245,7 @@ export class LoadGameScreen implements UIElement {
   }
 
   private async deleteSlot(slotId: string): Promise<void> {
-    const ok = await confirmAction(t('ui.confirm') || 'Delete this save?', {
+    const ok = await confirmAction(t('ui.confirm'), {
       title: t('ui.delete'),
       confirmLabel: t('ui.yes'),
       cancelLabel: t('ui.no')

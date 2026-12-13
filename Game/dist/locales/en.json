@@ -27,6 +27,9 @@
     "unlimited": "Unlimited",
     "none": "None",
     "normal": "Normal",
+    "pressKey": "Press a key...",
+    "exportSave": "Export Save",
+    "importSave": "Import Save",
     "custom": "Custom",
     "internalResolution": "Internal Resolution",
     "resolutionNative": "Native",
@@ -313,7 +316,9 @@
     "hint": "Hint: ",
     "morsePrompt": "Choose the pattern that matches the radio recording.",
     "mirrorPrompt": "Rotate the mirrors until the beam reaches the target.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "move": "Move",
+    "act": "Act"
   },
   "achievements": {
     "title": "Achievements",
