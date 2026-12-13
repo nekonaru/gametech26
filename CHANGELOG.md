@@ -1,3 +1,12 @@
+## v25.0.0
+
+The chapter manager joins the coverage gate at full line coverage, and the gate rises again.
+
+## Improvements
+
+- **Coverage scope widened again.** chapter.ts now counts toward the gate at 100 percent lines and functions, and thresholds rise to 88 percent lines and 92 percent functions. Measured coverage is 89.65 percent lines and 93.67 percent functions.
+- **Chapter flow tested.** Eight new tests cover chapter start and completion events, unlocking the next linear chapter, locked and open chapter selection, next chapter chaining, autosave toggling, and serialize round-trips against legacy saves without branch flags. 87 tests total.
+
 ## v24.0.0
 
 A coverage deepening: state and the endings loader join the gated modules, with tests written to carry them.

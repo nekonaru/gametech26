@@ -1,3 +1,12 @@
+## v25.0.0
+
+Manajer chapter bergabung ke gerbang coverage dengan cakupan baris penuh, dan gerbang naik lagi.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** chapter.ts kini dihitung ke gerbang dengan 100 persen baris dan fungsi, dan ambang naik ke 88 persen baris dan 92 persen fungsi. Coverage terukur 89,65 persen baris dan 93,67 persen fungsi.
+- **Alur chapter teruji.** Delapan tes baru mencakup event mulai dan selesai bab, membuka bab linear berikutnya, pemilihan bab terkunci dan terbuka, rantai bab berikutnya, sakelar autosave, dan round-trip serialisasi terhadap save lama tanpa flag branch. Total 87 tes.
+
 ## v24.0.0
 
 Pendalaman coverage: state dan loader endings bergabung ke modul yang dijaga gerbang, dengan tes yang ditulis untuk menopangnya.
