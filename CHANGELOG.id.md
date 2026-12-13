@@ -1,3 +1,12 @@
+## v27.0.0
+
+Manajer ponsel bergabung ke gerbang coverage dengan cakupan baris penuh, dan gerbang naik lagi.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** phone.ts kini dihitung ke gerbang dengan 100 persen baris dan fungsi terukur, dan ambang naik ke 90 persen baris dan 94 persen fungsi. Coverage terukur 91,75 persen baris dan 95,04 persen fungsi.
+- **Alur ponsel teruji.** Sembilan tes baru mencakup pesan dan status terbaca, panggilan masuk yang dijawab dan ditolak melewati timer panggilan, penjagaan senter tanpa barang senter dan drain baterai sampai habis, tuning radio, penjepitan sinyal, pesan jadwal utang dan Rudi, dan round-trip serialisasi. Total 106 tes.
+
 ## v26.0.0
 
 Manajer jurnal bergabung ke gerbang coverage dengan cakupan baris penuh, dan gerbang naik lagi.
