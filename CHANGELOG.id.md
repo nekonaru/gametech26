@@ -1,3 +1,12 @@
+## v30.0.0
+
+Pengumpul kunci audio dan manajer lokalisasi bergabung ke gerbang coverage, dan ambang baris naik lagi.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** audioKeys.ts (sudah bercoverage penuh terukur) dan i18n.ts (100 persen baris terukur) kini dihitung ke gerbang, dan ambang baris naik ke 93 persen sementara fungsi tetap 95 persen pada ruang lingkup yang lebih luas. Coverage terukur 93,65 persen baris dan 95,75 persen fungsi.
+- **Alur i18n teruji.** Sembilan tes baru mencakup pemuatan dan cache locale, fallback HTTP dan jaringan, inisialisasi dengan locale bawaan pilihan, registrasi gabung dalam, pergantian locale, kunci hilang dan non-string, interpolasi parameter, dan langganan. Total 138 tes.
+
 ## v29.0.0
 
 Direktur tegangan bergabung ke gerbang coverage dengan cakupan penuh terukur, dan kedua ambang naik lagi.

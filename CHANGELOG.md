@@ -1,3 +1,12 @@
+## v30.0.0
+
+The audio key collector and the localization manager join the coverage gate, and the line threshold rises again.
+
+## Improvements
+
+- **Coverage scope widened again.** audioKeys.ts (already at full measured coverage) and i18n.ts (100 percent lines measured) now count toward the gate, and the line threshold rises to 93 percent while functions stay at 95 percent over the wider scope. Measured coverage is 93.65 percent lines and 95.75 percent functions.
+- **I18n flow tested.** Nine new tests cover locale loading and caching, HTTP and network fallbacks, initialization with a chosen default locale, deep merge registration, locale switching, missing-key and non-string handling, parameter interpolation, and subscriptions. 138 tests total.
+
 ## v29.0.0
 
 The tension director joins the coverage gate at full measured coverage, and both thresholds rise again.

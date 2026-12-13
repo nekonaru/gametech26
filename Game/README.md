@@ -87,6 +87,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v27: ponsel masuk gerbang coverage dengan tes pesan, panggilan, senter, radio, dan jadwal, ambang naik ke 90 persen baris dan 94 persen fungsi
 - Polish v28: bayang kejaran masuk gerbang coverage dengan tes mode, gerak, kontak, dan dispose, ambang baris naik ke 91 persen
 - Polish v29: direktur tegangan masuk gerbang coverage dengan tes peluruhan, kondisi event, siklus napas, dan jumpscare, ambang naik ke 92 persen baris dan 95 persen fungsi
+- Polish v30: audioKeys dan i18n masuk gerbang coverage, ambang baris naik ke 93 persen
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
