@@ -1,3 +1,12 @@
+## v32.0.0
+
+Manajer dialog bergabung ke gerbang coverage dengan cakupan penuh terukur, dan ambang baris naik lagi.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** dialogue.ts kini dihitung ke gerbang dengan 100 persen baris dan fungsi terukur, dan ambang baris naik ke 94 persen sementara fungsi tetap 95 persen pada ruang lingkup yang lebih luas. Coverage terukur 94,70 persen baris dan 96,24 persen fungsi.
+- **Alur dialog teruji.** Sepuluh tes baru mencakup progres dan penyelesaian ketikan, lanjut-untuk-lompati, riwayat showText dan resolusi promise, emisi dan resolusi pilihan, pembersihan akhir dialog, pengaturan kecepatan teks, dan teks kosong. Total 159 tes.
+
 ## v31.0.0
 
 Manajer simpan bergabung ke gerbang coverage lewat IndexedDB palsu dan fallback localStorage, dengan ambang tetap pada ruang lebih luas.
