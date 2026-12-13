@@ -24,7 +24,7 @@ jobs:
         working-directory: Game
         run: npm ci
 
-      - name: Lint TypeScript (0 error)
+      - name: Lint TypeScript (0 error, 0 warning)
         working-directory: Game
         run: npm run lint
 

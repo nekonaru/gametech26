@@ -1,3 +1,16 @@
+## v18.0.0
+
+Pembersihan nol warning: operasi skrip diketikan penuh, kartu galeri menyusul pilih babak keyboard, dan cache offline naik ke versi 3.
+
+## Fitur baru
+
+- **Galeri keyboard.** Kartu ending terbuka bisa difokuskan dan dibuka dengan Enter atau Spasi, dengan cincin fokus terlihat. Kartu terkunci tetap tidak bisa difokuskan.
+
+## Peningkatan
+
+- **Lint nol warning.** ScriptOperation kini mendeklarasikan field yang dipakai tiap op, sehingga any eksplisit terakhir di basis kode hilang. Eslint melaporkan nol error dan nol warning.
+- **Cache offline v3.** Nama cache service worker naik ke asap-cache-v3 supaya entri bab dan audio on-demand yang basi dibuang pada aktivasi berikutnya.
+
 ## v17.0.0
 
 Ending cabang kini lengkap: b25alt, b26alt, dan b29alt mengakhiri kisahnya sendiri, menjadikan galeri berisi 27 ending.
