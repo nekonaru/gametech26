@@ -1,3 +1,16 @@
+## v19.0.0
+
+Pembaruan perawatan dependensi: renderer, perkakas build, test runner, dan linter naik ke versi terkini dalam satu kali jalan.
+
+## Peningkatan
+
+- **Dependensi naik.** Three ke 0.187.0 dengan definisi tipe yang selaras, Vite ke 8.4.2, Vitest ke 5.1.2, Lighthouse ke 13.8.0, dan typescript-eslint ke 8.75.0.
+- **Ukuran SMAA.** SMAAPass kini menerima ukurannya lewat setSize sesuai three r187, menjaga pass Remaster tetap berukuran sejak konstruksi.
+
+## Perbaikan bug
+
+- **Alt teks foto.** Foto ponsel tersimpan kini membawa label alt bernomor untuk screen reader, bukan alt kosong.
+
 ## v18.0.0
 
 Pembersihan nol warning: operasi skrip diketikan penuh, kartu galeri menyusul pilih babak keyboard, dan cache offline naik ke versi 3.

@@ -1,3 +1,16 @@
+## v19.0.0
+
+A dependency maintenance update: the renderer, build tooling, test runner, and linter move to their current versions in one pass.
+
+## Improvements
+
+- **Dependencies bumped.** Three moves to 0.187.0 with matching type definitions, Vite to 8.4.2, Vitest to 5.1.2, Lighthouse to 13.8.0, and typescript-eslint to 8.75.0.
+- **SMAA sizing.** SMAAPass now takes its size through setSize as three r187 expects, keeping the Remaster pass sized at construction.
+
+## Bug fixes
+
+- **Photo alt text.** Saved phone photos now carry numbered alt labels for screen readers instead of empty alt text.
+
 ## v18.0.0
 
 A zero-warning cleanup: script operations are fully typed, gallery cards join the keyboard chapter select, and the offline cache moves to version 3.
