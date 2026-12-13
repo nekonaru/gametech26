@@ -509,7 +509,9 @@ input[type="checkbox"].ui-checkbox {
   border: 1px solid var(--clr-border);
   transition: border-color 0.15s;
 }
-.save-slot.occupied:hover, .chapter-item:hover { border-color: var(--clr-accent); }
+.save-slot.occupied:hover, .chapter-item:not(.locked):hover { border-color: var(--clr-accent); }
+.chapter-item.locked { opacity: 0.55; cursor: not-allowed; }
+.chapter-item.locked .chapter-name { color: var(--clr-fg2); }
 .save-slot.empty { opacity: 0.5; }
 .slot-label, .chapter-name { font-size: 16px; font-weight: bold; color: var(--clr-fg); }
 .slot-meta, .chapter-meta {
@@ -520,6 +522,9 @@ input[type="checkbox"].ui-checkbox {
 .slot-actions { display: flex; gap: 6px; }
 .chapter-item.completed .chapter-status { color: var(--clr-success); }
 .chapter-status { color: var(--clr-accent); font-size: 20px; }
+.chapter-status .chapter-lock-icon { display: block; }
+.chapter-item.locked .chapter-status { color: var(--clr-fg2); }
+.chapter-locked-label { color: var(--clr-fg2); }
 .chapter-info { display: flex; flex-direction: column; gap: 4px; }
 
 /* ========== HUD ========== */
