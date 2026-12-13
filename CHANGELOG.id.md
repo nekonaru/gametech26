@@ -1,3 +1,12 @@
+## v29.0.0
+
+Direktur tegangan bergabung ke gerbang coverage dengan cakupan penuh terukur, dan kedua ambang naik lagi.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** tension.ts kini dihitung ke gerbang dengan 100 persen baris dan fungsi terukur, dan ambang naik ke 92 persen baris dan 95 persen fungsi. Coverage terukur 93,08 persen baris dan 95,84 persen fungsi.
+- **Alur tegangan teruji.** Lima belas tes baru mencakup penjepitan tegangan dan emisi hanya-saat-berubah, tegangan dasar per bab, peluruhan ke lantai, penekanan naratif dan nonaktif, siklus napas, penyaringan kondisi untuk bab, POV, waktu, flag, dan tegangan maksimum, setiap payload execute bawaan, penjagaan jumpscare horor lembut, dan round-trip serialisasi. Total 129 tes.
+
 ## v28.0.0
 
 Direktur bayang kejaran bergabung ke gerbang coverage dengan cakupan penuh terukur, dan ambang baris naik lagi.
