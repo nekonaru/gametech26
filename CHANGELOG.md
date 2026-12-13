@@ -1,3 +1,12 @@
+## v27.0.0
+
+The phone manager joins the coverage gate at full line coverage, and the gate rises again.
+
+## Improvements
+
+- **Coverage scope widened again.** phone.ts now counts toward the gate at 100 percent lines and functions measured, and thresholds rise to 90 percent lines and 94 percent functions. Measured coverage is 91.75 percent lines and 95.04 percent functions.
+- **Phone flow tested.** Nine new tests cover messages and read state, incoming calls with answer and decline through the call timer, flashlight gating without the senter item and battery drain to empty, radio tuning, signal clamping, scheduled debt and Rudi messages, and serialize round-trips. 106 tests total.
+
 ## v26.0.0
 
 The journal manager joins the coverage gate at full line coverage, and the gate rises again.
