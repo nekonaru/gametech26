@@ -1,4 +1,4 @@
-import { gameState } from './state.js';
+import { gameState, GameVariables } from './state.js';
 import { eventBus, GameEvents } from '../core/events.js';
 import { i18n, t } from '../core/i18n.js';
 import { saveManager } from '../core/save.js';
@@ -37,9 +37,54 @@ export interface ChapterScript {
   scenes?: Record<string, { spawn?: [number, number, number]; yaw?: number; label?: string; lighting?: string }>;
 }
 
+/**
+ * Satu operasi naskah. Field bersifat opsional karena tiap op hanya memakai
+ * sebagian; nilai yang benar-benar dipakai switch diketikan sesuai konteksnya
+ * dan indeks bebas tetap unknown untuk field ekstensi konten.
+ */
 export interface ScriptOperation {
   op: string;
-  [key: string]: any;
+  [key: string]: unknown;
+  id?: string;
+  text?: string;
+  node?: string;
+  scene?: string;
+  key?: string;
+  flag?: string;
+  name?: string;
+  condition?: string;
+  value?: number | boolean;
+  delta?: number;
+  then?: ScriptOperation[];
+  else?: ScriptOperation[];
+  success?: ScriptOperation[];
+  fail?: ScriptOperation[];
+  onComplete?: ScriptOperation[];
+  options?: DialogChoice[] | { category?: 'master' | 'music' | 'sfx' | 'ambience' | 'dialogBlip'; loop?: boolean; volume?: number; playbackRate?: number; spatial?: boolean; position?: [number, number, number] };
+  config?: { onSolve?: ScriptOperation[]; onSkip?: ScriptOperation[]; onHelp?: ScriptOperation[]; [k: string]: unknown };
+  preset?: string;
+  transition?: number;
+  duration?: number;
+  kind?: string;
+  eyeHeight?: number;
+  pitch?: number;
+  pos?: [number, number, number];
+  yaw?: number;
+  speed?: number;
+  radius?: number;
+  from?: string;
+  to?: string;
+  data?: unknown;
+  recipe?: string;
+  pov?: 'dimas' | 'raka';
+  jam?: string;
+  hari?: number;
+  enabled?: boolean;
+  timeout?: number;
+  card?: boolean;
+  label?: string;
+  lighting?: string;
+  spawn?: [number, number, number];
 }
 
 export interface Interactable {
@@ -532,39 +577,39 @@ export class ScriptRunner {
   async executeOperation(op: ScriptOperation): Promise<void> {
     switch (op.op) {
       case 'dialog':
-        await this.startDialog(op.node);
+        await this.startDialog(op.node ?? '');
         break;
       case 'choice':
-        this.showChoices(op.options);
+        this.showChoices((op.options as DialogChoice[] | undefined) ?? []);
         break;
       case 'setFlag':
-        gameState.addFlag(op.flag, op.value !== false);
+        gameState.addFlag(op.flag ?? '', op.value !== false);
         break;
       case 'addVar':
-        gameState.setVariable(op.name, op.value);
+        gameState.setVariable(op.name as keyof GameVariables, op.value);
         break;
       case 'if':
-        if (this.evaluateCondition(op.condition)) {
+        if (this.evaluateCondition(op.condition ?? '')) {
           await this.executeOperations(op.then || []);
         } else if (op.else) {
           await this.executeOperations(op.else);
         }
         break;
       case 'giveClue':
-        gameState.addClue(op.id);
+        gameState.addClue(op.id ?? '');
         eventBus.emit(GameEvents.CLUE_FOUND, { id: op.id });
         gameState.setVariable('investigasi', journalManager.getInvestigasiPoints());
         break;
       case 'giveItem':
         // Hanya barang baru yang dikabarkan: giveItem bisa diulang oleh
         // interaktif yang idempoten, toast tidak boleh ikut berulang.
-        if (!gameState.hasInventory(op.id)) {
-          gameState.addInventory(op.id);
+        if (!gameState.hasInventory(op.id ?? '')) {
+          gameState.addInventory(op.id ?? '');
           eventBus.emit('inventory:added', { id: op.id });
         }
         break;
       case 'removeItem':
-        gameState.removeInventory(op.id);
+        gameState.removeInventory(op.id ?? '');
         break;
       case 'objective': {
         const id = typeof op.id === 'string' ? op.id : '';
@@ -585,28 +630,29 @@ export class ScriptRunner {
         this.endChapter();
         break;
       case 'loadScene':
-        await this.loadChapter(op.scene);
+        await this.loadChapter(op.scene ?? '');
         break;
       case 'gotoScene':
         await this.gotoScene(op);
         break;
       case 'cutscene':
-        await this.playCutscene(op.scene);
+        await this.playCutscene(op.scene ?? '');
         break;
       case 'playSound':
-        audioManager.play(op.key, op.options);
+        audioManager.play(op.key ?? '', op.options as unknown as Parameters<typeof audioManager.play>[1]);
         break;
       case 'setLighting':
         eventBus.emit('lighting:preset', { preset: op.preset, transition: op.transition });
         break;
       case 'wait':
-        await this.wait(op.duration);
+        await this.wait(op.duration ?? 0);
         break;
       case 'cameraAnim': {
         // Animasi pandangan di dalam game: bangun dari kasur (kind 'wake',
         // langsung berbaring lalu bangkit) atau merebah tidur. Kamera dikunci
         // oleh FPSController selama animasi, jadi aman dipakai sebelum dialog.
-        const duration = Number.isFinite(op.duration) && op.duration > 0 ? op.duration : 2000;
+        const requestedDuration = Number(op.duration);
+        const duration = Number.isFinite(requestedDuration) && requestedDuration > 0 ? requestedDuration : 2000;
         eventBus.emit('camera:anim', {
           kind: op.kind,
           duration,
@@ -617,7 +663,7 @@ export class ScriptRunner {
         break;
       }
       case 'checkpoint':
-        await this.saveCheckpoint(op.id);
+        await this.saveCheckpoint(op.id ?? '');
         break;
       case 'startPuzzle':
         eventBus.emit('puzzle:start', { id: op.id, config: op.config });
@@ -647,7 +693,7 @@ export class ScriptRunner {
         eventBus.emit('stealth:noise', { pos: op.pos, radius: op.radius });
         break;
       case 'setPerception':
-        gameState.setVariable('keyakinan', Math.max(0, Math.min(9, Math.round(op.value ?? gameState.getVariable('keyakinan') + (op.delta || 0)))));
+        gameState.setVariable('keyakinan', Math.max(0, Math.min(9, Math.round(Number(op.value ?? gameState.getVariable('keyakinan') + (op.delta || 0))))));
         break;
       case 'qte': {
         const success = await this.runQte(op);
@@ -667,30 +713,30 @@ export class ScriptRunner {
         eventBus.emit('echo:give', { id: op.id });
         break;
       case 'ending':
-        this.triggerEnding(op.id);
+        this.triggerEnding(op.id ?? '');
         break;
       case 'setPOV':
-        gameState.set('pov', op.pov);
+        gameState.set('pov', op.pov as 'dimas' | 'raka');
         break;
       case 'setTime':
-        gameState.set('jam', op.jam);
-        gameState.set('hari', op.hari);
+        gameState.set('jam', op.jam ?? gameState.get('jam'));
+        gameState.set('hari', op.hari ?? gameState.get('hari'));
         break;
       case 'teleport':
-        gameState.update({ location: { ...gameState.get('location'), pos: op.pos, yaw: op.yaw } });
+        gameState.update({ location: { ...gameState.get('location'), pos: op.pos as [number, number, number], yaw: op.yaw as number } });
         eventBus.emit('player:teleport', { pos: op.pos, yaw: op.yaw });
         break;
       case 'setEcho':
-        gameState.setEcho(op.key, op.value);
+        gameState.setEcho(op.key ?? '', op.value as boolean);
         break;
       case 'addEmpati':
-        gameState.setVariable('empatiPoin', Math.max(0, Math.min(3, gameState.getVariable('empatiPoin') + (op.value || 1))));
+        gameState.setVariable('empatiPoin', Math.max(0, Math.min(3, gameState.getVariable('empatiPoin') + Number(op.value || 1))));
         break;
       case 'addNurani':
-        gameState.setVariable('nurani', Math.max(0, Math.min(4, gameState.getVariable('nurani') + (op.value || 1))));
+        gameState.setVariable('nurani', Math.max(0, Math.min(4, gameState.getVariable('nurani') + Number(op.value || 1))));
         break;
       case 'modifyPercayaDimas':
-        gameState.setVariable('percayaDimas', Math.max(0, Math.min(5, gameState.getVariable('percayaDimas') + (op.value || 0))));
+        gameState.setVariable('percayaDimas', Math.max(0, Math.min(5, gameState.getVariable('percayaDimas') + Number(op.value || 0))));
         break;
       case 'modifyPercayaRudi':
         gameState.setVariable('percayaRudi', op.value);
@@ -730,9 +776,10 @@ export class ScriptRunner {
         }
       };
       eventBus.on<{ success?: unknown }>('qte:done', handler);
+      const requestedTimeout = Number(op.timeout);
       eventBus.emit('qte:request', {
         key: typeof op.key === 'string' ? op.key : 'KeyE',
-        timeoutMs: Number.isFinite(op.timeout) && op.timeout > 0 ? op.timeout : 2500
+        timeoutMs: Number.isFinite(requestedTimeout) && requestedTimeout > 0 ? requestedTimeout : 2500
       });
     });
   }

@@ -164,7 +164,7 @@ export class GalleryScreen implements UIElement {
       .filter(({ ending }) => this.filter === 'all' || (this.filter === 'unlocked' ? ending.unlocked : !ending.unlocked));
 
     grid.innerHTML = visible.map(({ ending, index }) => `
-      <div class="ending-card ${ending.unlocked ? 'unlocked' : 'locked'}" data-ending="${ending.id}">
+      <div class="ending-card ${ending.unlocked ? 'unlocked' : 'locked'}" data-ending="${ending.id}"${ending.unlocked ? ' tabindex="0" role="button"' : ' aria-disabled="true"'}>
         <div class="ending-number">${index + 1}</div>
         <div class="ending-icon">${ending.unlocked ? '🏆' : '🔒'}</div>
         <div class="ending-name">${ending.unlocked ? ending.name : '???'}</div>
@@ -173,10 +173,17 @@ export class GalleryScreen implements UIElement {
     `).join('');
 
     grid.querySelectorAll<HTMLElement>('.ending-card.unlocked').forEach(card => {
-      card.addEventListener('click', () => {
+      const open = (): void => {
         const id = card.dataset.ending!;
         const ending = this.endings.find(e => e.id === id);
         if (ending) this.showDetail(ending);
+      };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
       });
     });
   }
