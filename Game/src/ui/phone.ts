@@ -272,7 +272,7 @@ export class PhoneScreen implements UIElement {
     const grid = this.element.querySelector<HTMLElement>('#photo-grid');
     if (!grid) return;
     grid.innerHTML = photos.length
-      ? photos.map(src => `<img class="photo-thumb" src="${src}" alt="" />`).join('')
+      ? photos.map((src, i) => `<img class="photo-thumb" src="${src}" alt="${t('phone.photo')} ${i + 1}" />`).join('')
       : `<p class="echo-empty">${escapeHtml(t('phone.cameraEmpty'))}</p>`;
   }
 
