@@ -226,7 +226,9 @@ export class PostProcessManager {
     // SMAA + OutputPass hanya untuk Remaster: tone mapping ACES dan koreksi
     // ruang warna dilakukan OutputPass dari setelan renderer. Mode Klasik
     // melewatkan keduanya sehingga citra PS1 dan regresi visual tidak berubah.
-    this.smaaPass = new SMAAPass(this.internalWidth, this.internalHeight);
+    // Three r187: SMAAPass tidak lagi menerima ukuran di konstruktor.
+    this.smaaPass = new SMAAPass();
+    this.smaaPass.setSize(this.internalWidth, this.internalHeight);
     this.composer.addPass(this.smaaPass);
     this.outputPass = new OutputPass();
     this.composer.addPass(this.outputPass);
