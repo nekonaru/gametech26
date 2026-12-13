@@ -1,3 +1,12 @@
+## v15.0.1
+
+A chapter select fix: locked chapters now show a padlock instead of looking clickable.
+
+## Bug fixes
+
+- **Locked chapter icon.** Chapters that are not open yet show a padlock, a Belum terbuka label, and a dimmed row in Pilih Babak. They no longer accept clicks, so they cannot bounce the player back to the main menu.
+- **Chapter data.** Chapter select data now carries an explicit unlocked flag matching the select guard (available or completed), covered by two new unit tests.
+
 ## v15.0.0
 
 A branch endings update: two new endings hidden in alternate chapters, plus a viewport accessibility fix.

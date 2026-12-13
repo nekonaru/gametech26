@@ -1,3 +1,12 @@
+## v15.0.1
+
+Perbaikan pilih babak: bab terkunci kini berikon gembok, bukan terlihat bisa diklik.
+
+## Perbaikan bug
+
+- **Ikon bab terkunci.** Bab yang belum terbuka menampilkan gembok, label Belum terbuka, dan baris yang meredup di Pilih Babak. Bab itu tidak lagi menerima klik, sehingga tidak bisa melempar pemain kembali ke menu utama.
+- **Data bab.** Data pilih babak kini membawa flag terbuka eksplisit yang sama dengan penjaga pemilihan (tersedia atau selesai), dicakup dua unit test baru.
+
 ## v15.0.0
 
 Paket ending cabang: dua ending baru tersembunyi di bab alternatif, plus perbaikan aksesibilitas viewport.
