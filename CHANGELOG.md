@@ -1,3 +1,14 @@
+## v22.0.0
+
+A localisation sweep: the last hardcoded English strings in the interface now follow the selected language.
+
+## Bug fixes
+
+- **Settings data tab.** Export Save, Import Save, and Reset Settings labels and buttons now use locale strings.
+- **Key rebind prompt.** The listening button now reads Tekan tombol... in Indonesian instead of Press key...
+- **Puzzle buttons.** The navigation move and timing act buttons now carry their own puzzle.move and puzzle.act labels instead of sharing Confirm.
+- **Delete save prompt.** The fallback English delete confirmation string was removed in favour of the localized confirm text.
+
 ## v21.0.0
 
 Small phone and chapter select polish: delete photos from the viewer, and see chapter progress at a glance.
