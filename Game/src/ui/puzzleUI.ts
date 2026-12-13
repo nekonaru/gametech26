@@ -924,7 +924,7 @@ export class PuzzleScreen implements UIElement {
         <div class="nav-controls">
           <button class="ui-btn nav-turn" data-dir="left">◄</button>
           <button class="ui-btn nav-turn" data-dir="right">►</button>
-          <button class="ui-btn primary nav-move" data-i18n="ui.confirm">Move</button>
+          <button class="ui-btn primary nav-move" data-i18n="puzzle.move">Move</button>
         </div>
       </div>
     `;
@@ -1010,7 +1010,7 @@ export class PuzzleScreen implements UIElement {
           `).join('')}
         </div>
         <div class="timing-controls">
-          <button class="ui-btn primary timing-act" data-i18n="ui.confirm">Act</button>
+          <button class="ui-btn primary timing-act" data-i18n="puzzle.act">Act</button>
         </div>
         <div class="timing-hint" data-i18n="puzzle.hint"></div>
       </div>

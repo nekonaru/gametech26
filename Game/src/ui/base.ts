@@ -241,13 +241,13 @@ export function createKeyBindingInput(currentKey: string, onChange: (key: string
       return;
     }
     listening = true;
-    btn.textContent = 'Press key...';
+    btn.textContent = t('settings.pressKey');
     btn.classList.add('listening');
 
     handler = (e: KeyboardEvent) => {
       e.preventDefault();
       const key = e.code;
-      shownKey = key || 'None';
+      shownKey = key || t('settings.none');
       onChange(key);
       stopListening();
     };
