@@ -1,3 +1,12 @@
+## v29.0.0
+
+The tension director joins the coverage gate at full measured coverage, and both thresholds rise again.
+
+## Improvements
+
+- **Coverage scope widened again.** tension.ts now counts toward the gate at 100 percent lines and functions measured, and thresholds rise to 92 percent lines and 95 percent functions. Measured coverage is 93.08 percent lines and 95.84 percent functions.
+- **Tension flow tested.** Fifteen new tests cover tension clamping and change-only emission, per-chapter base tension, decay to the floor, narrative and disabled suppression, the breath cycle, condition filtering for chapter, POV, time of day, flags, and max tension, every built-in execute payload, soft horror jumpscare guarding, and serialize round-trips. 129 tests total.
+
 ## v28.0.0
 
 The shadow chase director joins the coverage gate at full measured coverage, and the line threshold rises again.
