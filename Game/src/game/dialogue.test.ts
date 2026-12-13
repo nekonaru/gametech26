@@ -90,7 +90,8 @@ describe('DialogueManager', () => {
   });
 
   it('dialog:choice tanpa promise menunggu tidak melempar', () => {
-    const m = new DialogueManager();
+    const _manager = new DialogueManager();
+    void _manager;
     expect(() => eventBus.emit('dialog:choice', { choice: 'a' })).not.toThrow();
   });
 
