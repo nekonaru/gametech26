@@ -20,6 +20,8 @@ export default defineConfig({
         'src/game/phone.ts',
         'src/game/chase.ts',
         'src/game/tension.ts',
+        'src/game/audioKeys.ts',
+        'src/core/i18n.ts',
         'src/game/stealth.ts',
         'src/game/crafting.ts',
         'src/game/schedule.ts',
@@ -29,7 +31,7 @@ export default defineConfig({
         'src/core/achievements.ts'
       ],
       thresholds: {
-        lines: 92,
+        lines: 93,
         functions: 95
       }
     }
