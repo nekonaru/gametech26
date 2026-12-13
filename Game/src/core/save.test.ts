@@ -18,11 +18,11 @@ function payload(overrides: Partial<Omit<SaveData, 'saveVersion' | 'createdAt' |
 }
 
 type FakeRequest = {
-  result: any;
-  error: any;
+  result: unknown;
+  error: unknown;
   onsuccess: (() => void) | null;
   onerror: (() => void) | null;
-  onupgradeneeded: ((event: any) => void) | null;
+  onupgradeneeded: ((event: { target: { result: unknown } }) => void) | null;
 };
 
 function fakeRequest(exec: (req: FakeRequest) => unknown): FakeRequest {
@@ -40,9 +40,9 @@ function fakeRequest(exec: (req: FakeRequest) => unknown): FakeRequest {
 }
 
 class FakeStore {
-  constructor(private map: Map<string, any>, private db: FakeDB) {}
+  constructor(private map: Map<string, unknown>, private db: FakeDB) {}
 
-  put(value: any): FakeRequest {
+  put(value: { id: string }): FakeRequest {
     return fakeRequest(() => {
       if (this.db.failStores) throw new Error('put gagal');
       this.map.set(value.id, value);
@@ -73,7 +73,7 @@ class FakeStore {
 }
 
 class FakeDB {
-  stores = new Map<string, Map<string, any>>();
+  stores = new Map<string, Map<string, unknown>>();
   failStores = false;
   objectStoreNames = { contains: (name: string): boolean => this.stores.has(name) };
 
