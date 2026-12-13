@@ -1,3 +1,12 @@
+## v21.0.0
+
+Poles kecil ponsel dan Pilih Babak: hapus foto dari penampil, dan lihat progres bab sekilas.
+
+## Fitur baru
+
+- **Hapus foto.** Penampil foto mendapat aksi hapus yang membuang foto saat ini dari foto ponsel tersimpan.
+- **Progres bab.** Pilih Babak kini menampilkan berapa bab selesai dari total yang terdaftar.
+
 ## v20.0.0
 
 Poles lokalisasi dan ponsel: dropdown Pengaturan kini berbahasa Indonesia penuh, dan foto tersimpan bisa dilihat besar.
