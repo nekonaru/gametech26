@@ -49,9 +49,6 @@
         {
           "op": "dialog",
           "node": "b29alt.jalan"
-        },
-        {
-          "op": "chapterEnd"
         }
       ]
     }
@@ -74,7 +71,26 @@
       },
       {
         "speaker": "Raka",
-        "text": "b29alt.jalan.2"
+        "text": "b29alt.jalan.2",
+        "choices": [
+          {
+            "text": "b29alt.jalan.cA",
+            "onSelect": [
+              {
+                "op": "ending",
+                "id": "ending_27"
+              }
+            ]
+          },
+          {
+            "text": "b29alt.jalan.cB",
+            "onSelect": [
+              {
+                "op": "chapterEnd"
+              }
+            ]
+          }
+        ]
       }
     ]
   }

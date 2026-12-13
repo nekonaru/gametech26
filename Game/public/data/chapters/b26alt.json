@@ -49,9 +49,6 @@
         {
           "op": "dialog",
           "node": "b26alt.keluar"
-        },
-        {
-          "op": "chapterEnd"
         }
       ]
     }
@@ -74,7 +71,26 @@
       },
       {
         "speaker": "Dimas",
-        "text": "b26alt.keluar.2"
+        "text": "b26alt.keluar.2",
+        "choices": [
+          {
+            "text": "b26alt.keluar.cA",
+            "onSelect": [
+              {
+                "op": "ending",
+                "id": "ending_26"
+              }
+            ]
+          },
+          {
+            "text": "b26alt.keluar.cB",
+            "onSelect": [
+              {
+                "op": "chapterEnd"
+              }
+            ]
+          }
+        ]
       }
     ]
   }

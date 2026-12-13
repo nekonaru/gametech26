@@ -25,8 +25,7 @@
       "once": true,
       "goalFor": ["putar"],
       "onUse": [
-        { "op": "dialog", "node": "b25alt.jalan" },
-        { "op": "chapterEnd" }
+        { "op": "dialog", "node": "b25alt.jalan" }
       ]
     }
   ],
@@ -37,7 +36,10 @@
     ],
     "b25alt.jalan": [
       { "speaker": "Raka", "text": "b25alt.jalan.1" },
-      { "speaker": "Raka", "text": "b25alt.jalan.2" }
+      { "speaker": "Raka", "text": "b25alt.jalan.2", "choices": [
+        { "text": "b25alt.jalan.cA", "onSelect": [{ "op": "ending", "id": "ending_25" }] },
+        { "text": "b25alt.jalan.cB", "onSelect": [{ "op": "chapterEnd" }] }
+      ] }
     ]
   }
 }
