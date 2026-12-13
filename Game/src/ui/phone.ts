@@ -281,7 +281,7 @@ export class PhoneScreen implements UIElement {
     const grid = this.element.querySelector<HTMLElement>('#photo-grid');
     if (!grid) return;
     grid.innerHTML = photos.length
-      ? photos.map((src, i) => `<button type="button" class="photo-thumb-btn" data-photo-index="${i}" aria-label="${t('phone.photo')} ${i + 1}"><img class="photo-thumb" src="${src}" alt="" /></button>`).join('')
+      ? photos.map((src, i) => `<button type="button" class="photo-thumb-btn" data-photo-index="${i}" aria-label="${t('ui.photo')} ${i + 1}"><img class="photo-thumb" src="${src}" alt="" /></button>`).join('')
       : `<p class="echo-empty">${escapeHtml(t('phone.cameraEmpty'))}</p>`;
     grid.querySelectorAll<HTMLButtonElement>('.photo-thumb-btn').forEach(btn => {
       btn.addEventListener('click', () => this.openPhotoViewer(Number(btn.dataset.photoIndex)));
@@ -295,7 +295,7 @@ export class PhoneScreen implements UIElement {
     const img = this.element.querySelector<HTMLImageElement>('#photo-viewer-img');
     if (!viewer || !img) return;
     img.src = src;
-    img.alt = `${t('phone.photo')} ${index + 1}`;
+    img.alt = `${t('ui.photo')} ${index + 1}`;
     viewer.classList.remove('hidden');
     this.element.querySelector<HTMLElement>('#photo-viewer-close')?.focus();
   }
