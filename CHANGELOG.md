@@ -1,3 +1,12 @@
+## v26.0.0
+
+The journal manager joins the coverage gate at full line coverage, and the gate rises again.
+
+## Improvements
+
+- **Coverage scope widened again.** journal.ts now counts toward the gate at 100 percent lines measured, and thresholds rise to 89 percent lines and 93 percent functions. Measured coverage is 90.61 percent lines and 94.24 percent functions.
+- **Journal flow tested.** Ten new tests cover built-in clue definitions, clue found events and duplicates, notes, opening the journal and evidence board, fetch definition loading in both payload shapes with HTTP and network fallbacks, locale rebuilds, and serialize round-trips. 97 tests total.
+
 ## v25.0.0
 
 The chapter manager joins the coverage gate at full line coverage, and the gate rises again.
