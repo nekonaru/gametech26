@@ -1,3 +1,12 @@
+## v21.0.0
+
+Small phone and chapter select polish: delete photos from the viewer, and see chapter progress at a glance.
+
+## New features
+
+- **Delete photo.** The photo viewer gains a delete action that removes the current photo from the saved phone photos.
+- **Chapter progress.** Pilih Babak now shows how many chapters are complete out of the total listed.
+
 ## v20.0.0
 
 A localisation and phone polish: settings dropdowns speak Indonesian fully, and saved photos can be viewed large.

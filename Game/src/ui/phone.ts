@@ -24,6 +24,8 @@ export interface PhoneCall {
 export class PhoneScreen implements UIElement {
   element: HTMLElement;
   private onClose: () => void;
+  private onDeletePhoto?: (index: number) => void;
+  private currentPhotoIndex = -1;
   private currentTab: 'messages' | 'calls' | 'flashlight' | 'radio' | 'echo' | 'camera' = 'messages';
   private messages: PhoneMessage[] = [];
   private calls: PhoneCall[] = [];
@@ -38,8 +40,9 @@ export class PhoneScreen implements UIElement {
   private abortController: AbortController | null = null;
   private offFlashlightState?: () => void;
 
-  constructor(onClose: () => void) {
+  constructor(onClose: () => void, onDeletePhoto?: (index: number) => void) {
     this.onClose = onClose;
+    this.onDeletePhoto = onDeletePhoto;
     this.element = this.createElement();
     this.updateText();
     i18n.subscribe(() => this.updateText());
@@ -120,7 +123,10 @@ export class PhoneScreen implements UIElement {
             <div id="photo-grid" class="photo-grid"></div>
             <div id="photo-viewer" class="photo-viewer hidden">
               <img id="photo-viewer-img" alt="" />
-              <button id="photo-viewer-close" class="ui-btn small" data-i18n="ui.close"></button>
+              <div class="photo-viewer-actions">
+                <button id="photo-viewer-close" class="ui-btn small" data-i18n="ui.close"></button>
+                <button id="photo-viewer-delete" class="ui-btn small danger" data-i18n="ui.delete"></button>
+              </div>
             </div>
           </div>
         </div>
@@ -222,6 +228,7 @@ export class PhoneScreen implements UIElement {
     }, { signal });
 
     this.element.querySelector('#photo-viewer-close')?.addEventListener('click', () => this.closePhotoViewer(), { signal });
+    this.element.querySelector('#photo-viewer-delete')?.addEventListener('click', () => this.deleteCurrentPhoto(), { signal });
 
     // Sinkron dari manajer: senter bisa ditolak (barangnya belum ada di
     // inventaris) atau baterai berkurang selama layar ponsel terbuka -
@@ -291,6 +298,7 @@ export class PhoneScreen implements UIElement {
   private openPhotoViewer(index: number): void {
     const src = this.photos[index];
     if (!src) return;
+    this.currentPhotoIndex = index;
     const viewer = this.element.querySelector<HTMLElement>('#photo-viewer');
     const img = this.element.querySelector<HTMLImageElement>('#photo-viewer-img');
     if (!viewer || !img) return;
@@ -301,7 +309,21 @@ export class PhoneScreen implements UIElement {
   }
 
   private closePhotoViewer(): void {
+    this.currentPhotoIndex = -1;
     this.element.querySelector<HTMLElement>('#photo-viewer')?.classList.add('hidden');
+  }
+
+  private deleteCurrentPhoto(): void {
+    const index = this.currentPhotoIndex;
+    if (index < 0 || index >= this.photos.length) return;
+    if (this.onDeletePhoto) {
+      // Pemilik state ada di main: ia memperbarui gameState lalu memanggil
+      // setPhotos lagi, yang menutup penampil dan merender ulang grid.
+      this.onDeletePhoto(index);
+      return;
+    }
+    this.photos.splice(index, 1);
+    this.setPhotos(this.photos);
   }
 
   /** Rekaman echo yang sudah dikumpulkan pemain. */

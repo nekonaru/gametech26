@@ -78,6 +78,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v18: operasi skrip diketikan penuh sampai lint nol warning, kartu galeri bisa dipilih keyboard, cache service worker naik ke v3
 - Polish v19: dependensi naik (three 0.187, vite 8.4.2, vitest 5.1.2, lighthouse 13.8, typescript-eslint 8.75), alt teks foto ponsel
 - Polish v20: label dropdown Pengaturan dilokalisasi penuh, foto ponsel bisa diperbesar lewat penampil di tab Kamera
+- Polish v21: ringkasan progres bab selesai di Pilih Babak dan hapus foto dari penampil ponsel
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
