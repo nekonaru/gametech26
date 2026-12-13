@@ -16,7 +16,7 @@
  * Scope mengikuti lokasi sw.js (root deployment, mis. /gametech26/ di
  * GitHub Pages) sehingga berlaku sama di build lokal dan Pages.
  */
-const CACHE = 'asap-cache-v2';
+const CACHE = 'asap-cache-v3';
 const PREFIX = 'asap-';
 
 // Inti offline: dokumen + locale dasar + data kecil dimuat saat install
