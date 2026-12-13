@@ -218,6 +218,35 @@ export class PuzzleScreen implements UIElement {
         this.renderCipherPuzzle(content, config);
         break;
     }
+    this.enhanceDragTargets(content);
+  }
+
+  /**
+   * Puzzle seret sudah punya jalur klik sentuh; buat elemennya bisa difokuskan
+   * keyboard dan diaktifkan Enter/Spasi lewat klik yang sama, supaya jalur
+   * mouse tidak menjadi satu-satunya cara bermain.
+   */
+  private enhanceDragTargets(container: HTMLElement): void {
+    const targets = container.querySelectorAll<HTMLElement>(
+      '.jigsaw-piece, .jigsaw-slot, .event-card, .day-dropzone, .evidence-clue, .evidence-slot'
+    );
+    targets.forEach(el => {
+      if (el.getAttribute('tabindex') === null) el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      if (el.classList.contains('day-dropzone')) {
+        const label = el.closest('.calendar-day')?.querySelector('.day-number')?.textContent?.trim();
+        if (label) el.setAttribute('aria-label', label);
+      } else if (el.classList.contains('evidence-slot')) {
+        const label = el.closest('.evidence-category')?.querySelector('h4')?.textContent?.trim();
+        if (label) el.setAttribute('aria-label', label);
+      }
+      el.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          el.click();
+        }
+      });
+    });
   }
 
   /** Pilih pola Morse yang cocok dengan petunjuk di naskah. */
