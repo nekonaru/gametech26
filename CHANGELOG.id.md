@@ -1,3 +1,13 @@
+## v17.0.0
+
+Ending cabang kini lengkap: b25alt, b26alt, dan b29alt mengakhiri kisahnya sendiri, menjadikan galeri berisi 27 ending.
+
+## Fitur baru
+
+- **Ending 25 Memutar dari Kedai.** Memutar menjauhi kedai pada b25alt mengakhiri kisah Raka tanpa pintu cermin.
+- **Ending 26 Jalan Memutar.** Tinggal di jalan hutan pada b26alt mengakhiri kisah Dimas di dalam hutan kecil.
+- **Ending 27 Menunggu di Tepi.** Menunggu di tepi hutan pada b29alt mengakhiri kisah Raka sebelum tengah hari. Setiap bab cabang kini punya ending sendiri.
+
 ## v16.0.0
 
 Ending cabang tambahan dan Pilih Babak yang lebih bersahabat: dua ending dari b24alt dan b28alt, penanda sedang dimainkan, dan dukungan keyboard.

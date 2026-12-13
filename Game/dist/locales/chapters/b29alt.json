@@ -9,7 +9,9 @@
       },
       "jalan": {
         "1": "Jalan desa terlihat lagi dari tepi hutan.",
-        "2": "Aku kembali sebelum tengah hari, dengan parit di belakang dan fajar di depan."
+        "2": "Aku kembali sebelum tengah hari, dengan parit di belakang dan fajar di depan.",
+        "cA": "Tetap menunggu di tepi hutan",
+        "cB": "Kembali sebelum tengah hari"
       }
     }
   },
@@ -23,7 +25,9 @@
       },
       "jalan": {
         "1": "The village road is visible again from the forest edge.",
-        "2": "I return before noon, with the ditch behind me and dawn ahead."
+        "2": "I return before noon, with the ditch behind me and dawn ahead.",
+        "cA": "Keep waiting at the forest edge",
+        "cB": "Return before noon"
       }
     }
   }

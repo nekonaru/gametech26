@@ -9,7 +9,9 @@
       },
       "jalan": {
         "1": "Jalan desa berbelok ke ladang. Kedai sudah tidak terlihat lagi dari sini.",
-        "2": "Aku sampai di ujung jalan tanpa bayangan yang mengikuti."
+        "2": "Aku sampai di ujung jalan tanpa bayangan yang mengikuti.",
+        "cA": "Terus memutar menjauhi kedai",
+        "cB": "Balik ke alur pagi"
       }
     }
   },
@@ -23,7 +25,9 @@
       },
       "jalan": {
         "1": "The village road bends toward the fields. The shop is no longer visible from here.",
-        "2": "I reach the end of the road with no shadow following."
+        "2": "I reach the end of the road with no shadow following.",
+        "cA": "Keep circling away from the shop",
+        "cB": "Return to the morning flow"
       }
     }
   }

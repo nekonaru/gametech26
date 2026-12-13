@@ -1,3 +1,13 @@
+## v17.0.0
+
+The branch endings are complete: b25alt, b26alt, and b29alt now end their own stories, bringing the gallery to 27 endings.
+
+## New features
+
+- **Ending 25 Memutar dari Kedai.** Circling away from the shop in b25alt ends Raka story without the mirror door.
+- **Ending 26 Jalan Memutar.** Staying on the forest path in b26alt ends Dimas story inside the small forest.
+- **Ending 27 Menunggu di Tepi.** Waiting at the forest edge in b29alt ends Raka story before noon. Every branch chapter now has its own ending.
+
 ## v16.0.0
 
 More branch endings and a friendlier chapter select: two endings from b24alt and b28alt, a currently playing marker, and keyboard support.

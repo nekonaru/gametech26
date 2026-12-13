@@ -9,7 +9,9 @@
       },
       "keluar": {
         "1": "Cahaya pagi muncul di antara pepohonan. Jalan desa terlihat lagi.",
-        "2": "Aku keluar dari hutan dengan tanah di sepatu dan tidak ada jawaban."
+        "2": "Aku keluar dari hutan dengan tanah di sepatu dan tidak ada jawaban.",
+        "cA": "Tinggal berjalan memutar di hutan",
+        "cB": "Keluar ke jalan desa"
       }
     }
   },
@@ -23,7 +25,9 @@
       },
       "keluar": {
         "1": "Morning light appears between the trees. The village road is visible again.",
-        "2": "I leave the forest with mud on my shoes and no answers."
+        "2": "I leave the forest with mud on my shoes and no answers.",
+        "cA": "Stay walking in circles in the forest",
+        "cB": "Leave to the village road"
       }
     }
   }

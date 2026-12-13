@@ -341,6 +341,39 @@ export class EndingManager {
       cukongInvestigated: false,
       epilog: 'Ladang Joy tetap basah oleh embun. Lagu dari balai terdengar semakin jauh.'
     });
+
+    this.endings.set('ending_25', {
+      id: 'ending_25',
+      name: t('ending.ending25'),
+      description: 'Raka terus memutar lewat jalan desa dan tidak pernah melewati pintu cermin kedai.',
+      dimasFate: 'Menunggu Raka yang tidak pernah sampai di jalan desa',
+      rudiFate: 'Tidak pernah melihatnya memutar dari kedai',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Jalan desa tetap kosong. Pantulan di kaca kedai tidak lagi terlambat setengah detik.'
+    });
+
+    this.endings.set('ending_26', {
+      id: 'ending_26',
+      name: t('ending.ending26'),
+      description: 'Dimas tinggal di jalan hutan kecil dan tidak pernah keluar ke jalan desa.',
+      dimasFate: 'Berjalan memutar sampai jejaknya sendiri hilang',
+      rudiFate: 'Tidak pernah mengikutinya masuk ke hutan kecil',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Pepohonan hutan kecil menutup kembali jalan itu. Ketukan pos tidak lagi terdengar dari belakang.'
+    });
+
+    this.endings.set('ending_27', {
+      id: 'ending_27',
+      name: t('ending.ending27'),
+      description: 'Raka tetap menunggu di tepi hutan dan tidak pernah kembali ke lorong atau jalan desa.',
+      dimasFate: 'Mencarinya di tepi hutan sampai sore',
+      rudiFate: 'Tidak pernah menemuinya menunggu di tepi',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Tepi hutan menunggu lebih lama dari siapa pun. Langkah yang berhenti di sana tidak pernah datang lagi.'
+    });
   }
 
   evaluateEnding(): EndingResult | null {
