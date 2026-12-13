@@ -216,7 +216,7 @@ export class SettingsScreen implements UIElement {
     groups[9].querySelector('.setting-control')!.appendChild(brightSlider);
 
     const fpsSelect = createSelect(
-      [{value: '30', text: '30'}, {value: '60', text: '60'}, {value: '0', text: 'Unlimited'}],
+      [{value: '30', text: '30'}, {value: '60', text: '60'}, {value: '0', text: t('settings.unlimited')}],
       gfx.maxFps.toString(),
       (v) => settingsManager.updateGraphics({ maxFps: parseInt(v) as 30 | 60 | 0 })
     );
@@ -352,7 +352,7 @@ export class SettingsScreen implements UIElement {
     groups[4].querySelector('.setting-control')!.appendChild(joySizeSlider);
 
     const joyPosSelect = createSelect(
-      [{value: 'left', text: 'Left'}, {value: 'right', text: 'Right'}],
+      [{value: 'left', text: t('controls.left')}, {value: 'right', text: t('controls.right')}],
       controls.joystickPosition,
       (v) => settingsManager.update('controls', { joystickPosition: v as 'left' | 'right' })
     );
@@ -517,7 +517,7 @@ export class SettingsScreen implements UIElement {
     groups[4].querySelector('.setting-control')!.appendChild(colorCheck);
 
     const hintSelect = createSelect(
-      [{value: 'none', text: 'None'}, {value: 'low', text: 'Low'}, {value: 'medium', text: 'Medium'}, {value: 'high', text: 'High'}],
+      [{value: 'none', text: t('settings.none')}, {value: 'low', text: t('settings.low')}, {value: 'medium', text: t('settings.medium')}, {value: 'high', text: t('settings.high')}],
       acc.puzzleHintLevel,
       (v) => settingsManager.update('accessibility', { puzzleHintLevel: v as 'none' | 'low' | 'medium' | 'high' })
     );
@@ -534,7 +534,7 @@ export class SettingsScreen implements UIElement {
 
     const cvSelect = createSelect(
       [
-        { value: 'normal', text: 'Normal' },
+        { value: 'normal', text: t('settings.normal') },
         { value: 'deuteranopia', text: 'Deuteranopia' },
         { value: 'protanopia', text: 'Protanopia' },
         { value: 'tritanopia', text: 'Tritanopia' }

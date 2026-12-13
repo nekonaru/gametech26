@@ -28,6 +28,7 @@ export class PhoneScreen implements UIElement {
   private messages: PhoneMessage[] = [];
   private calls: PhoneCall[] = [];
   private echoes: Array<{ title: string; body: string }> = [];
+  private photos: string[] = [];
   private flashlightOn = false;
   private battery = 1;
   private signal = 1;
@@ -117,6 +118,10 @@ export class PhoneScreen implements UIElement {
           <div id="tab-camera" class="tab-panel hidden">
             <button id="phone-capture" class="ui-btn" data-i18n="phone.capture"></button>
             <div id="photo-grid" class="photo-grid"></div>
+            <div id="photo-viewer" class="photo-viewer hidden">
+              <img id="photo-viewer-img" alt="" />
+              <button id="photo-viewer-close" class="ui-btn small" data-i18n="ui.close"></button>
+            </div>
           </div>
         </div>
       </div>
@@ -216,6 +221,8 @@ export class PhoneScreen implements UIElement {
       eventBus.emit('phone:capture', {});
     }, { signal });
 
+    this.element.querySelector('#photo-viewer-close')?.addEventListener('click', () => this.closePhotoViewer(), { signal });
+
     // Sinkron dari manajer: senter bisa ditolak (barangnya belum ada di
     // inventaris) atau baterai berkurang selama layar ponsel terbuka -
     // tombol senter tidak boleh tertinggal dalam keadaan salah.
@@ -269,11 +276,32 @@ export class PhoneScreen implements UIElement {
 
   /** Foto tersimpan dari gameState. Dipanggil main tiap ponsel dibuka. */
   setPhotos(photos: string[]): void {
+    this.photos = [...photos];
+    this.closePhotoViewer();
     const grid = this.element.querySelector<HTMLElement>('#photo-grid');
     if (!grid) return;
     grid.innerHTML = photos.length
-      ? photos.map((src, i) => `<img class="photo-thumb" src="${src}" alt="${t('phone.photo')} ${i + 1}" />`).join('')
+      ? photos.map((src, i) => `<button type="button" class="photo-thumb-btn" data-photo-index="${i}" aria-label="${t('ui.photo')} ${i + 1}"><img class="photo-thumb" src="${src}" alt="" /></button>`).join('')
       : `<p class="echo-empty">${escapeHtml(t('phone.cameraEmpty'))}</p>`;
+    grid.querySelectorAll<HTMLButtonElement>('.photo-thumb-btn').forEach(btn => {
+      btn.addEventListener('click', () => this.openPhotoViewer(Number(btn.dataset.photoIndex)));
+    });
+  }
+
+  private openPhotoViewer(index: number): void {
+    const src = this.photos[index];
+    if (!src) return;
+    const viewer = this.element.querySelector<HTMLElement>('#photo-viewer');
+    const img = this.element.querySelector<HTMLImageElement>('#photo-viewer-img');
+    if (!viewer || !img) return;
+    img.src = src;
+    img.alt = `${t('ui.photo')} ${index + 1}`;
+    viewer.classList.remove('hidden');
+    this.element.querySelector<HTMLElement>('#photo-viewer-close')?.focus();
+  }
+
+  private closePhotoViewer(): void {
+    this.element.querySelector<HTMLElement>('#photo-viewer')?.classList.add('hidden');
   }
 
   /** Rekaman echo yang sudah dikumpulkan pemain. */

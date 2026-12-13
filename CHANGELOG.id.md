@@ -1,3 +1,16 @@
+## v20.0.0
+
+Poles lokalisasi dan ponsel: dropdown Pengaturan kini berbahasa Indonesia penuh, dan foto tersimpan bisa dilihat besar.
+
+## Fitur baru
+
+- **Penampil foto.** Thumbnail foto di tab Kamera ponsel kini berupa tombol yang membuka tampilan besar dengan aksi tutup.
+
+## Peningkatan
+
+- **Label Pengaturan dilokalisasi.** Opsi FPS, sisi joystick, tingkat petunjuk, dan penglihatan warna kini memakai string locale di kedua bahasa, bukan Inggris hardcoded.
+- **Tombol foto.** Thumbnail membawa label bernomor dan cincin fokus terlihat.
+
 ## v19.0.0
 
 Pembaruan perawatan dependensi: renderer, perkakas build, test runner, dan linter naik ke versi terkini dalam satu kali jalan.
