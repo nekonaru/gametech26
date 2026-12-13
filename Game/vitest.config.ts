@@ -13,6 +13,8 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text'],
       include: [
+        'src/game/state.ts',
+        'src/game/endings.ts',
         'src/game/stealth.ts',
         'src/game/crafting.ts',
         'src/game/schedule.ts',
@@ -22,8 +24,8 @@ export default defineConfig({
         'src/core/achievements.ts'
       ],
       thresholds: {
-        lines: 83,
-        functions: 87
+        lines: 86,
+        functions: 90
       }
     }
   }

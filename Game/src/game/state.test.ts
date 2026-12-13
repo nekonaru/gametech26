@@ -61,6 +61,33 @@ describe('GameStateManager', () => {
     expect(m.get('pov')).toBe('raka');
   });
 
+  it('getState dan set memperbarui kunci dan memberitahu subscriber', () => {
+    const seen = vi.fn();
+    const unsub = m.subscribe(seen);
+    m.set('hari', 3);
+    expect(m.getState().hari).toBe(3);
+    expect(m.get('hari')).toBe(3);
+    expect(seen).toHaveBeenCalledTimes(1);
+    unsub();
+  });
+
+  it('echo: setEcho dan getEcho, default false', () => {
+    expect(m.getEcho('echo_belum_ada')).toBe(false);
+    m.setEcho('echo_pagi', true);
+    expect(m.getEcho('echo_pagi')).toBe(true);
+    m.setEcho('echo_pagi', false);
+    expect(m.getEcho('echo_pagi')).toBe(false);
+  });
+
+  it('addPlaytime menumpuk detik dan history dibatasi 50 entri', () => {
+    m.addPlaytime(30);
+    m.addPlaytime(15);
+    expect(m.get('playtime')).toBe(45);
+    for (let i = 0; i < 55; i++) m.addFlag(`flag_${i}`);
+    const history = (m as unknown as { history: unknown[] }).history;
+    expect(history.length).toBeLessThanOrEqual(50);
+  });
+
   it('undo mengembalikan snapshot sebelum perubahan terakhir', () => {
     m.addClue('a');
     m.addClue('b');

@@ -1,3 +1,13 @@
+## v24.0.0
+
+Pendalaman coverage: state dan loader endings bergabung ke modul yang dijaga gerbang, dengan tes yang ditulis untuk menopangnya.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar.** state.ts dan endings.ts kini dihitung ke gerbang coverage, dan ambang naik ke 86 persen baris dan 90 persen fungsi. Coverage terukur 88,54 persen baris dan 91,93 persen fungsi.
+- **Unit test bertambah.** Enam tes baru mencakup get/set state, echo, playtime dan batas history, plus pemuatan fetch endings, fallback HTTP, pemicu event, dan reset. Total 79 tes.
+- **Loader endings teruji.** Jalur sukses fetch, fallback non-OK ke ending built-in, dan pemilihan field data mentah kini benar-benar dijalankan, bukan diasumsikan.
+
 ## v23.0.0
 
 Bermain puzzle seret lewat keyboard: kepingan jigsaw, kartu kalender, dan petunjuk evidence kini bisa difokuskan dan ditempatkan tanpa mouse.
