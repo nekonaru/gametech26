@@ -1,3 +1,12 @@
+## v28.0.0
+
+Direktur bayang kejaran bergabung ke gerbang coverage dengan cakupan penuh terukur, dan ambang baris naik lagi.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** chase.ts kini dihitung ke gerbang dengan 100 persen baris dan fungsi terukur, dan ambang baris naik ke 91 persen sementara fungsi tetap 94 persen pada ruang lingkup yang lebih luas. Coverage terukur 92,24 persen baris dan 95,15 persen fungsi.
+- **Alur kejaran teruji.** Delapan tes baru mencakup pemblokiran mode naratif dan horor lembut, penjepitan kecepatan, penggantian saat mulai ulang, gerak tanpa melewati pemain, satu kejut kontak dengan cooldown dan kembali ke asal, idempotensi stop, dan dispose. Total 114 tes.
+
 ## v27.0.0
 
 Manajer ponsel bergabung ke gerbang coverage dengan cakupan baris penuh, dan gerbang naik lagi.

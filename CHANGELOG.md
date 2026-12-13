@@ -1,3 +1,12 @@
+## v28.0.0
+
+The shadow chase director joins the coverage gate at full measured coverage, and the line threshold rises again.
+
+## Improvements
+
+- **Coverage scope widened again.** chase.ts now counts toward the gate at 100 percent lines and functions measured, and the line threshold rises to 91 percent while functions stay at 94 percent over the wider scope. Measured coverage is 92.24 percent lines and 95.15 percent functions.
+- **Chase flow tested.** Eight new tests cover narrative and soft horror blocking, speed clamping, replacement on restart, movement without overshoot, the single contact jumpscare with cooldown and return to origin, stop idempotence, and dispose. 114 tests total.
+
 ## v27.0.0
 
 The phone manager joins the coverage gate at full line coverage, and the gate rises again.
