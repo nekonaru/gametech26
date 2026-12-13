@@ -75,6 +75,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v15: ending 21 Gang Belakang Kedai dan ending 22 Fajar di Tepi Hutan dari bab cabang, zoom pengguna diizinkan di viewport
 - Polish v16: ending 23 Radio di Gubuk Belakang dan ending 24 Di Ladang Joy, penanda Sedang dimainkan dan navigasi keyboard di Pilih Babak
 - Polish v17: ending 25 Memutar dari Kedai, ending 26 Jalan Memutar, dan ending 27 Menunggu di Tepi melengkapi ending semua bab cabang
+- Polish v18: operasi skrip diketikan penuh sampai lint nol warning, kartu galeri bisa dipilih keyboard, cache service worker naik ke v3
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru

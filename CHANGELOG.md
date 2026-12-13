@@ -1,3 +1,16 @@
+## v18.0.0
+
+A zero-warning cleanup: script operations are fully typed, gallery cards join the keyboard chapter select, and the offline cache moves to version 3.
+
+## New features
+
+- **Keyboard gallery.** Unlocked ending cards are focusable and open with Enter or Space, with a visible focus ring. Locked cards stay unfocusable.
+
+## Improvements
+
+- **Lint zero warnings.** ScriptOperation now declares the fields every op uses, so the last explicit any in the codebase is gone. Eslint reports no errors and no warnings.
+- **Offline cache v3.** The service worker cache name moves to asap-cache-v3 so stale on-demand chapter and audio entries are purged on the next activation.
+
 ## v17.0.0
 
 The branch endings are complete: b25alt, b26alt, and b29alt now end their own stories, bringing the gallery to 27 endings.
