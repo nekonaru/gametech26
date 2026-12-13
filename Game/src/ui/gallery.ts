@@ -256,6 +256,7 @@ export class ChapterSelectScreen implements UIElement {
           <h2 data-i18n="ending.chapterSelect"></h2>
           <button id="chapter-back" class="ui-btn back-btn" data-i18n="ui.back"></button>
         </header>
+        <div class="chapter-progress" id="chapter-progress"></div>
         <div class="chapter-list" id="chapter-list"></div>
       </div>
     `;
@@ -305,6 +306,12 @@ export class ChapterSelectScreen implements UIElement {
   private renderChapters(): void {
     const list = this.element.querySelector('#chapter-list') as HTMLElement;
     if (!list) return;
+
+    const progress = this.element.querySelector<HTMLElement>('#chapter-progress');
+    if (progress) {
+      const done = this.chapters.filter(c => c.completed).length;
+      progress.textContent = `${done} / ${this.chapters.length} ${t('ending.chaptersDone')}`;
+    }
 
     const lockIcon = '<svg class="chapter-lock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
     list.innerHTML = this.chapters.map(chapter => `

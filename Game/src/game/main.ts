@@ -305,7 +305,16 @@ export class Game {
       (connections) => this.submitEvidenceBoard(connections)
     );
 
-    this.phoneScreen = new PhoneScreen(() => this.hidePhone());
+    this.phoneScreen = new PhoneScreen(
+      () => this.hidePhone(),
+      (index) => {
+        const photos = [...gameState.get('photos')];
+        if (index < 0 || index >= photos.length) return;
+        photos.splice(index, 1);
+        gameState.set('photos', photos);
+        this.phoneScreen?.setPhotos(photos);
+      }
+    );
     this.dialogScreen = new DialogScreen(() => this.hideDialog());
     this.galleryScreen = new GalleryScreen(() => this.hideGallery());
     this.creditsScreen = new CreditsScreen(() => this.returnFromOverlay());

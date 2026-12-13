@@ -165,6 +165,7 @@ body > .hud {
 .photo-thumb-btn:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 2px; }
 .photo-viewer { margin-top: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
 .photo-viewer img { width: 100%; border: 1px solid var(--clr-border); display: block; }
+.photo-viewer-actions { display: flex; gap: var(--space-2); }
 
 .qte-screen {
   position: fixed;
@@ -530,6 +531,7 @@ input[type="checkbox"].ui-checkbox {
 .chapter-item.locked .chapter-status { color: var(--clr-fg2); }
 .chapter-locked-label { color: var(--clr-fg2); }
 .chapter-current-label { color: var(--clr-accent); }
+.chapter-progress { padding: 12px 16px 0; font-size: 13px; color: var(--clr-fg2); }
 .chapter-item.current { border-color: var(--clr-accent2); }
 .chapter-item:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 2px; }
 .chapter-info { display: flex; flex-direction: column; gap: 4px; }
