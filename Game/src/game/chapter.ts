@@ -202,7 +202,7 @@ export class ChapterManager {
     eventBus.emit('save:auto', {});
   }
 
-  getChapterSelectData(): Array<{ id: string; name: string; hari: number; jam: string; pov: string; completed: boolean; clues: number; unlocked: boolean }> {
+  getChapterSelectData(): Array<{ id: string; name: string; hari: number; jam: string; pov: string; completed: boolean; clues: number; unlocked: boolean; current: boolean }> {
     // Bab cabang tidak ditampilkan: tidak bisa dipilih langsung (hanya lewat
     // alur cerita), jadi menampilkannya hanya membuat daftar penuh entri mati.
     // `unlocked` mengikuti penjaga selectChapter persis: tersedia atau selesai.
@@ -214,7 +214,8 @@ export class ChapterManager {
       pov: c.pov,
       completed: c.completed,
       clues: c.cluesFound,
-      unlocked: c.available || c.completed
+      unlocked: c.available || c.completed,
+      current: c.id === gameState.get('currentChapter')
     }));
   }
 

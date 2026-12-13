@@ -24,11 +24,13 @@ beforeEach(() => {
 });
 
 describe('EndingManager.evaluateEnding', () => {
-  it('built-in endings termuat (22 ending)', async () => {
+  it('built-in endings termuat (24 ending)', async () => {
     const m = await freshManager();
-    expect(m.getAllEndings()).toHaveLength(22);
+    expect(m.getAllEndings()).toHaveLength(24);
     expect(m.getEnding('ending_21')?.name).toBeTruthy();
     expect(m.getEnding('ending_22')?.name).toBeTruthy();
+    expect(m.getEnding('ending_23')?.name).toBeTruthy();
+    expect(m.getEnding('ending_24')?.name).toBeTruthy();
   });
 
   it('menolak tawaran Rudi -> ending_1', async () => {

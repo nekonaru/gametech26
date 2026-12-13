@@ -15,6 +15,14 @@ describe('data pilih babak', () => {
     expect(data.find(c => c.id === 'b30')?.unlocked).toBe(false);
   });
 
+  it('bab yang sedang dimainkan ditandai current', () => {
+    const manager = new ChapterManager();
+    gameState.update({ currentChapter: 'b02' });
+    const data = manager.getChapterSelectData();
+    expect(data.find(c => c.id === 'b02')?.current).toBe(true);
+    expect(data.find(c => c.id === 'b01')?.current).toBe(false);
+  });
+
   it('bab selesai dianggap terbuka walau belum tersedia', () => {
     const manager = new ChapterManager();
     const b03 = manager.getChapters().find(c => c.id === 'b03');

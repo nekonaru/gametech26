@@ -25,8 +25,7 @@
       "once": true,
       "goalFor": ["dengar"],
       "onUse": [
-        { "op": "dialog", "node": "b24alt.keluar" },
-        { "op": "chapterEnd" }
+        { "op": "dialog", "node": "b24alt.keluar" }
       ]
     }
   ],
@@ -37,7 +36,10 @@
     ],
     "b24alt.keluar": [
       { "speaker": "Dimas", "text": "b24alt.keluar.1" },
-      { "speaker": "Dimas", "text": "b24alt.keluar.2" }
+      { "speaker": "Dimas", "text": "b24alt.keluar.2", "choices": [
+        { "text": "b24alt.keluar.cA", "onSelect": [{ "op": "ending", "id": "ending_23" }] },
+        { "text": "b24alt.keluar.cB", "onSelect": [{ "op": "chapterEnd" }] }
+      ] }
     ]
   }
 }

@@ -319,6 +319,28 @@ export class EndingManager {
       cukongInvestigated: false,
       epilog: 'Tepi hutan tetap terang saat semua orang sudah pulang. Langkah itu berhenti di sana.'
     });
+
+    this.endings.set('ending_23', {
+      id: 'ending_23',
+      name: t('ending.ending23'),
+      description: 'Dimas tinggal di gubuk belakang dan mendengarkan radio kedua sampai lagu pagi selesai.',
+      dimasFate: 'Tidak pernah kembali ke jalan setelah lagu itu habis',
+      rudiFate: 'Tidak pernah menemukannya di belakang balai',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Radio gubuk itu berhenti di tengah lagu. Kode yang sama tidak lagi berputar di kepala siapa pun.'
+    });
+
+    this.endings.set('ending_24', {
+      id: 'ending_24',
+      name: t('ending.ending24'),
+      description: 'Dimas tinggal di Ladang Joy mendengarkan lagu pagi dari radio balai dan tidak menyeberang ke hutan.',
+      dimasFate: 'Berdiri di ladang sampai panas naik',
+      rudiFate: 'Tidak pernah melihatnya di tepi hutan',
+      joyFound: false,
+      cukongInvestigated: false,
+      epilog: 'Ladang Joy tetap basah oleh embun. Lagu dari balai terdengar semakin jauh.'
+    });
   }
 
   evaluateEnding(): EndingResult | null {
