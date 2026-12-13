@@ -23,6 +23,7 @@ export default defineConfig({
         'src/game/audioKeys.ts',
         'src/core/i18n.ts',
         'src/core/save.ts',
+        'src/game/dialogue.ts',
         'src/game/stealth.ts',
         'src/game/crafting.ts',
         'src/game/schedule.ts',
@@ -32,7 +33,7 @@ export default defineConfig({
         'src/core/achievements.ts'
       ],
       thresholds: {
-        lines: 93,
+        lines: 94,
         functions: 95
       }
     }

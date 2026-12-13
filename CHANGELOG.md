@@ -1,3 +1,12 @@
+## v32.0.0
+
+The dialogue manager joins the coverage gate at full measured coverage, and the line threshold rises again.
+
+## Improvements
+
+- **Coverage scope widened again.** dialogue.ts now counts toward the gate at 100 percent lines and functions measured, and the line threshold rises to 94 percent while functions stay at 95 percent over the wider scope. Measured coverage is 94.70 percent lines and 96.24 percent functions.
+- **Dialogue flow tested.** Ten new tests cover typewriter progression and completion, continue-to-skip, showText history and promise resolution, choice emission and resolution, dialog end clearing, text speed settings, and empty text. 159 tests total.
+
 ## v31.0.0
 
 The save manager joins the coverage gate through a fake IndexedDB and the localStorage fallback, at unchanged thresholds over a wider scope.
