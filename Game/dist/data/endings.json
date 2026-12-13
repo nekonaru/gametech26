@@ -383,6 +383,54 @@
       "cukongInvestigated": false,
       "epilog_id": "Ladang Joy tetap basah oleh embun. Lagu dari balai terdengar semakin jauh.",
       "epilog_en": "Joy field stays wet with dew. The song from the hall sounds farther and farther away."
+    },
+    {
+      "id": "ending_25",
+      "name_id": "Memutar dari Kedai",
+      "name_en": "Circling Away from the Shop",
+      "description_id": "Raka terus memutar lewat jalan desa dan tidak pernah melewati pintu cermin kedai.",
+      "description_en": "Raka keeps circling through the village road and never passes through the shop mirror door.",
+      "requirements": { "chapter": "b25alt" },
+      "dimasFate_id": "Menunggu Raka yang tidak pernah sampai di jalan desa",
+      "dimasFate_en": "Waits for Raka who never arrives on the village road",
+      "rudiFate_id": "Tidak pernah melihatnya memutar dari kedai",
+      "rudiFate_en": "Never sees him circle away from the shop",
+      "joyFound": false,
+      "cukongInvestigated": false,
+      "epilog_id": "Jalan desa tetap kosong. Pantulan di kaca kedai tidak lagi terlambat setengah detik.",
+      "epilog_en": "The village road stays empty. The reflection in the shop glass is no longer half a second late."
+    },
+    {
+      "id": "ending_26",
+      "name_id": "Jalan Memutar",
+      "name_en": "The Long Way Round",
+      "description_id": "Dimas tinggal di jalan hutan kecil dan tidak pernah keluar ke jalan desa.",
+      "description_en": "Dimas stays on the small forest path and never comes out to the village road.",
+      "requirements": { "chapter": "b26alt" },
+      "dimasFate_id": "Berjalan memutar sampai jejaknya sendiri hilang",
+      "dimasFate_en": "Walks in circles until his own tracks disappear",
+      "rudiFate_id": "Tidak pernah mengikutinya masuk ke hutan kecil",
+      "rudiFate_en": "Never follows him into the small forest",
+      "joyFound": false,
+      "cukongInvestigated": false,
+      "epilog_id": "Pepohonan hutan kecil menutup kembali jalan itu. Ketukan pos tidak lagi terdengar dari belakang.",
+      "epilog_en": "The small forest trees close over that path again. The post knocking is no longer heard from behind."
+    },
+    {
+      "id": "ending_27",
+      "name_id": "Menunggu di Tepi",
+      "name_en": "Waiting at the Edge",
+      "description_id": "Raka tetap menunggu di tepi hutan dan tidak pernah kembali ke lorong atau jalan desa.",
+      "description_en": "Raka keeps waiting at the forest edge and never returns to the lane or the village road.",
+      "requirements": { "chapter": "b29alt" },
+      "dimasFate_id": "Mencarinya di tepi hutan sampai sore",
+      "dimasFate_en": "Searches for him at the forest edge until evening",
+      "rudiFate_id": "Tidak pernah menemuinya menunggu di tepi",
+      "rudiFate_en": "Never finds him waiting at the edge",
+      "joyFound": false,
+      "cukongInvestigated": false,
+      "epilog_id": "Tepi hutan menunggu lebih lama dari siapa pun. Langkah yang berhenti di sana tidak pernah datang lagi.",
+      "epilog_en": "The forest edge waits longer than anyone. The steps that stopped there never come again."
     }
   ]
 }
