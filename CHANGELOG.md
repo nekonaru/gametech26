@@ -1,3 +1,11 @@
+## v23.0.0
+
+Keyboard play for drag puzzles: jigsaw, calendar, and evidence pieces can now be focused and placed without a mouse.
+
+## New features
+
+- **Keyboard drag puzzles.** Puzzle pieces, cards, clues, slots, and drop zones are focusable buttons activated with Enter or Space, reusing the existing click-to-place flow. Calendar drop zones and evidence slots carry day and category labels.
+
 ## v22.0.0
 
 A localisation sweep: the last hardcoded English strings in the interface now follow the selected language.

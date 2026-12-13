@@ -1,3 +1,11 @@
+## v23.0.0
+
+Bermain puzzle seret lewat keyboard: kepingan jigsaw, kartu kalender, dan petunjuk evidence kini bisa difokuskan dan ditempatkan tanpa mouse.
+
+## Fitur baru
+
+- **Puzzle seret keyboard.** Kepingan, kartu, petunjuk, slot, dan zona jatuhnya bisa difokuskan sebagai tombol dan diaktifkan dengan Enter atau Spasi, memakai alur klik-untuk-tempatkan yang sudah ada. Zona tanggal dan slot evidence membawa label hari dan kategori.
+
 ## v22.0.0
 
 Penyapuan lokalisasi: string Inggris hardcoded terakhir di antarmuka kini mengikuti bahasa terpilih.
