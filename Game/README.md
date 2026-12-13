@@ -87,6 +87,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v27: ponsel masuk gerbang coverage dengan tes pesan, panggilan, senter, radio, dan jadwal, ambang naik ke 90 persen baris dan 94 persen fungsi
 - Polish v28: bayang kejaran masuk gerbang coverage dengan tes mode, gerak, kontak, dan dispose, ambang baris naik ke 91 persen
 - Polish v29: direktur tegangan masuk gerbang coverage dengan tes peluruhan, kondisi event, siklus napas, dan jumpscare, ambang naik ke 92 persen baris dan 95 persen fungsi
+- Polish v30: audioKeys dan i18n masuk gerbang coverage, ambang baris naik ke 93 persen
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
@@ -131,7 +132,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - `tools/validate-locales.mjs` memastikan setiap kunci `text`/`prompt`/`label` di naskah tersedia di bahasa Indonesia dan Inggris, serta kedua bahasa saling simetris, tidak ada kunci mentah yang tampil di layar
 - `tools/audit-objective-guards.mjs` melaporkan operasi `objective` tanpa syarat `if` pada jalur yang bisa diulang pemain; ScriptRunner menolak id yang sudah digantikan supaya objektif maju terus
 - `tools/auto-play.js` adalah harness smoke-test tanpa pointer: memajukan simulasi sendiri, membuka dialog/puzzle, dan kini mengingat pemakaian interaktif per cakupan bab+objektif. Salin ke `dist/tools/` kalau diuji terhadap build
-- `npm test` menjalankan 129 unit test Vitest (state, settings, events, endings, audio keys, jadwal, crafting, stealth, echo, achievements, chapter, journal, phone, chase, tension); `npm run test:coverage` melaporkan coverage modul inti dengan ambang baris 92 persen
+- `npm test` menjalankan 138 unit test Vitest (state, settings, events, endings, audio keys, jadwal, crafting, stealth, echo, achievements, chapter, journal, phone, chase, tension, i18n); `npm run test:coverage` melaporkan coverage modul inti dengan ambang baris 93 persen
 - `tools/visual-regression.mjs` memfoto 12 view kanvas dan membandingkannya dengan baseline JPEG memakai pixelmatch; `UPDATE_BASELINE=1` menulis ulang baseline bila perubahan visual disengaja, `VISUAL_ONLY=<berkas>` membatasi pada satu view
 - `npm run lighthouse` menguji skor kategori + bobot byte terhadap budget (`LH_RUNS=3` di CI)
 - `tools/screenshot-sink.cjs` menerima screenshot in-page (POST base64 ke port 8099) untuk dokumentasi visual
