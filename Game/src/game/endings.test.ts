@@ -1,6 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { EndingManager } from './endings.js';
 import { gameState } from './state.js';
+import { eventBus } from '../core/events.js';
 
 /**
  * Uji decision tree penentuan ending.
@@ -134,6 +135,53 @@ describe('EndingManager.evaluateEnding', () => {
     m.evaluateEnding();
     expect(gameState.hasEnding('ending_1')).toBe(true);
     expect(m.getUnlockedEndings().map(e => e.id)).toContain('ending_1');
+  });
+
+  it('loadFromData memakai data fetch bila berhasil', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+      ok: true,
+      json: async () => ({
+        endings: [{
+          id: 'ending_99',
+          name_id: 'Uji ID',
+          name_en: 'Test EN',
+          description_id: 'Deskripsi ID',
+          description_en: 'Description EN',
+          dimasFate_id: 'Nasib Dimas',
+          rudiFate_en: 'Rudi Fate',
+          joyFound: true,
+          cukongInvestigated: true,
+          epilog_id: 'Epilog ID'
+        }]
+      })
+    })));
+    const m = new EndingManager();
+    await m.loadFromData();
+    const ending = m.getEnding('ending_99');
+    expect(ending?.name).toBe('Uji ID');
+    expect(ending?.dimasFate).toBe('Nasib Dimas');
+    expect(ending?.joyFound).toBe(true);
+    expect(m.getAllEndings()).toHaveLength(1);
+    vi.unstubAllGlobals();
+  });
+
+  it('loadFromData jatuh ke built-in bila fetch HTTP gagal', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 500 })));
+    const m = new EndingManager();
+    await m.loadFromData();
+    expect(m.getAllEndings()).toHaveLength(27);
+    vi.unstubAllGlobals();
+  });
+
+  it('trigger lewat event mencatat ending dan reset membersihkannya', async () => {
+    const m = await freshManager();
+    eventBus.emit('ending:trigger', 'ending_3');
+    expect(m.getCurrentEnding()?.id).toBe('ending_3');
+    expect(gameState.hasEnding('ending_3')).toBe(true);
+    m.reset();
+    expect(m.getCurrentEnding()).toBeNull();
+    m.deserialize(null);
+    expect(m.getCurrentEnding()).toBeNull();
   });
 
   it('serialize/deserialize mempertahankan ending terkini', async () => {
