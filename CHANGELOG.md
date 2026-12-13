@@ -1,3 +1,13 @@
+## v24.0.0
+
+A coverage deepening: state and the endings loader join the gated modules, with tests written to carry them.
+
+## Improvements
+
+- **Coverage scope widened.** state.ts and endings.ts now count toward the coverage gate, and thresholds rise to 86 percent lines and 90 percent functions. Measured coverage is 88.54 percent lines and 91.93 percent functions.
+- **More unit tests.** Six new tests cover state get/set, echo, playtime and history limits, plus endings fetch loading, HTTP fallback, event triggering, and reset. 79 tests total.
+- **Endings loader tested.** The fetch success path, the non-OK fallback to built-in endings, and raw data field picking are now exercised instead of assumed.
+
 ## v23.0.0
 
 Keyboard play for drag puzzles: jigsaw, calendar, and evidence pieces can now be focused and placed without a mouse.

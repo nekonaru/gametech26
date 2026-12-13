@@ -81,6 +81,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v21: ringkasan progres bab selesai di Pilih Babak dan hapus foto dari penampil ponsel
 - Polish v22: sisa string hardcoded dilokalisasi (tab Data Pengaturan, prompt rebind tombol, tombol puzzle Bergerak/Beraksi)
 - Polish v23: puzzle seret (jigsaw, kalender, evidence) bisa dimainkan penuh lewat keyboard
+- Polish v24: tes state dan loader ending ditambah, state dan endings masuk gerbang coverage, ambang naik ke 86 persen baris dan 90 persen fungsi
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
