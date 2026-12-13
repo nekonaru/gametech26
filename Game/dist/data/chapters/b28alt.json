@@ -49,9 +49,6 @@
         {
           "op": "dialog",
           "node": "b28alt.seberang"
-        },
-        {
-          "op": "chapterEnd"
         }
       ]
     }
@@ -74,7 +71,26 @@
       },
       {
         "speaker": "Dimas",
-        "text": "b28alt.seberang.2"
+        "text": "b28alt.seberang.2",
+        "choices": [
+          {
+            "text": "b28alt.seberang.cA",
+            "onSelect": [
+              {
+                "op": "ending",
+                "id": "ending_24"
+              }
+            ]
+          },
+          {
+            "text": "b28alt.seberang.cB",
+            "onSelect": [
+              {
+                "op": "chapterEnd"
+              }
+            ]
+          }
+        ]
       }
     ]
   }
