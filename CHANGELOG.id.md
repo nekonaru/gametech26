@@ -1,3 +1,12 @@
+## v26.0.0
+
+Manajer jurnal bergabung ke gerbang coverage dengan cakupan baris penuh, dan gerbang naik lagi.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** journal.ts kini dihitung ke gerbang dengan 100 persen baris terukur, dan ambang naik ke 89 persen baris dan 93 persen fungsi. Coverage terukur 90,61 persen baris dan 94,24 persen fungsi.
+- **Alur jurnal teruji.** Sepuluh tes baru mencakup definisi clue bawaan, event clue ditemukan dan duplikatnya, catatan, pembukaan jurnal dan papan petunjuk, pemuatan definisi fetch dalam dua bentuk payload dengan fallback HTTP dan jaringan, rebuild locale, dan round-trip serialisasi. Total 97 tes.
+
 ## v25.0.0
 
 Manajer chapter bergabung ke gerbang coverage dengan cakupan baris penuh, dan gerbang naik lagi.

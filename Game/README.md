@@ -83,6 +83,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v23: puzzle seret (jigsaw, kalender, evidence) bisa dimainkan penuh lewat keyboard
 - Polish v24: tes state dan loader ending ditambah, state dan endings masuk gerbang coverage, ambang naik ke 86 persen baris dan 90 persen fungsi
 - Polish v25: manajer chapter masuk gerbang coverage dengan tes alur lengkap, ambang naik ke 88 persen baris dan 92 persen fungsi
+- Polish v26: jurnal masuk gerbang coverage dengan tes definisi, clue, catatan, dan loader, ambang naik ke 89 persen baris dan 93 persen fungsi
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
