@@ -525,6 +525,9 @@ input[type="checkbox"].ui-checkbox {
 .chapter-status .chapter-lock-icon { display: block; }
 .chapter-item.locked .chapter-status { color: var(--clr-fg2); }
 .chapter-locked-label { color: var(--clr-fg2); }
+.chapter-current-label { color: var(--clr-accent); }
+.chapter-item.current { border-color: var(--clr-accent2); }
+.chapter-item:focus-visible { outline: 2px solid var(--clr-accent); outline-offset: 2px; }
 .chapter-info { display: flex; flex-direction: column; gap: 4px; }
 
 /* ========== HUD ========== */

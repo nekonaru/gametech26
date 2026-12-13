@@ -9,7 +9,9 @@
       },
       "keluar": {
         "1": "Radio gubuk berhenti di tengah lagu. Pagi di belakang balai terasa lebih sunyi.",
-        "2": "Aku kembali ke jalan dengan kode itu masih melekat di ingatan."
+        "2": "Aku kembali ke jalan dengan kode itu masih melekat di ingatan.",
+        "cA": "Tinggal mendengarkan radio gubuk",
+        "cB": "Kembali ke jalan"
       }
     }
   },
@@ -23,7 +25,9 @@
       },
       "keluar": {
         "1": "The hut radio stops mid song. The morning behind the hall feels quieter.",
-        "2": "I return to the road with that code still stuck in my memory."
+        "2": "I return to the road with that code still stuck in my memory.",
+        "cA": "Stay and listen to the hut radio",
+        "cB": "Return to the road"
       }
     }
   }

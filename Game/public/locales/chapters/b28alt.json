@@ -9,7 +9,9 @@
       },
       "seberang": {
         "1": "Tepi hutan terlihat di seberang ladang. Tidak ada jejak kaki baru di tanah basah.",
-        "2": "Aku sampai di tepi hutan sambil mendengarkan lagu pagi dari radio balai."
+        "2": "Aku sampai di tepi hutan sambil mendengarkan lagu pagi dari radio balai.",
+        "cA": "Tinggal di ladang sampai siang",
+        "cB": "Lanjut ke tepi hutan"
       }
     }
   },
@@ -23,7 +25,9 @@
       },
       "seberang": {
         "1": "The forest edge is visible across the field. No new footprints in the wet soil.",
-        "2": "I reach the forest edge while listening to the morning song from the hall radio."
+        "2": "I reach the forest edge while listening to the morning song from the hall radio.",
+        "cA": "Stay in the field until noon",
+        "cB": "Continue to the forest edge"
       }
     }
   }

@@ -1,3 +1,18 @@
+## v16.0.0
+
+More branch endings and a friendlier chapter select: two endings from b24alt and b28alt, a currently playing marker, and keyboard support.
+
+## New features
+
+- **Ending 23 Radio di Gubuk Belakang.** Staying with the hut radio in b24alt ends Dimas story mid song.
+- **Ending 24 Di Ladang Joy.** Staying in the field in b28alt ends Dimas story under the hall song. The gallery now lists 24 endings.
+- **Currently playing marker.** Pilih Babak labels the chapter in progress and highlights its row.
+- **Keyboard chapter select.** Open chapters are focusable and respond to Enter and Space, with a visible focus ring. Locked chapters stay unfocusable with their padlock.
+
+## Improvements
+
+- **Chapter tests.** Three unit tests now cover chapter select availability, completion, and the current marker, 73 tests total.
+
 ## v15.0.1
 
 A chapter select fix: locked chapters now show a padlock instead of looking clickable.

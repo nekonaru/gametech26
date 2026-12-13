@@ -351,6 +351,38 @@
       "cukongInvestigated": false,
       "epilog_id": "Tepi hutan tetap terang saat semua orang sudah pulang. Langkah itu berhenti di sana.",
       "epilog_en": "The forest edge stays bright while everyone else has gone home. The steps stop there."
+    },
+    {
+      "id": "ending_23",
+      "name_id": "Radio di Gubuk Belakang",
+      "name_en": "Radio in the Back Hut",
+      "description_id": "Dimas tinggal di gubuk belakang dan mendengarkan radio kedua sampai lagu pagi selesai.",
+      "description_en": "Dimas stays in the back hut listening to the second radio until the morning song ends.",
+      "requirements": { "chapter": "b24alt" },
+      "dimasFate_id": "Tidak pernah kembali ke jalan setelah lagu itu habis",
+      "dimasFate_en": "Never returns to the road after that song ends",
+      "rudiFate_id": "Tidak pernah menemukannya di belakang balai",
+      "rudiFate_en": "Never finds him behind the hall",
+      "joyFound": false,
+      "cukongInvestigated": false,
+      "epilog_id": "Radio gubuk itu berhenti di tengah lagu. Kode yang sama tidak lagi berputar di kepala siapa pun.",
+      "epilog_en": "The hut radio stops mid song. The same code no longer turns in anyone head."
+    },
+    {
+      "id": "ending_24",
+      "name_id": "Di Ladang Joy",
+      "name_en": "At Joy Field",
+      "description_id": "Dimas tinggal di Ladang Joy mendengarkan lagu pagi dari radio balai dan tidak menyeberang ke hutan.",
+      "description_en": "Dimas stays at Joy field listening to the morning song from the hall radio and never crosses to the forest.",
+      "requirements": { "chapter": "b28alt" },
+      "dimasFate_id": "Berdiri di ladang sampai panas naik",
+      "dimasFate_en": "Stands in the field until the heat rises",
+      "rudiFate_id": "Tidak pernah melihatnya di tepi hutan",
+      "rudiFate_en": "Never sees him at the forest edge",
+      "joyFound": false,
+      "cukongInvestigated": false,
+      "epilog_id": "Ladang Joy tetap basah oleh embun. Lagu dari balai terdengar semakin jauh.",
+      "epilog_en": "Joy field stays wet with dew. The song from the hall sounds farther and farther away."
     }
   ]
 }
