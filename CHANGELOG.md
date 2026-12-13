@@ -1,3 +1,16 @@
+## v20.0.0
+
+A localisation and phone polish: settings dropdowns speak Indonesian fully, and saved photos can be viewed large.
+
+## New features
+
+- **Photo viewer.** Photo thumbnails in the phone Camera tab are now buttons that open a large view with a close action.
+
+## Improvements
+
+- **Settings labels localized.** FPS, joystick side, hint level, and colour vision options now use locale strings in both languages instead of hardcoded English.
+- **Photo buttons.** Thumbnails carry numbered labels and a visible focus ring.
+
 ## v19.0.0
 
 A dependency maintenance update: the renderer, build tooling, test runner, and linter move to their current versions in one pass.
