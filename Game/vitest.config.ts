@@ -24,6 +24,7 @@ export default defineConfig({
         'src/core/i18n.ts',
         'src/core/save.ts',
         'src/game/dialogue.ts',
+        'src/game/interaction.ts',
         'src/game/stealth.ts',
         'src/game/crafting.ts',
         'src/game/schedule.ts',
