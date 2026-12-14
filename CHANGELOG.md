@@ -1,3 +1,12 @@
+## v37.0.0
+
+The input manager joins the coverage gate at near-full measured coverage, and both thresholds rise again.
+
+## Improvements
+
+- **Coverage scope widened again.** input.ts now counts toward the gate at 99.17 percent lines measured, and thresholds rise to 96 percent lines and 96 percent functions. Measured coverage is 96.94 percent lines and 96.93 percent functions.
+- **Input flow tested.** Twenty-one new tests cover key mapping and edge detection, run toggle latching, rebinding held keys, pointer lock requests and denial handling, gamepad axes and buttons with disconnect release, dual-touch joystick and look with tap-to-interact, blur and visibility release, look enabling, movement vectors, subscriptions, and dispose. 218 tests total.
+
 ## v36.0.0
 
 The audio manager joins the coverage gate through a fake Web Audio context, and the line threshold rises again.

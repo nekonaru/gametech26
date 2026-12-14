@@ -1,3 +1,12 @@
+## v37.0.0
+
+Manajer input bergabung ke gerbang coverage dengan cakupan hampir penuh terukur, dan kedua ambang naik lagi.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** input.ts kini dihitung ke gerbang dengan 99,17 persen baris terukur, dan ambang naik ke 96 persen baris dan 96 persen fungsi. Coverage terukur 96,94 persen baris dan 96,93 persen fungsi.
+- **Alur input teruji.** Dua puluh satu tes baru mencakup pemetaan tombol dan deteksi tepi, latch lari sekali tekan, rebind tombol yang sedang dipegang, permintaan dan penolakan pointer lock, sumbu dan tombol gamepad dengan lepas saat cabut, joystick dan menoleh dua jari dengan tap-untuk-interaksi, lepas saat blur dan visibilitas, pengaktifan look, vektor gerak, langganan, dan dispose. Total 218 tes.
+
 ## v36.0.0
 
 Manajer audio bergabung ke gerbang coverage lewat konteks WebAudio palsu, dan ambang baris naik lagi.
