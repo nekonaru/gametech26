@@ -91,6 +91,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v31: save manager masuk gerbang coverage lewat IndexedDB palsu dan fallback localStorage, ambang tetap 93/95 pada ruang lebih luas
 - Polish v32: dialogue manager masuk gerbang coverage dengan tes ketikan dan timer, ambang baris naik ke 94 persen
 - Polish v33: interaction manager masuk gerbang coverage dengan tes target kamera, oklusi, dan prompt dinamis, ambang tetap 94/95 pada ruang lebih luas
+- Polish v34: ambience director masuk gerbang coverage dengan tes timer suara jauh, gemuruh, dan detak jantung pada 100 persen terukur
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
