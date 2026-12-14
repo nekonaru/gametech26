@@ -28,11 +28,11 @@ jobs:
         working-directory: Game
         run: npm run lint
 
-      - name: Unit test core (Vitest, 179 test)
+      - name: Unit test core (Vitest, 197 test)
         working-directory: Game
         run: npm test
 
-      - name: Coverage modul inti (ambang baris 94 persen)
+      - name: Coverage modul inti (ambang baris 95 persen)
         working-directory: Game
         run: npm run test:coverage
 

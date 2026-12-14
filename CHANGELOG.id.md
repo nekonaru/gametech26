@@ -1,3 +1,12 @@
+## v36.0.0
+
+Manajer audio bergabung ke gerbang coverage lewat konteks WebAudio palsu, dan ambang baris naik lagi.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** audio.ts kini dihitung ke gerbang dengan 99,75 persen baris terukur, dan ambang baris naik ke 95 persen sementara fungsi tetap 95 persen pada ruang lingkup lebih luas. Coverage terukur 96,31 persen baris dan 96,54 persen fungsi.
+- **Alur audio teruji.** Delapan belas tes baru mencakup inisialisasi konteks dan bisu blur, pemuatan rekaman dengan deduplikasi inflight, pemutaran dengan rekaman dan buffer sintesis untuk setiap keluarga resep, panner spasial, penggantian loop, stop fade, penjepitan volume, posisi listener bentuk modern dan legacy, semua tipe suara prosedural, suspend dan resume, serta dispose. Total 197 tes.
+
 ## v35.0.0
 
 Helper path aset bergabung ke gerbang coverage, dengan ambang tetap pada ruang lingkup lebih luas.

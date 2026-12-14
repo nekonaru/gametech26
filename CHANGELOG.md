@@ -1,3 +1,12 @@
+## v36.0.0
+
+The audio manager joins the coverage gate through a fake Web Audio context, and the line threshold rises again.
+
+## Improvements
+
+- **Coverage scope widened again.** audio.ts now counts toward the gate at 99.75 percent lines measured, and the line threshold rises to 95 percent while functions stay at 95 percent over the wider scope. Measured coverage is 96.31 percent lines and 96.54 percent functions.
+- **Audio flow tested.** Eighteen new tests cover context initialization and blur muting, recording loads with in-flight deduplication, playback with recorded and synthesized buffers across every recipe family, spatial panning, loop replacement, fade stops, volume clamping, listener positioning in modern and legacy forms, all procedural sound types, suspend and resume, and dispose. 197 tests total.
+
 ## v35.0.0
 
 The asset URL helper joins the coverage gate, with thresholds unchanged over the wider scope.
