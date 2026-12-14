@@ -1,3 +1,12 @@
+## v38.0.0
+
+The particle system joins the coverage gate at full measured coverage, with thresholds unchanged over the wider scope.
+
+## Improvements
+
+- **Coverage scope widened again.** particles.ts now counts toward the gate at 100 percent lines and functions measured, while thresholds stay at 96 percent lines and 96 percent functions over the wider scope. Measured coverage is 97.20 percent lines and 97.03 percent functions.
+- **Particle flow tested.** Seven new tests cover standard particle creation and lifetime movement, loop respawn and non-loop sinking, fog rise and reset with alpha recovery, ember motion and respawn, rain fall and wrap-around, and remove, visibility, and dispose bookkeeping. 225 tests total.
+
 ## v37.0.0
 
 The input manager joins the coverage gate at near-full measured coverage, and both thresholds rise again.

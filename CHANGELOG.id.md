@@ -1,3 +1,12 @@
+## v38.0.0
+
+Sistem partikel bergabung ke gerbang coverage dengan cakupan penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** particles.ts kini dihitung ke gerbang dengan 100 persen baris dan fungsi terukur, sementara ambang tetap 96 persen baris dan 96 persen fungsi pada ruang lingkup lebih luas. Coverage terukur 97,20 persen baris dan 97,03 persen fungsi.
+- **Alur partikel teruji.** Tujuh tes baru mencakup pembuatan partikel standar dan gerak lifetime, lahir ulang loop dan tenggelam tanpa loop, naik dan lahir ulang kabut dengan pemulihan alpha, gerak dan lahir ulang bara, jatuh dan putaran hujan, serta pencatatan remove, visibilitas, dan dispose. Total 225 tes.
+
 ## v37.0.0
 
 Manajer input bergabung ke gerbang coverage dengan cakupan hampir penuh terukur, dan kedua ambang naik lagi.
