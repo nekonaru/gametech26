@@ -1,3 +1,12 @@
+## v33.0.0
+
+Manajer interaksi bergabung ke gerbang coverage dengan cakupan baris penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** interaction.ts kini dihitung ke gerbang dengan 100 persen baris terukur, sementara ambang tetap 94 persen baris dan 95 persen fungsi pada ruang lingkup lebih luas. Coverage terukur 95,11 persen baris dan 96,14 persen fungsi.
+- **Alur interaksi teruji.** Sepuluh tes baru mencakup pemilihan target arah kamera, penyaringan kondisi, jarak, dan kerucut pandang, oklusi oleh geometri dunia dan collider nonaktif, pembaruan goal dan prompt dinamis, konsumsi sekali pakai, penjaga dialog dan rantai sibuk, serta registrasi lewat event. Total 169 tes.
+
 ## v32.0.0
 
 Manajer dialog bergabung ke gerbang coverage dengan cakupan penuh terukur, dan ambang baris naik lagi.

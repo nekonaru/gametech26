@@ -1,3 +1,12 @@
+## v33.0.0
+
+The interaction manager joins the coverage gate at full measured line coverage, with thresholds unchanged over the wider scope.
+
+## Improvements
+
+- **Coverage scope widened again.** interaction.ts now counts toward the gate at 100 percent lines measured, while thresholds stay at 94 percent lines and 95 percent functions over the wider scope. Measured coverage is 95.11 percent lines and 96.14 percent functions.
+- **Interaction flow tested.** Ten new tests cover camera-aim target selection, condition, distance, and cone filtering, occlusion by world geometry and disabled colliders, dynamic goal and prompt updates, once-only consumption, dialog and busy-chain guards, and event-driven registration. 169 tests total.
+
 ## v32.0.0
 
 The dialogue manager joins the coverage gate at full measured coverage, and the line threshold rises again.
