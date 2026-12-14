@@ -1,3 +1,12 @@
+## v34.0.0
+
+Direktur ambience bergabung ke gerbang coverage dengan cakupan penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** ambience.ts kini dihitung ke gerbang dengan 100 persen baris, cabang, dan fungsi terukur, sementara ambang tetap 94 persen baris dan 95 persen fungsi pada ruang lingkup lebih luas. Coverage terukur 95,22 persen baris dan 96,16 persen fungsi.
+- **Alur ambience teruji.** Tujuh tes baru mencakup pembekuan saat quiet dan dokumen tersembunyi, waktu dan pemilihan suara jauh pertama, penanganan tegangan NaN, penjadwalan gemuruh dan jepitannya saat tegangan rendah, serta awal, jarak, volume tegangan maksimum, dan mati detak di bawah 0,45. Total 176 tes.
+
 ## v33.0.0
 
 Manajer interaksi bergabung ke gerbang coverage dengan cakupan baris penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.

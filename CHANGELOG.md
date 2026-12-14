@@ -1,3 +1,12 @@
+## v34.0.0
+
+The ambience director joins the coverage gate at full measured coverage, with thresholds unchanged over the wider scope.
+
+## Improvements
+
+- **Coverage scope widened again.** ambience.ts now counts toward the gate at 100 percent lines, branches, and functions measured, while thresholds stay at 94 percent lines and 95 percent functions over the wider scope. Measured coverage is 95.22 percent lines and 96.16 percent functions.
+- **Ambience flow tested.** Seven new tests cover quiet and hidden-document freezing, the first distant event timing and selection, NaN tension handling, rumble scheduling and its low-tension cap, and heartbeat onset, spacing, maximum-tension volume, and shutdown below 0.45. 176 tests total.
+
 ## v33.0.0
 
 The interaction manager joins the coverage gate at full measured line coverage, with thresholds unchanged over the wider scope.
