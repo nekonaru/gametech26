@@ -1,3 +1,12 @@
+## v35.0.0
+
+The asset URL helper joins the coverage gate, with thresholds unchanged over the wider scope.
+
+## Improvements
+
+- **Coverage scope widened again.** paths.ts now counts toward the gate at 100 percent lines measured, while thresholds stay at 94 percent lines and 95 percent functions over the wider scope. Measured coverage is 95.23 percent lines and 96.18 percent functions.
+- **Asset URL tested.** Three new tests cover deployment bases with and without a trailing slash and stripping of leading slashes from asset paths. 179 tests total.
+
 ## v34.0.0
 
 The ambience director joins the coverage gate at full measured coverage, with thresholds unchanged over the wider scope.

@@ -1,3 +1,12 @@
+## v35.0.0
+
+Helper path aset bergabung ke gerbang coverage, dengan ambang tetap pada ruang lingkup lebih luas.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** paths.ts kini dihitung ke gerbang dengan 100 persen baris terukur, sementara ambang tetap 94 persen baris dan 95 persen fungsi pada ruang lingkup lebih luas. Coverage terukur 95,23 persen baris dan 96,18 persen fungsi.
+- **URL aset teruji.** Tiga tes baru mencakup base deployment dengan dan tanpa garis miring akhir serta pembuangan garis miring awal pada path aset. Total 179 tes.
+
 ## v34.0.0
 
 Direktur ambience bergabung ke gerbang coverage dengan cakupan penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
