@@ -29,6 +29,7 @@ export default defineConfig({
         'src/game/dialogue.ts',
         'src/game/interaction.ts',
         'src/game/ambience.ts',
+        'src/render/particles.ts',
         'src/game/stealth.ts',
         'src/game/crafting.ts',
         'src/game/schedule.ts',
