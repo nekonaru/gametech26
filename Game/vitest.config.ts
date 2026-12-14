@@ -24,6 +24,7 @@ export default defineConfig({
         'src/core/i18n.ts',
         'src/core/paths.ts',
         'src/core/save.ts',
+        'src/core/audio.ts',
         'src/game/dialogue.ts',
         'src/game/interaction.ts',
         'src/game/ambience.ts',
@@ -36,7 +37,7 @@ export default defineConfig({
         'src/core/achievements.ts'
       ],
       thresholds: {
-        lines: 94,
+        lines: 95,
         functions: 95
       }
     }
