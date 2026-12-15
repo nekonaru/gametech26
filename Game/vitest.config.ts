@@ -33,6 +33,7 @@ export default defineConfig({
         'src/render/camera.ts',
         'src/render/lighting.ts',
         'src/render/textures.ts',
+        'src/render/scenes/*.ts',
         'src/game/stealth.ts',
         'src/game/crafting.ts',
         'src/game/schedule.ts',
