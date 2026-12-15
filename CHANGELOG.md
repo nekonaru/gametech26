@@ -1,3 +1,12 @@
+## v41.0.0
+
+The procedural texture library joins the coverage gate at full measured coverage, with thresholds unchanged over the wider scope.
+
+## Improvements
+
+- **Coverage scope widened again.** textures.ts now counts toward the gate at 100 percent lines and functions measured, while thresholds stay at 96 percent lines and 96 percent functions over the wider scope. Measured coverage is 97.25 percent lines and 97.36 percent functions.
+- **Textures tested.** Six new tests generate every pattern through a universal fake canvas context and verify caching and texture settings for soft dots, flame gradients, diamonds, wall diamonds, and light beams. 266 tests total.
+
 ## v40.0.0
 
 The lighting manager joins the coverage gate at near-full measured coverage, with thresholds unchanged over the wider scope.
