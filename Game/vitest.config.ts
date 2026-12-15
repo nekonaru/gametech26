@@ -30,6 +30,7 @@ export default defineConfig({
         'src/game/interaction.ts',
         'src/game/ambience.ts',
         'src/render/particles.ts',
+        'src/render/camera.ts',
         'src/game/stealth.ts',
         'src/game/crafting.ts',
         'src/game/schedule.ts',

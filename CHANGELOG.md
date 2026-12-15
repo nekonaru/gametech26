@@ -1,3 +1,12 @@
+## v39.0.0
+
+The FPS camera controller joins the coverage gate at near-full measured coverage, with thresholds unchanged over the wider scope.
+
+## Improvements
+
+- **Coverage scope widened again.** camera.ts now counts toward the gate at 92.09 percent lines measured, while thresholds stay at 96 percent lines and 96 percent functions over the wider scope. Measured coverage is 97.21 percent lines and 97.28 percent functions.
+- **Camera flow tested.** Twenty new tests cover mouse and touch rotation with sensitivity and invert-Y, movement and diagonal normalization, sprint stamina drain and recovery, crouching, gravity and landing, wall collision and disabled colliders, world bounds clamping, NaN and fall recovery, footsteps and FOV kick, head bob and breathing, trauma shake, wake and generic view animations, face-toward, teleport guards, player height, and dispose. 245 tests total.
+
 ## v38.0.0
 
 The particle system joins the coverage gate at full measured coverage, with thresholds unchanged over the wider scope.

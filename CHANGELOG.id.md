@@ -1,3 +1,12 @@
+## v39.0.0
+
+Pengontrol kamera FPS bergabung ke gerbang coverage dengan cakupan hampir penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** camera.ts kini dihitung ke gerbang dengan 92,09 persen baris terukur, sementara ambang tetap 96 persen baris dan 96 persen fungsi pada ruang lingkup lebih luas. Coverage terukur 97,21 persen baris dan 97,28 persen fungsi.
+- **Alur kamera teruji.** Dua puluh tes baru mencakup rotasi mouse dan sentuh dengan sensitivitas dan invert-Y, gerak dan normalisasi diagonal, kuras dan pulih stamina lari, crouch, gravitasi dan pendaratan, tabrakan dinding dan collider nonaktif, penjepitan batas dunia, pemulihan NaN dan jatuh, langkah kaki dan kick FOV, head bob dan napas, guncangan trauma, animasi pandangan wake dan generik, menghadap target, penjaga teleport, tinggi pemain, dan dispose. Total 245 tes.
+
 ## v38.0.0
 
 Sistem partikel bergabung ke gerbang coverage dengan cakupan penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
