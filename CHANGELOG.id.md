@@ -1,3 +1,12 @@
+## v42.0.0
+
+Setiap builder scene kini berjalan di unit test, dan seluruh lapisan scene bergabung ke gerbang coverage dengan ambang tetap pada ruang lingkup lebih luas.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** Lapisan scenes (builders, kit, props, dynamics, dan factory) kini dihitung ke gerbang dengan 97,00 persen baris terukur, sementara ambang tetap 96 persen baris dan 96 persen fungsi pada ruang lingkup lebih luas. Coverage terukur 97,13 persen baris dan 96,45 persen fungsi.
+- **Build scene teruji.** Lima tes baru membangun setiap scene terdaftar lewat factory dengan asersi grup tak kosong, collider, dan batas valid, memverifikasi ruang fallback scene tak dikenal, menjalankan tick dinamis dan update figur pada scene yang dibangun, serta menjalankan animasi pickup dan pembuangan tick. Total 271 tes.
+
 ## v41.0.0
 
 Pustaka tekstur prosedural bergabung ke gerbang coverage dengan cakupan penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
