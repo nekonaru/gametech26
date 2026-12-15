@@ -1,3 +1,12 @@
+## v42.0.0
+
+Every scene builder now runs under unit tests, and the whole scenes layer joins the coverage gate with thresholds unchanged over the wider scope.
+
+## Improvements
+
+- **Coverage scope widened again.** The scenes layer (builders, kit, props, dynamics, and factory) now counts toward the gate at 97.00 percent lines measured, while thresholds stay at 96 percent lines and 96 percent functions over the wider scope. Measured coverage is 97.13 percent lines and 96.45 percent functions.
+- **Scene builds tested.** Five new tests build every registered scene through the factory asserting non-empty groups, colliders, and finite bounds, verify the unknown-scene fallback room, run dynamic ticks and figure updates on built scenes, and exercise pickup animation and tick removal. 271 tests total.
+
 ## v41.0.0
 
 The procedural texture library joins the coverage gate at full measured coverage, with thresholds unchanged over the wider scope.
