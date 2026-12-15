@@ -1,3 +1,12 @@
+## v40.0.0
+
+Manajer lighting bergabung ke gerbang coverage dengan cakupan hampir penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** lighting.ts kini dihitung ke gerbang dengan 92,30 persen baris terukur, sementara ambang tetap 96 persen baris dan 96 persen fungsi pada ruang lingkup lebih luas. Coverage terukur 96,83 persen baris dan 97,24 persen fungsi.
+- **Alur lighting teruji.** Lima belas tes baru mencakup penyiapan kubah langit dan fog, preset langsung dengan dan tanpa cahaya directional, arah celestial eksplisit, transisi preset dengan interpolasi titik tengah, penjaga preset sama saat transisi, redup satu sisi directional dan point light, siklus kerlipan horor dan pemulihannya, lampu dinamis, refresh fog dari pengaturan, dan dispose. Total 260 tes.
+
 ## v39.0.0
 
 Pengontrol kamera FPS bergabung ke gerbang coverage dengan cakupan hampir penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
