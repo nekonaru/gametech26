@@ -20,7 +20,7 @@ function fakeContext(): object {
   const target: Record<string, unknown> = {};
   return new Proxy(target, {
     get(obj, prop) {
-      if (prop in obj) return obj[prop];
+      if (String(prop) in obj) return obj[String(prop)];
       if (String(prop).startsWith('create')) {
         return () => ({ addColorStop: () => undefined });
       }
