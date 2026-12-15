@@ -1,3 +1,12 @@
+## v41.0.0
+
+Pustaka tekstur prosedural bergabung ke gerbang coverage dengan cakupan penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** textures.ts kini dihitung ke gerbang dengan 100 persen baris dan fungsi terukur, sementara ambang tetap 96 persen baris dan 96 persen fungsi pada ruang lingkup lebih luas. Coverage terukur 97,25 persen baris dan 97,36 persen fungsi.
+- **Tekstur teruji.** Enam tes baru menghasilkan setiap pola lewat konteks canvas palsu universal dan memverifikasi cache serta setelan tekstur untuk soft dot, gradasi api, diamond, wall diamond, dan berkas cahaya. Total 266 tes.
+
 ## v40.0.0
 
 Manajer lighting bergabung ke gerbang coverage dengan cakupan hampir penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
