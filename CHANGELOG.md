@@ -1,3 +1,12 @@
+## v40.0.0
+
+The lighting manager joins the coverage gate at near-full measured coverage, with thresholds unchanged over the wider scope.
+
+## Improvements
+
+- **Coverage scope widened again.** lighting.ts now counts toward the gate at 92.30 percent lines measured, while thresholds stay at 96 percent lines and 96 percent functions over the wider scope. Measured coverage is 96.83 percent lines and 97.24 percent functions.
+- **Lighting flow tested.** Fifteen new tests cover sky and fog setup, immediate presets with and without directional lights, explicit celestial directions, preset transitions with mid-point interpolation, same-preset transition guards, one-sided directional and point light fades, horror flicker lifecycle and restoration, dynamic lights, fog refresh from settings, and dispose. 260 tests total.
+
 ## v39.0.0
 
 The FPS camera controller joins the coverage gate at near-full measured coverage, with thresholds unchanged over the wider scope.

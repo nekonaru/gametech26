@@ -97,6 +97,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v37: input manager masuk gerbang coverage lewat target event palsu, ambang naik ke 96 persen baris dan fungsi
 - Polish v38: particle system masuk gerbang coverage lewat canvas palsu dan geometri three, ambang tetap 96/96 pada ruang lebih luas
 - Polish v39: kamera FPS masuk gerbang coverage dengan tes gerak, stamina, tabrakan, batas dunia, dan animasi pandangan, ambang tetap 96/96
+- Polish v40: lighting manager masuk gerbang coverage dengan tes preset, transisi, dan kerlipan horor, ambang tetap 96/96 pada ruang lebih luas
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
