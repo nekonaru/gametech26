@@ -1,3 +1,12 @@
+## v43.0.0
+
+The post-processing manager joins the coverage gate at full measured coverage, with thresholds unchanged over the wider scope.
+
+## Improvements
+
+- **Coverage scope widened again.** postprocess.ts now counts toward the gate at 100 percent lines and functions measured, thresholds stay at 96 percent lines and 96 percent functions over the wider scope, and measured coverage is 97.17 percent lines and 96.53 percent functions.
+- **Post-processing flow tested.** Ten new tests cover classic and remaster pass setup, internal resolution limits, effect toggles and brightness, vertex jitter forwarding, linear fog distance limits and ignores, clamped time and tension rendering, scene and camera swapping, and disposal. 281 tests total.
+
 ## v42.0.0
 
 Every scene builder now runs under unit tests, and the whole scenes layer joins the coverage gate with thresholds unchanged over the wider scope.

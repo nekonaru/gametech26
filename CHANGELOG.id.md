@@ -1,3 +1,12 @@
+## v43.0.0
+
+Manajer post-processing bergabung ke gerbang coverage dengan cakupan penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** postprocess.ts kini dihitung ke gerbang dengan 100 persen baris dan fungsi terukur, ambang tetap 96 persen baris dan 96 persen fungsi pada ruang lingkup lebih luas, dan coverage terukur 97,17 persen baris dan 96,53 persen fungsi.
+- **Alur post-processing teruji.** Sepuluh tes baru mencakup penyiapan pass klasik dan remaster, batas resolusi internal, pengaktifan efek dan kecerahan, penerusan jitter verteks, batas jarak fog linear dan yang diabaikan, render dengan waktu dan tegangan yang dijepit, pergantian scene dan kamera, serta dispose. Total 281 tes.
+
 ## v42.0.0
 
 Setiap builder scene kini berjalan di unit test, dan seluruh lapisan scene bergabung ke gerbang coverage dengan ambang tetap pada ruang lingkup lebih luas.
