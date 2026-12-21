@@ -1,3 +1,12 @@
+## v44.0.0
+
+The stealth director rises from partial to near-full coverage, with thresholds unchanged over the wider scope.
+
+## Improvements
+
+- **Weakest gated module strengthened.** stealth.ts now measures 98.97 percent lines and 96 percent functions, up from 73.33 percent lines, while thresholds stay at 96 percent lines and 96 percent functions. Measured coverage is 97.93 percent lines and 97.13 percent functions.
+- **Stealth flow tested.** Fifteen new tests cover load failure and network error handling, start guards for unknown and duplicate patrols, the KayKit character swap with idle and walk crossfades, swap guards, capsule fallback when loading fails, noise radius clamping and expiry, spatial footsteps, the warned, spotted, and lost events, detection rates for running, walking, and crouching, freeze on pause and dialog, hide zone radius and disable, ring attachment per scene, unknown id guards, view cone tracking, and dispose of the character template. 296 tests total.
+
 ## v43.0.0
 
 The post-processing manager joins the coverage gate at full measured coverage, with thresholds unchanged over the wider scope.
