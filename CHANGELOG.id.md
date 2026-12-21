@@ -1,3 +1,12 @@
+## v44.0.0
+
+Direktur stealth naik dari cakupan sebagian ke hampir penuh, dengan ambang tetap pada ruang lingkup lebih luas.
+
+## Peningkatan
+
+- **Modul terjaga terlemah diperkuat.** stealth.ts kini terukur 98,97 persen baris dan 96 persen fungsi, naik dari 73,33 persen baris, sementara ambang tetap 96 persen baris dan 96 persen fungsi. Coverage terukur 97,93 persen baris dan 97,13 persen fungsi.
+- **Alur stealth teruji.** Lima belas tes baru mencakup penanganan gagal muat dan error jaringan, penjaga start untuk patrol tak dikenal dan ganda, tukar karakter KayKit dengan crossfade idle dan walk, penjaga swap, kapsul cadangan saat pemuatan gagal, jepitan radius dan kedaluwarsa noise, langkah kaki spasial, event warned, spotted, dan lost, laju deteksi berlari, berjalan, dan jongkok, pembekuan saat pause dan dialog, radius serta penonaktifan zona sembunyi, pemasangan cincin per scene, penjaga id tak dikenal, pelacakan kerucut pandang, dan dispose template karakter. Total 296 tes.
+
 ## v43.0.0
 
 Manajer post-processing bergabung ke gerbang coverage dengan cakupan penuh terukur, dengan ambang tetap pada ruang lingkup lebih luas.
