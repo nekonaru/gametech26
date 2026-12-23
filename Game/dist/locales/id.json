@@ -148,6 +148,7 @@
     "storageFallback": "Penyimpanan utama tidak tersedia",
     "storageFallbackDesc": "Progres disimpan terbatas di localStorage browser ini.",
     "loadFailed": "Save gagal dimuat. Kembali ke menu.",
+    "retry": "Coba lagi",
     "corruptSave": "Save rusak, tidak bisa dimuat.",
     "updateAvailable": "Versi baru tersedia",
     "updateAvailableDesc": "Muat ulang halaman saat siap memakai versi terbaru.",
