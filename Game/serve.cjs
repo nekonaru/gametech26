@@ -38,23 +38,20 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
+const DIST = path.join(ROOT, 'dist');
+
 function resolveTarget(urlPath) {
-  // Prefer the build output, fall back to the project root for missing files.
-  const rel = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
-  const candidates = [];
-  if (rel === '/' || rel === '') {
-    candidates.push(path.join(ROOT, 'dist', 'index.html'));
-    candidates.push(path.join(ROOT, 'index.html'));
-  } else {
-    const clean = rel.replace(/^\/+/, '');
-    candidates.push(path.join(ROOT, 'dist', clean));
-    candidates.push(path.join(ROOT, clean));
-    if (!path.extname(clean)) {
-      candidates.push(path.join(ROOT, 'dist', clean, 'index.html'));
-      candidates.push(path.join(ROOT, clean, 'index.html'));
-    }
+  // Hanya layani isi dist: jangan pernah bocor ke folder proyek.
+  let rel;
+  try {
+    rel = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
+  } catch {
+    // URL rusak (mis. "/%") tidak boleh mematikan server.
+    return [];
   }
-  return candidates;
+  const target = path.join(DIST, rel);
+  if (target !== DIST && !target.startsWith(DIST + path.sep)) return [];
+  return [target, path.join(target, 'index.html')];
 }
 
 function findFile(urlPath) {
@@ -85,7 +82,7 @@ const server = http.createServer((req, res) => {
     const msg = [
       '<!DOCTYPE html><html lang="id"><meta charset="utf-8">',
       '<title>404</title><body style="background:#0a0a0a;color:#e0ddd5;font-family:monospace;padding:40px">',
-      '<h1>404</h1><p>' + (req.url || '/') + ' tidak ditemukan.</p>',
+      '<h1>404</h1><p>Berkas tidak ditemukan.</p>',
       '<p>Pastikan folder <code>dist</code> sudah ada (jalankan <code>npm run build</code>).</p>',
       '</body></html>'
     ].join('');
