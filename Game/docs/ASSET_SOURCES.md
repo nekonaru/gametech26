@@ -28,8 +28,9 @@ layar Kredit game.
 
 ## Audio
 
-- `public/assets/audio/` berisi 33 rekaman SFX dan ambience dari Mixkit Sound
+- `public/assets/audio/` berisi 32 rekaman SFX dan ambience dari Mixkit Sound
   Effects (Mixkit Sound Effects Free License, tanpa atribusi wajib).
+  `bara_jauh` memakai berkas yang sama dengan `distant_glow` (byte identik).
 - Musik latar (`music_trek_*`) memakai sintesis prosedural di `audio.ts`. Tiga
   rekaman Stock Music Mixkit dihapus karena halaman lisensi resmi Mixkit
   menyatakan musiknya tidak boleh dipakai di video game.

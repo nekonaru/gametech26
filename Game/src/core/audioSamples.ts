@@ -36,9 +36,14 @@ const FILES = [
   'satwa_kabur', 'wind_low', 'whisper_wind', 'heat_wave', 'distant_glow', 'bara_jauh',
 ] as const;
 
+/** Key suara yang berbagi berkas dengan key lain karena isinya byte-identik. */
+const AUDIO_ALIASES: Record<string, string> = {
+  bara_jauh: 'distant_glow'
+};
+
 /** Key suara -> URL siap unduh. Dimuat via AudioManager.loadAudioBatch(). */
 export const AUDIO_SAMPLES: Record<string, string> = Object.fromEntries(
-  FILES.map((key) => [key, assetUrl(`${AUDIO_BASE}${key}.mp3`)])
+  FILES.map((key) => [key, assetUrl(`${AUDIO_BASE}${AUDIO_ALIASES[key] ?? key}.mp3`)])
 );
 
 /**
