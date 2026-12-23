@@ -61,12 +61,12 @@ describe('data pilih babak', () => {
     loadSpy.mockRestore();
   });
 
-  it('selectChapter bab terbuka menyimpan slot lalu memuat bab', async () => {
+  it('selectChapter bab terbuka langsung memuat bab tanpa save parsial', async () => {
     const saveSpy = vi.spyOn(saveManager, 'saveToSlot').mockResolvedValue(undefined);
     const loadSpy = vi.spyOn(scriptRunner, 'loadChapter').mockResolvedValue(undefined);
     const manager = new ChapterManager();
     await manager.selectChapter('b01');
-    expect(saveSpy).toHaveBeenCalledTimes(1);
+    expect(saveSpy).not.toHaveBeenCalled();
     expect(loadSpy).toHaveBeenCalledWith('b01');
     saveSpy.mockRestore();
     loadSpy.mockRestore();

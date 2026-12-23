@@ -1,7 +1,6 @@
 import { eventBus, GameEvents } from '../core/events.js';
 import { gameState } from './state.js';
 import { scriptRunner } from './scriptRunner.js';
-import { saveManager, SaveData } from '../core/save.js';
 
 export interface ChapterData {
   id: string;
@@ -155,15 +154,10 @@ export class ChapterManager {
     const chapter = this.chapters.find(c => c.id === chapterId);
     if (!chapter || (!chapter.available && !chapter.completed)) return;
 
-    await saveManager.saveToSlot('chapter-select', {
-      ...gameState.getState(),
-      currentChapter: chapterId,
-      hari: chapter.hari,
-      jam: chapter.jam,
-      pov: chapter.pov,
-      location: { sceneId: chapter.sceneId, pos: chapter.pos, yaw: chapter.yaw }
-    } as unknown as Omit<SaveData, 'saveVersion' | 'createdAt' | 'checksum'>);
-
+    // Jangan menulis save parsial di sini: slot "chapter-select" dulu berisi
+    // state sesi tanpa journal/scriptRunner/chapterManager dan bisa dipilih
+    // tombol Lanjutkan sebagai save terbaru. Autosave awal bab yang ditulis
+    // alur permainan sudah menjadi titik lanjut yang benar.
     await scriptRunner.loadChapter(chapterId);
   }
 

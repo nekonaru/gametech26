@@ -119,13 +119,17 @@ if (externalBytes > ASSET_BUDGET_BYTES) {
 
 // Katalog rekaman: blok FILES di src/core/audioSamples.ts. playSound yang
 // key-nya tidak ada di sini HANYA boleh yang memang sintesis saja
-// (phone_hangup/phone_vibrate: bunyi <1 detik, tak worth file mp3).
+// (phone_hangup/phone_vibrate: bunyi <1 detik; music_trek_*: Stock Music
+// Mixkit dilarang untuk video game, jadi dimainkan sintesis di audio.ts).
 // Key lain di luar katalog = typo atau file hilang: permainan jatuh ke
 // sintesis generik dan ensureAudio per bab melewatinya diam-diam.
 const audioSrc = fs.readFileSync(path.join(root, 'src', 'core', 'audioSamples.ts'), 'utf8');
 const filesBlock = (audioSrc.match(/const FILES = \[([\s\S]*?)\] as const/) || [])[1] || '';
 const recordedAudio = new Set([...filesBlock.matchAll(/'([a-z0-9_]+)'/g)].map((m) => m[1]));
-const SYNTH_ONLY_AUDIO = new Set(['phone_hangup', 'phone_vibrate']);
+const SYNTH_ONLY_AUDIO = new Set([
+  'phone_hangup', 'phone_vibrate',
+  'music_trek_petang', 'music_trek_hujan', 'music_trek_pulang'
+]);
 const problems = [];
 const note = (file, msg) => problems.push(`[${file}] ${msg}`);
 
