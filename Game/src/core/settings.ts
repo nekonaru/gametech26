@@ -71,6 +71,8 @@ export interface AccessibilitySettings {
   softHorror: boolean;
   highContrast: boolean;
   colorBlindFriendly: boolean;
+  /** Takarir teks untuk suara penting (langkah patrol, bisikan, telepon). */
+  captions: boolean;
   puzzleHintLevel: 'none' | 'low' | 'medium' | 'high';
   /**
    * Mode Naratif: pemain datang demi cerita. Timer puzzle disembunyikan,
@@ -176,6 +178,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
     softHorror: false,
     highContrast: false,
     colorBlindFriendly: false,
+    captions: true,
     puzzleHintLevel: 'medium',
     narrativeMode: false,
     uiScale: 1,

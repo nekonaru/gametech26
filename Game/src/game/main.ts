@@ -13,6 +13,7 @@ import { ParticleSystem } from '../render/particles.js';
 import { sceneFactory, BuiltScene, updateFigures, updateDynamics, setDrawerOpen, setDrawerSenterVisible, animatePickup, hidePickupInstantly } from '../render/scenes.js';
 import { getSoftDotTexture, getDiamondTexture, getGoalDiamondTexture, getWallDiamondTexture, getBeamTexture } from '../render/textures.js';
 import { disposeObject3D } from '../render/dispose.js';
+import { captionDirection, captionKeyFor, type CaptionDirection } from './captions.js';
 import { gameState } from './state.js';
 import { endingsProfile } from './endingsProfile.js';
 import { scriptRunner, ScriptOperation } from './scriptRunner.js';
@@ -323,6 +324,9 @@ export class Game {
     });
 
     this.hud = new HUD();
+    // Takarir suara: setiap suara yang diputar bisa diberi teks singkat dan
+    // penunjuk arah relatif kamera (lihat showSoundCaption).
+    audioManager.onCaption((key, position) => this.showSoundCaption(key, position));
     this.daySummary = new DaySummaryScreen(() => this.hideDaySummary());
 
     this.journalScreen = new JournalScreen(() => this.hideJournal());
@@ -1284,6 +1288,32 @@ export class Game {
     });
     // Vignette/aberrasi/grain menebal mengikuti tegangan.
     this.engine?.postProcess.setTension(tensionNow);
+  }
+
+  /**
+   * Takarir untuk suara yang membawa informasi gameplay. Arah dihitung dari
+   * kamera ke posisi sumber suara, jadi pemain tahu dari mana langkah atau
+   * bisikan datang tanpa harus mendengarnya.
+   */
+  private showSoundCaption(key: string, position?: [number, number, number]): void {
+    if (!settingsManager.get('accessibility').captions) return;
+    const localeKey = captionKeyFor(key);
+    if (!localeKey) return;
+    let direction: CaptionDirection | undefined;
+    if (position && this.engine) {
+      this.engine.camera.getWorldPosition(_camWorldPos);
+      this.engine.camera.getWorldDirection(_camWorldDir);
+      const fx = _camWorldDir.x;
+      const fz = _camWorldDir.z;
+      // Pandangan hampir vertikal: proyeksi XZ tidak stabil, lewati arah.
+      if (Math.hypot(fx, fz) > 0.01) {
+        direction = captionDirection(
+          { x: fx, z: fz },
+          { x: position[0] - _camWorldPos.x, z: position[2] - _camWorldPos.z }
+        );
+      }
+    }
+    this.hud?.showCaption(t(localeKey), direction);
   }
 
   private isAnyScreenVisible(): boolean {

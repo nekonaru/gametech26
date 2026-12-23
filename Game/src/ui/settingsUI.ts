@@ -502,6 +502,10 @@ export class SettingsScreen implements UIElement {
         <label data-i18n="settings.stealthLevel"></label>
         <div class="setting-control"></div>
       </div>
+      <div class="setting-group">
+        <label data-i18n="settings.captions"></label>
+        <div class="setting-control"></div>
+      </div>
     `;
 
     const groups = panel.querySelectorAll<HTMLElement>('.setting-group');
@@ -558,6 +562,9 @@ export class SettingsScreen implements UIElement {
       (v) => settingsManager.update('accessibility', { stealthLevel: v as 'cerita' | 'normal' | 'tegang' })
     );
     groups[10].querySelector('.setting-control')!.appendChild(stealthSelect);
+
+    const captionsCheck = createCheckbox(acc.captions ?? true, (v) => settingsManager.update('accessibility', { captions: v }));
+    groups[11].querySelector('.setting-control')!.appendChild(captionsCheck);
   }
 
   private renderDataTab(): void {

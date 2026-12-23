@@ -64,6 +64,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - 27 ending dan epilog, matriks syarat diuji untuk semua cabang (ending 1 sampai 27)
 - Bab B26 sampai B30 memakai puzzle ketukan, roda sandi, kabel, QTE, jadwal NPC, dan pesan ponsel
 - Mode foto ponsel dan kamera, kualitas adaptif FPS, remap tombol gamepad, filter galeri, pencarian riwayat dialog, dan layar Kredit
+- Takarir suara untuk langkah, bisikan, telepon, dan suara penting lain, dengan penunjuk arah dan sakelar di Aksesibilitas
 - Bab B25 dengan puzzle cermin, op kebisingan yang menarik patrol, dan ending 16
 - Aset eksternal CC0 pertama: karakter KayKit beranimasi untuk patrol dan tekstur PBR Poly Haven, semuanya tercatat di `asset-ledger.json`
 - Polish v7: kerucut pandang patrol dan cincin sembunyi, SMAA plus OutputPass dan kerucut volumetrik senter khusus Remaster, landing dip dan kick FOV kamera, antrean toast, dan enam view regresi visual
