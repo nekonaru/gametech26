@@ -1,3 +1,5 @@
+import { endingsProfile } from './endingsProfile.js';
+
 export interface GameState {
   currentChapter: string | null;
   previousChapter: string | null;
@@ -196,6 +198,9 @@ export class GameStateManager {
   }
 
   unlockEnding(endingId: string): void {
+    // Profil global ikut ditulis: galeri dan NG+ harus bertahan sesudah
+    // reload atau mulai permainan baru (state sesi di-reset).
+    endingsProfile.unlock(endingId);
     if (!this.state.endingsUnlocked.includes(endingId)) {
       this.state.endingsUnlocked.push(endingId);
       this.notify();
@@ -203,7 +208,7 @@ export class GameStateManager {
   }
 
   hasEnding(endingId: string): boolean {
-    return this.state.endingsUnlocked.includes(endingId);
+    return this.state.endingsUnlocked.includes(endingId) || endingsProfile.has(endingId);
   }
 
   startChapter(chapterId: string, data: { hari: number; jam: string; pov: 'dimas' | 'raka'; sceneId: string; pos: [number, number, number]; yaw: number }): void {

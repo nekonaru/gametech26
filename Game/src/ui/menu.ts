@@ -3,6 +3,7 @@ import { i18n, t } from '../core/i18n.js';
 import { settingsManager } from '../core/settings.js';
 import { saveManager, SaveSlot } from '../core/save.js';
 import { gameState } from '../game/state.js';
+import { endingsProfile } from '../game/endingsProfile.js';
 
 export class MainMenuScreen implements UIElement {
   element: HTMLElement;
@@ -70,7 +71,11 @@ export class MainMenuScreen implements UIElement {
 
   private updateNewGamePlusButton(): void {
     const btn = this.element.querySelector('#menu-ngplus') as HTMLButtonElement | null;
-    if (btn) btn.disabled = gameState.get('endingsUnlocked').length === 0;
+    if (!btn) return;
+    // Gabungan profil global dan state sesi: sesudah reload state kosong,
+    // tapi ending yang pernah dibuka tetap membuka NG+.
+    const unlocked = new Set([...endingsProfile.getAll(), ...gameState.get('endingsUnlocked')]);
+    btn.disabled = unlocked.size === 0;
   }
 
   private updateContinueButton(): void {

@@ -13,6 +13,7 @@ import { ParticleSystem } from '../render/particles.js';
 import { sceneFactory, BuiltScene, updateFigures, updateDynamics, setDrawerOpen, setDrawerSenterVisible, animatePickup, hidePickupInstantly } from '../render/scenes.js';
 import { getSoftDotTexture, getDiamondTexture, getGoalDiamondTexture, getWallDiamondTexture, getBeamTexture } from '../render/textures.js';
 import { gameState } from './state.js';
+import { endingsProfile } from './endingsProfile.js';
 import { scriptRunner, ScriptOperation } from './scriptRunner.js';
 import { interactionManager } from './interaction.js';
 import { journalManager } from './journal.js';
@@ -157,11 +158,25 @@ export class Game {
     await this.engine.initialize();
     await endingManager.loadFromData();
     await journalManager.loadDefinitions();
+    await this.migrateEndingProfile();
 
     this.setupGameSystems();
     this.setupUI();
     this.setupEventListeners();
     this.startBootSequence();
+  }
+
+  /**
+   * Profil ending global diisi dari semua save yang ada sekali saat boot:
+   * galeri dan NG+ pemain lama tidak boleh kosong sesudah pembaruan.
+   */
+  private async migrateEndingProfile(): Promise<void> {
+    try {
+      const saves = await saveManager.getAllSaves();
+      endingsProfile.migrate(saves.flatMap(s => s.data?.endingsUnlocked ?? []));
+    } catch (error) {
+      console.warn('[game] gagal memigrasikan profil ending:', error);
+    }
   }
 
   private setupGameSystems(): void {
@@ -854,10 +869,23 @@ export class Game {
   }
 
   private async newGamePlus(): Promise<void> {
-    const previous = gameState.getState();
-    const variables = { ...previous.variables };
-    const echo = { ...previous.echo };
-    const endingsUnlocked = [...previous.endingsUnlocked];
+    const current = gameState.getState();
+    let variables = { ...current.variables };
+    let echo = { ...current.echo };
+    let endingsUnlocked = endingsProfile.getAll();
+    if (current.endingsUnlocked.length === 0) {
+      // Sesudah reload state sesi kosong: ambil keputusan dari save tamat
+      // terakhir supaya NG+ tetap membawa pengalaman, bukan mulai dari nol.
+      const saves = await saveManager.getAllSaves();
+      const last = saves.find(s => s.data && (s.data.endingsUnlocked?.length ?? 0) > 0)?.data;
+      if (last) {
+        variables = { ...variables, ...last.vars };
+        echo = { ...last.echo };
+        endingsUnlocked = [...new Set([...endingsUnlocked, ...last.endingsUnlocked])];
+      }
+    } else {
+      endingsUnlocked = [...new Set([...endingsUnlocked, ...current.endingsUnlocked])];
+    }
     // New Game Plus membawa keputusan lama, bukan inventaris atau clue:
     // pemain mengulang cerita dengan pengalaman, bukan dengan barang jadi.
     await this.newGame();

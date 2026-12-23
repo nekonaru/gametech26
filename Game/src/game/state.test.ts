@@ -52,6 +52,13 @@ describe('GameStateManager', () => {
     expect(m.hasEnding('ending_3')).toBe(true);
   });
 
+  it('hasEnding tetap benar sesudah reset lewat profil global', () => {
+    m.unlockEnding('ending_9');
+    m.reset();
+    expect(m.get('endingsUnlocked')).toEqual([]);
+    expect(m.hasEnding('ending_9')).toBe(true);
+  });
+
   it('startChapter menyetel bab sebelumnya, bab kini, dan gameStarted', () => {
     m.startChapter('b01', { hari: 1, jam: '07:30', pov: 'dimas', sceneId: 'rumah_dimas', pos: [1, 0, 2], yaw: 0.5 });
     m.startChapter('b02', { hari: 1, jam: '09:00', pov: 'raka', sceneId: 'kedai_kopi', pos: [0, 0, 0], yaw: 0 });
