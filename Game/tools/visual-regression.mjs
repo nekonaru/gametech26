@@ -278,7 +278,9 @@ function diffPct(a, b) {
 
 const browser = await chromium.launch({ headless: true, args: ['--enable-unsafe-swiftshader'] });
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  // bypassCSP: harness menggerakkan halaman lewat page.evaluate/eval, yang
+  // diblokir CSP tanpa 'unsafe-eval'. CSP game sendiri diuji auto-play-ci.
+  const page = await browser.newPage({ bypassCSP: true, viewport: { width: 1280, height: 720 } });
   await page.addInitScript(() => {
     try {
       localStorage.setItem('asap-debug', '1');

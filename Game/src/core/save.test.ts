@@ -22,31 +22,55 @@ type FakeRequest = {
   error: unknown;
   onsuccess: (() => void) | null;
   onerror: (() => void) | null;
+  onblocked?: (() => void) | null;
   onupgradeneeded: ((event: { target: { result: unknown } }) => void) | null;
 };
 
-function fakeRequest(exec: (req: FakeRequest) => unknown): FakeRequest {
+type FakeTransaction = {
+  oncomplete: (() => void) | null;
+  onerror: (() => void) | null;
+  onabort: (() => void) | null;
+  error: unknown;
+};
+
+function fakeRequest(exec: (req: FakeRequest) => unknown, after?: () => void, onError?: (error: unknown) => void): FakeRequest {
   const req: FakeRequest = { result: undefined, error: null, onsuccess: null, onerror: null, onupgradeneeded: null };
   queueMicrotask(() => {
     try {
       req.result = exec(req);
       req.onsuccess?.();
+      after?.();
     } catch (error) {
       req.error = error;
       req.onerror?.();
+      onError?.(error);
     }
   });
   return req;
 }
 
 class FakeStore {
-  constructor(private map: Map<string, unknown>, private db: FakeDB) {}
+  constructor(private map: Map<string, unknown>, private db: FakeDB, private tx: FakeTransaction) {}
 
   put(value: { id: string }): FakeRequest {
     return fakeRequest(() => {
       if (this.db.failStores) throw new Error('put gagal');
       this.map.set(value.id, value);
       return value.id;
+    }, () => {
+      if (this.db.abortWrites) {
+        // Transaksi abort membatalkan tulisan yang sudah masuk.
+        this.map.delete(value.id);
+        this.tx.error = new Error('transaksi dibatalkan');
+        this.tx.onabort?.();
+        return;
+      }
+      this.tx.oncomplete?.();
+    }, (error) => {
+      // Request error membatalkan transaksi: promise operasi menunggu
+      // callback transaksi, bukan hanya request.
+      this.tx.error = error;
+      this.tx.onerror?.();
     });
   }
 
@@ -75,6 +99,7 @@ class FakeStore {
 class FakeDB {
   stores = new Map<string, Map<string, unknown>>();
   failStores = false;
+  abortWrites = false;
   objectStoreNames = { contains: (name: string): boolean => this.stores.has(name) };
 
   createObjectStore(name: string): Record<string, never> {
@@ -82,8 +107,9 @@ class FakeDB {
     return {};
   }
 
-  transaction(name: string): { objectStore: () => FakeStore } {
-    return { objectStore: () => new FakeStore(this.stores.get(name)!, this) };
+  transaction(name: string): FakeTransaction & { objectStore: () => FakeStore } {
+    const tx: FakeTransaction = { oncomplete: null, onerror: null, onabort: null, error: null };
+    return Object.assign(tx, { objectStore: () => new FakeStore(this.stores.get(name)!, this, tx) });
   }
 }
 
@@ -282,5 +308,50 @@ describe('SaveManager (IndexedDB palsu)', () => {
     await m.saveToSlot('slot-1', payload());
     expect((await m.getAllSaves()).map(s => s.id)).toEqual(['slot-1']);
     expect(localStorage.getItem('asap_save_slot-1')).toBeTruthy();
+  });
+
+  it('open yang blocked jatuh ke fallback dan koneksi telat ditutup', async () => {
+    let closed = false;
+    const blockedFactory = {
+      open: (): FakeRequest => {
+        const req: FakeRequest = { result: undefined, error: null, onsuccess: null, onerror: null, onblocked: null, onupgradeneeded: null };
+        queueMicrotask(() => {
+          req.onblocked?.();
+          // Koneksi bisa tetap datang setelah blocked: harus langsung ditutup.
+          queueMicrotask(() => {
+            req.result = { close: () => { closed = true; } };
+            req.onsuccess?.();
+          });
+        });
+        return req;
+      }
+    };
+    vi.stubGlobal('indexedDB', blockedFactory);
+    const m = new SaveManager();
+    await m.saveToSlot('slot-1', payload());
+    expect(localStorage.getItem('asap_save_slot-1')).toBeTruthy();
+    expect(closed).toBe(true);
+  });
+
+  it('put menunggu commit transaksi dan menolak saat transaksi abort', async () => {
+    const db = installFakeIndexedDB();
+    const m = new SaveManager();
+    await m.saveToSlot('slot-1', payload());
+    expect((await m.getAllSaves()).map(s => s.id)).toContain('slot-1');
+    db.abortWrites = true;
+    await expect(m.saveToSlot('slot-2', payload())).rejects.toThrow('transaksi dibatalkan');
+    expect((await m.getAllSaves()).map(s => s.id)).not.toContain('slot-2');
+  });
+
+  it('save rusak ditandai di daftar dan dilewati tombol Lanjutkan', async () => {
+    const db = installFakeIndexedDB();
+    const m = new SaveManager();
+    await m.saveToSlot('slot-1', payload());
+    db.stores.get('saves')!.set('rusak', { id: 'rusak', saveVersion: 1, createdAt: '2020-01-01T00:00:00.000Z', clues: [], inventory: [], currentChapter: 'b01', pov: '<img onerror=x>' });
+    const saves = await m.getAllSaves();
+    const corrupt = saves.find(s => s.id === 'rusak');
+    expect(corrupt?.corrupt).toBe(true);
+    expect(corrupt?.data).toBeNull();
+    expect((await m.getContinueSave())?.id).toBe('slot-1');
   });
 });

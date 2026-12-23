@@ -87,7 +87,31 @@ const browser = await chromium.launch({
   args: ['--enable-unsafe-swiftshader']
 });
 try {
-  const page = await browser.newPage();
+  // Cek CSP dulu dengan konteks normal: game harus boot sampai menu tanpa
+  // pelanggaran Content Security Policy. Harness sendiri butuh eval
+  // (page.evaluate), jadi halaman penggerak di bawah memakai bypassCSP.
+  {
+    const cspPage = await browser.newPage();
+    const violations = [];
+    cspPage.on('console', (msg) => {
+      const text = msg.text();
+      if (/Content Security Policy|Refused to/.test(text)) violations.push(text);
+    });
+    cspPage.on('pageerror', (e) => violations.push('PAGEERROR: ' + e.message));
+    await cspPage.goto(base, { waitUntil: 'load' });
+    await cspPage.waitForSelector('#gateway-start', { timeout: 30000 });
+    await cspPage.click('#gateway-start');
+    // Boot selesai = layar muat disembunyikan (tanpa waitForFunction yang
+    // justru diblokir CSP karena memakai eval).
+    await cspPage.waitForSelector('#loading-screen.hidden', { state: 'attached', timeout: 120000 });
+    await cspPage.close();
+    if (violations.length) {
+      throw new Error('CSP memblokir boot: ' + violations.join(' | '));
+    }
+    console.log('Cek CSP boot: bersih');
+  }
+
+  const page = await browser.newPage({ bypassCSP: true });
   // Debug flag harus sudah ada sebelum game boot (window.__asap).
   await page.addInitScript(() => {
     try { localStorage.setItem('asap-debug', '1'); } catch { /* ignore */ }
