@@ -87,7 +87,7 @@ Dibangun dengan **Three.js** + **TypeScript** + **Vite**. Seluruh naskah dibaca 
 | Fitur | Keterangan |
 |-------|------------|
 | **Gaya PS1** | Vertex snapping, dithering, kuantisasi warna, kabut, grain; resolusi internal bisa diatur di Pengaturan |
-| **Audio adaptif** | 36 rekaman Mixkit + sintesis prosedural sebagai fallback; boot hanya memuat 8 SFX kecil, sisanya menyusul per bab |
+| **Audio adaptif** | 33 rekaman Mixkit Sound Effects + sintesis prosedural (termasuk seluruh musik trek); boot hanya memuat 8 SFX kecil, sisanya menyusul per bab |
 
 ### Teknis
 
@@ -229,7 +229,7 @@ gametech26/
 │   │   ├── ui/               # boot, menu, HUD, ponsel, dialog, galeri, puzzle
 │   ├── public/data/chapters/ # 41 naskah bab JSON (termasuk 9 bab cabang)
 │   ├── public/locales/       # teks ID/EN global + per bab (simetri diaudit)
-│   ├── public/assets/audio/  # 36 rekaman Mixkit (lisensi bebas komersial)
+│   ├── public/assets/audio/  # 33 rekaman Mixkit Sound Effects (lisensi SFX gratis)
 │   ├── tools/                # 7 suite audit, auto-play, visual regression,
 │   │                         #   Lighthouse budget, bangun audio
 │   ├── docs/                 # kontrak penulisan babak, sumber aset, desain

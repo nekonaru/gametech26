@@ -123,18 +123,18 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Penanda interaksi 3 bentuk (npc di atas kepala, wall bersayap, ground chevron + pilar), dibedakan lewat geometri/tekstur bukan warna
 - Bundle game tunda-muat: halaman awal hanya cangkang ±10 KB, chunk game diimpor dinamis sesudah tombol MULAI
 - Regresi visual di CI: 12 view kanvas dibanding baseline JPEG (ambang 1,5%, dapur dan balai 4%)
-- Audio rekaman bebas lisensi (Mixkit) untuk 36 kunci suara, dengan sintesis prosedural sebagai fallback offline. Boot hanya memuat 8 SFX kecil; ambience, musik, dan SFX tiap bab diminta `loadChapter` via `ensureAudio` di latar
+- Audio rekaman bebas lisensi (Mixkit Sound Effects) untuk 33 kunci suara, dengan sintesis prosedural sebagai fallback offline; musik trek sepenuhnya sintesis. Boot hanya memuat 8 SFX kecil; ambience, musik, dan SFX tiap bab diminta `loadChapter` via `ensureAudio` di latar
 
 ## Aset dan lisensi
 
-- Seluruh audio di `public/assets/audio` diambil dari [Mixkit](https://mixkit.co) dengan Mixkit License: bebas dipakai, termasuk komersial, tanpa atribusi wajib
+- SFX dan ambience di `public/assets/audio` diambil dari [Mixkit](https://mixkit.co) di bawah Mixkit Sound Effects Free License: bebas dipakai, tanpa atribusi wajib. Musik latar tidak memakai rekaman: Mixkit Stock Music secara eksplisit melarang pemakaian di video game, jadi `music_trek_*` dimainkan oleh sintesis prosedural `audio.ts`
 - Pemetaan kunci suara ke ID Mixkit beserta langkah pemrosesan (loudnorm, crossfade loop) tercatat di `tools/_build-audio.ps1`, jadi bisa diunduh ulang kapan saja
 - `AudioManager` memuat rekaman itu ke buffer dengan kunci yang sama milik resep sintesis, sehingga pemanggilan yang ada tidak perlu diubah; bila unduhan gagal, permainan tetap berjalan memakai sintesis
 - Kode berada di bawah Lisensi MIT; lihat `../LICENSE`
 
 ## Penyimpangan dan pekerjaan yang belum ada
 
-- Tidak ada file audio per babak. 36 rekaman umum dipakai lintas babak, dimuat malas per bab di latar; sintesis prosedural hanya dipakai sebagai fallback bila unduhan gagal atau belum tiba
+- Tidak ada file audio per babak. 33 rekaman umum dipakai lintas babak, dimuat malas per bab di latar; sintesis prosedural dipakai untuk musik dan sebagai fallback bila unduhan gagal atau belum tiba
 - Aset 3D dan tekstur eksternal berlisensi CC0 ada di `public/assets/external/` (model KayKit dan tekstur Poly Haven), semuanya tercatat di `public/data/asset-ledger.json` dan divalidasi CI; folder `assets/audio/` hanya berisi audio Mixkit. Font eksternal belum dipakai, UI memakai font sistem monospace
 - Ikon PWA lengkap: `favicon.svg` + `favicon.ico` (16/32/48), PNG 192 dan 512 untuk purpose any maupun maskable, Apple touch icon 180 px, serta `og-image.png` 1200x630 untuk pratinjau tautan. Sumber vektor di folder `brand/` pada repo root
 - Konfirmasi dan pilihan destruktif memakai dialog dalam game (`confirmAction`), bukan dialog bawaan browser

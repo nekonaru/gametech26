@@ -1,5 +1,6 @@
-# Download & proses audio Mixkit untuk game (semua sumber: Mixkit License,
-# bebas dipakai komersial tanpa atribusi).
+# Download & proses audio Mixkit untuk game (sumber: Mixkit Sound Effects
+# Free License; musik trek tidak diunduh karena Stock Music dilarang untuk
+# video game dan dimainkan oleh sintesis prosedural di audio.ts).
 # Hasil: public/assets/audio/<key>.mp3 (mono 44.1kHz, loudnorm, loop crossfade).
 param([switch]$Force)
 
@@ -25,10 +26,8 @@ $map = @(
   'ambience_hall|364|16|3|sfx'
   'ambience_village|371|16|3|sfx'
   'ambience_house|2505|16|3|sfx'
-  # --- musik loop (crossfade 4s) ---
-  'music_trek_petang|580|60|4|music'
-  'music_trek_hujan|168|60|4|music'
-  'music_trek_pulang|52|60|4|music'
+  # Musik trek sengaja tidak diunduh: Mixkit Stock Music dilarang untuk video
+  # game. music_trek_* dimainkan oleh sintesis prosedural di audio.ts.
   # --- SFX one-shot (tanpa crossfade loop) ---
   'footstep|535|1.2|0|sfx'
   'langkah_kering|1222|1.4|0|sfx'
