@@ -12,6 +12,7 @@ import { LightingManager } from '../render/lighting.js';
 import { ParticleSystem } from '../render/particles.js';
 import { sceneFactory, BuiltScene, updateFigures, updateDynamics, setDrawerOpen, setDrawerSenterVisible, animatePickup, hidePickupInstantly } from '../render/scenes.js';
 import { getSoftDotTexture, getDiamondTexture, getGoalDiamondTexture, getWallDiamondTexture, getBeamTexture } from '../render/textures.js';
+import { disposeObject3D } from '../render/dispose.js';
 import { gameState } from './state.js';
 import { endingsProfile } from './endingsProfile.js';
 import { scriptRunner, ScriptOperation } from './scriptRunner.js';
@@ -1919,7 +1920,7 @@ export class Game {
       this.chaseDirector?.stop();
       this.stealthDirector?.stopAll();
       this.engine.scene.remove(this.builtScene.group);
-      this.disposeObject(this.builtScene.group);
+      disposeObject3D(this.builtScene.group);
       this.builtScene = null;
       this.propMeshes = [];
     }
@@ -2310,7 +2311,7 @@ export class Game {
     // Buang resource dulu: setelah removeFromParent mesh tidak lagi bagian
     // dari pohon scene, jadi bongkar scene berikutnya tidak akan menemukannya
     // dan geometri/tekstur labelnya bocor selama halaman terbuka.
-    this.disposeObject(mesh);
+    disposeObject3D(mesh);
     mesh.removeFromParent();
     this.propMeshes = this.propMeshes.filter(m => m !== mesh);
   }
@@ -3062,40 +3063,6 @@ export class Game {
         }
       }
     }
-  }
-
-  private disposeObject(root: THREE.Object3D): void {
-    // Geometri & material ber-cache (scenes.ts) dipakai bersama oleh scene
-    // berikutnya: membuangnya tiap ganti scene memaksa upload ulang GPU yang
-    // tidak perlu. Tanda `userData.cached` dipasang oleh helper cache-nya.
-    root.traverse(obj => {
-      const mesh = obj as THREE.Mesh;
-      // Sprite memakai SATU geometri bersama level modul di three (Sprite.js):
-      // membuangnya menghapus buffer GPU milik seluruh sprite lain dan memaksa
-      // upload ulang saat scene berikutnya dibangun.
-      if (mesh.geometry && obj.type !== 'Sprite' && !mesh.geometry.userData.cached) {
-        mesh.geometry.dispose();
-      }
-      const material: THREE.Material | THREE.Material[] = mesh.material as THREE.Material | THREE.Material[];
-      const disposeMat = (m: THREE.Material): void => {
-        if (!m || typeof m.dispose !== 'function' || m.userData?.cached) return;
-        // Material tidak membuang teksturnya sendiri. Label penanda memakai
-        // CanvasTexture baru tiap bab, jadi kalau tidak ikut dibuang di sini
-        // memorinya tumbuh tiap ganti scene. Pemilik bersama (textures.ts)
-        // ditandai `userData.cached` dan dilewati.
-        const record = m as unknown as Record<string, unknown>;
-        for (const key of ['map', 'alphaMap', 'emissiveMap', 'normalMap']) {
-          const tex = record[key] as THREE.Texture | undefined;
-          if (tex && !tex.userData?.cached && typeof tex.dispose === 'function') tex.dispose();
-        }
-        m.dispose();
-      };
-      if (Array.isArray(material)) {
-        material.forEach(disposeMat);
-      } else {
-        disposeMat(material);
-      }
-    });
   }
 
   private returnFromOverlay(): void {
