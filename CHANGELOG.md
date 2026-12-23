@@ -1,3 +1,12 @@
+## v62.0.0
+
+The save/load flow moves out of the 2900-line Game class into its own tested module.
+
+## Improvements
+
+- **SaveFlow module.** buildSaveData, slot save, autosave, and load (validation, deserialize, chapter restore) now live in src/game/saveFlow.ts with injectable dependencies; eight unit tests cover corrupt saves, deserialize failures, failed chapter loads, and the happy path.
+- **Smaller Game.** main.ts drops about 65 lines and the load path joins the coverage gate.
+
 ## v61.0.0
 
 The ending gallery now includes a choice trail map: a branch tree derived from each ending's real requirements, with locked branches masked.

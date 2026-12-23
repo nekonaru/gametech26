@@ -1,3 +1,12 @@
+## v62.0.0
+
+Alur save/load pindah dari kelas Game 2900 baris ke modul sendiri yang teruji.
+
+## Peningkatan
+
+- **Modul SaveFlow.** buildSaveData, simpan slot, autosave, dan muat (validasi, deserialize, pulihkan bab) kini di src/game/saveFlow.ts dengan dependensi yang bisa diganti; delapan tes unit mencakup save korup, deserialize gagal, bab gagal dimuat, dan jalur sukses.
+- **Game lebih kecil.** main.ts berkurang sekitar 65 baris dan jalur muat masuk gerbang coverage.
+
 ## v61.0.0
 
 Galeri ending kini punya peta jejak pilihan: pohon cabang dari syarat asli tiap ending, dengan cabang yang belum terbuka disamarkan.

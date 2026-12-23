@@ -4,7 +4,8 @@ import { eventBus, GameEvents } from '../core/events.js';
 import { settingsManager } from '../core/settings.js';
 import { achievementManager } from '../core/achievements.js';
 import { i18n, t } from '../core/i18n.js';
-import { saveManager, SaveData, SaveSlot } from '../core/save.js';
+import { saveManager, SaveSlot } from '../core/save.js';
+import { SaveFlow, type LoadedSaveData } from './saveFlow.js';
 import { audioManager } from '../core/audio.js';
 import { inputManager } from '../core/input.js';
 import { FPSController } from '../render/camera.js';
@@ -55,18 +56,6 @@ import { PrologueScreen } from '../ui/prologue.js';
 type ScreenName =
   | 'boot' | 'language' | 'menu' | 'playing' | 'paused' | 'ending' | 'prologue';
 
-/** SaveData di disk membawa bab/journal/scriptRunner di luar skema resmi. */
-type LoadedSaveData = SaveData & {
-  chapterManager?: unknown;
-  journal?: unknown;
-  scriptRunner?: {
-    objectiveId?: string;
-    objectiveText?: string;
-    doneObjectives?: string[];
-    objectiveTexts?: Record<string, string>;
-  } | null;
-};
-
 /** Setengah sisi kubus penanda objek interaktif. */
 const PROP_HALF = 0.28;
 /** Vektor sementara untuk posisi dunia kamera (dihitung tiap frame). */
@@ -112,6 +101,7 @@ export class Game {
   private loadScreen: LoadGameScreen | null = null;
   private pauseMenu: PauseMenu | null = null;
   private hud: HUD | null = null;
+  private saveFlow: SaveFlow | null = null;
   private daySummary: DaySummaryScreen | null = null;
   private journalScreen: JournalScreen | null = null;
   private inventoryScreen: InventoryScreen | null = null;
@@ -168,6 +158,15 @@ export class Game {
 
     this.setupGameSystems();
     this.setupUI();
+    // Alur save/load dipisah ke modul sendiri (saveFlow.ts) dan diuji unit;
+    // Game menyediakan callback layar serta toast-nya.
+    this.saveFlow = new SaveFlow({
+      notify: (label, message, durationMs) => this.showToast(label, message, durationMs),
+      returnFromOverlay: () => this.returnFromOverlay(),
+      startNewGame: () => this.newGame(),
+      startPlaying: () => this.startPlaying(),
+      backToMenu: () => this.showMainMenu()
+    });
     // IndexedDB diblokir (mode privat/kuota): pemain harus tahu progres
     // hanya tersimpan di localStorage dan bisa hilang.
     if (saveManager.isUsingFallback()) {
@@ -918,14 +917,7 @@ export class Game {
   }
 
   private async saveToSlotFromUI(slotId: string): Promise<void> {
-    try {
-      await saveManager.saveToSlot(slotId, this.buildSaveData());
-      this.showToast(t('ui.save'), t('ui.gameSaved'));
-      this.returnFromOverlay();
-    } catch (err) {
-      console.error('[game] save to slot gagal', err);
-      this.showToast(t('ui.save'), t('ui.saveFailed'));
-    }
+    await this.saveFlow?.saveToSlot(slotId);
   }
 
   private showSettings(): void {
@@ -945,57 +937,12 @@ export class Game {
   }
 
   private async loadSaveData(data: LoadedSaveData): Promise<void> {
-    if (!data) return;
-    if (!data.currentChapter) {
-      // Save lama tanpa bab (autosave sisa "permainan baru"). Memuatnya akan
-      // menaruh pemain dalam status bermain tanpa naskah: objektif basi,
-      // chapterEnd langsung memicu ending. Kembalikan ke alur permainan baru.
-      console.warn('[game] save tanpa bab: memulai permainan baru');
-      await this.newGame();
-      return;
-    }
-    // Struktur + checksum diverifikasi di sini (satu-satunya jalur muat):
-    // save korup/terpotong jangan pernah masuk deserialize yang bisa
-    // melempar di tengah jalan dan meninggalkan state setengah jadi.
-    if (!saveManager.isValidSaveData(data)) {
-      console.warn('[game] save gagal validasi (struktur/checksum): memulai permainan baru');
-      await this.newGame();
-      return;
-    }
-    try {
-      gameState.deserialize(JSON.stringify(data));
-    } catch (error) {
-      // Jangan lanjut dengan state setengah jadi: beri tahu pemain dan
-      // kembali ke menu supaya bisa memilih save lain.
-      console.warn('[game] failed to deserialize save:', error);
-      this.showToast(t('ui.load'), t('ui.loadFailed'), 5000);
-      this.showMainMenu();
-      return;
-    }
-    if (data.chapterManager) chapterManager.deserialize(data.chapterManager);
-    if (data.journal) journalManager.deserialize(data.journal);
-    await scriptRunner.loadChapter(data.currentChapter);
-    // loadChapter mereset objektif; pulihkan dari save supaya tujuan yang sedang
-    // berjalan (dan penandanya) tetap sama seperti saat permainan disimpan.
-    scriptRunner.deserialize(data.scriptRunner);
-    if (!gameState.get('currentChapter')) {
-      // loadChapter menelan errornya sendiri; kalau bab gagal dimuat jangan
-      // berpura-pura sedang bermain.
-      console.warn('[game] gagal memuat bab', data.currentChapter, '- memulai permainan baru');
-      await this.newGame();
-      return;
-    }
-    this.startPlaying();
+    await this.saveFlow?.load(data);
   }
 
   /** Autosave per bab (awal & akhir): state penuh ke slot `autosave`. */
   private async performAutoSave(): Promise<void> {
-    try {
-      await saveManager.autoSave(this.buildSaveData());
-      this.showToast(t('ui.autosave'), t('ui.autosaved'), 2500);
-    } catch (err) {
-      console.warn('[game] autosave gagal', err);
-    }
+    await this.saveFlow?.autoSave();
   }
 
   /** Generic transient toast (save confirmations, warnings, …). */
@@ -1045,19 +992,6 @@ export class Game {
       this.toastActive = false;
       this.pumpToastQueue();
     }, next.durationMs);
-  }
-
-  private buildSaveData(): Omit<SaveData, 'saveVersion' | 'createdAt' | 'checksum'> & Record<string, unknown> {
-    // Payload tersimpan adalah superset GameState (hari/jam datar, playtime,
-    // bab/journal/scriptRunner) yang dibaca jalur muat lama; bentuk SaveData
-    // resmi dilengkapi checksum oleh SaveManager saat menulis.
-    return {
-      ...gameState.getState(),
-      chapterManager: chapterManager.serialize(),
-      journal: journalManager.serialize(),
-      scriptRunner: scriptRunner.serialize(),
-      savedAt: Date.now()
-    } as unknown as Omit<SaveData, 'saveVersion' | 'createdAt' | 'checksum'> & Record<string, unknown>;
   }
 
   private exitGame(): void {
