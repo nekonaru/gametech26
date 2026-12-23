@@ -5,6 +5,7 @@ import { StealthDirector, HideZone, PatrolRoute, StealthContext } from './stealt
 import { gameState } from './state.js';
 import { eventBus } from '../core/events.js';
 import { audioManager } from '../core/audio.js';
+import { settingsManager } from '../core/settings.js';
 
 type ActivePatrolInternals = {
   mesh: THREE.LOD;
@@ -85,6 +86,7 @@ const ZONE: HideZone = {
 
 describe('stealth', () => {
   beforeEach(() => {
+    settingsManager.reset();
     gameState.reset();
     gameState.update({ jam: '08:00' });
   });
@@ -346,6 +348,21 @@ describe('stealth', () => {
     expect(measure({ running: true })).toBeCloseTo(0.36);
     expect(measure({})).toBeCloseTo(0.2);
     expect(measure({ crouching: true })).toBeCloseTo(0.08);
+  });
+
+  it('tingkat stealth mengalikan laju deteksi tanpa mengubah cabang', () => {
+    const measure = (level: 'cerita' | 'normal' | 'tegang') => {
+      settingsManager.update('accessibility', { stealthLevel: level });
+      const d = directorWith([ROUTE]);
+      d.startPatrol('uji', new THREE.Group());
+      d.update(1, ctxAt(0, -2));
+      const value = d.getDetection();
+      d.dispose();
+      return value;
+    };
+    expect(measure('cerita')).toBeCloseTo(0.1);
+    expect(measure('normal')).toBeCloseTo(0.2);
+    expect(measure('tegang')).toBeCloseTo(0.3);
   });
 
   it('pause dan dialog membekukan gerak patrol dan menurunkan deteksi', () => {

@@ -74,6 +74,13 @@ describe('SettingsManager', () => {
     expect(JSON.stringify(s.getSettings())).toBe(before);
   });
 
+  it('importSettings: nilai enum asing dikembalikan ke default', () => {
+    const s = new SettingsManager();
+    expect(s.importSettings(JSON.stringify({ accessibility: { stealthLevel: 'mustahil', colorVision: 'buta' } }))).toBe(true);
+    expect(s.get('accessibility').stealthLevel).toBe('normal');
+    expect(s.get('accessibility').colorVision).toBe('normal');
+  });
+
   it('export/import round-trip mempertahankan setelan', () => {
     const s = new SettingsManager();
     s.update('text', { fontSize: 22 });

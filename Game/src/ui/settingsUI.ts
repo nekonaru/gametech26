@@ -498,6 +498,10 @@ export class SettingsScreen implements UIElement {
         <label data-i18n="settings.colorVision"></label>
         <div class="setting-control"></div>
       </div>
+      <div class="setting-group">
+        <label data-i18n="settings.stealthLevel"></label>
+        <div class="setting-control"></div>
+      </div>
     `;
 
     const groups = panel.querySelectorAll<HTMLElement>('.setting-group');
@@ -543,6 +547,17 @@ export class SettingsScreen implements UIElement {
       (v) => settingsManager.update('accessibility', { colorVision: v as 'normal' | 'deuteranopia' | 'protanopia' | 'tritanopia' })
     );
     groups[9].querySelector('.setting-control')!.appendChild(cvSelect);
+
+    const stealthSelect = createSelect(
+      [
+        { value: 'cerita', text: t('settings.stealthStory') },
+        { value: 'normal', text: t('settings.stealthNormal') },
+        { value: 'tegang', text: t('settings.stealthTense') }
+      ],
+      acc.stealthLevel ?? 'normal',
+      (v) => settingsManager.update('accessibility', { stealthLevel: v as 'cerita' | 'normal' | 'tegang' })
+    );
+    groups[10].querySelector('.setting-control')!.appendChild(stealthSelect);
   }
 
   private renderDataTab(): void {

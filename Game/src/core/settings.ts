@@ -82,6 +82,11 @@ export interface AccessibilitySettings {
    * `text.fontSize` sendiri; yang ini menyangkut panel, tombol, dan prompt.
    */
   uiScale: number;
+  /**
+   * Tingkat stealth: mengalikan laju naik meter deteksi patrol
+   * (cerita 0.5x, normal 1x, tegang 1.5x) tanpa mengubah cabang cerita.
+   */
+  stealthLevel: 'cerita' | 'normal' | 'tegang';
 }
 
 export interface GameSettings {
@@ -173,7 +178,8 @@ export const DEFAULT_SETTINGS: GameSettings = {
     colorBlindFriendly: false,
     puzzleHintLevel: 'medium',
     narrativeMode: false,
-    uiScale: 1
+    uiScale: 1,
+    stealthLevel: 'normal'
   },
   language: 'id'
 };
@@ -379,6 +385,10 @@ export class SettingsManager {
     const cv = settings.accessibility?.colorVision;
     if (cv !== 'normal' && cv !== 'deuteranopia' && cv !== 'protanopia' && cv !== 'tritanopia') {
       settings.accessibility.colorVision = DEFAULT_SETTINGS.accessibility.colorVision;
+    }
+    const level = settings.accessibility?.stealthLevel;
+    if (level !== 'cerita' && level !== 'normal' && level !== 'tegang') {
+      settings.accessibility.stealthLevel = DEFAULT_SETTINGS.accessibility.stealthLevel;
     }
   }
 

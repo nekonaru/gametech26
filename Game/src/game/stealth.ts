@@ -6,6 +6,7 @@ import { eventBus } from '../core/events.js';
 import { gameState } from './state.js';
 import { isWithinHours } from './schedule.js';
 import { audioManager } from '../core/audio.js';
+import { settingsManager } from '../core/settings.js';
 
 export interface PatrolRoute {
   id: string;
@@ -321,7 +322,10 @@ export class StealthDirector {
     });
 
     const canDetect = seen && !this.hidden && !ctx.inDialog && !ctx.paused;
-    const rate = canDetect ? (ctx.running ? 0.36 : ctx.crouching ? 0.08 : 0.2) : -0.3;
+    // Tingkat stealth hanya mengalikan laju naik meter, bukan cabang cerita.
+    const level = settingsManager.get('accessibility').stealthLevel;
+    const levelMultiplier = level === 'cerita' ? 0.5 : level === 'tegang' ? 1.5 : 1;
+    const rate = canDetect ? (ctx.running ? 0.36 : ctx.crouching ? 0.08 : 0.2) * levelMultiplier : -0.3;
     this.detection = Math.max(0, Math.min(1, this.detection + rate * deltaTime));
 
     gameState.setVariable('deteksi', this.detection);
