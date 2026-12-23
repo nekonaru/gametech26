@@ -12,6 +12,22 @@
     "credits": "Kredit",
     "language": "Bahasa"
   },
+  "caption": {
+    "footstep": "Langkah kaki",
+    "whisper": "Bisikan",
+    "phone": "Telepon berdering",
+    "dog": "Anjing menggonggong",
+    "static": "Suara statis",
+    "radio": "Radio",
+    "heartbeat": "Detak jantung",
+    "animal": "Hewan menyingkir",
+    "dir": {
+      "front": "depan",
+      "back": "belakang",
+      "left": "kiri",
+      "right": "kanan"
+    }
+  },
   "settings": {
     "title": "Pengaturan",
     "graphics": "Grafik",
@@ -53,6 +69,7 @@
     "stealthStory": "Cerita (deteksi lambat)",
     "stealthNormal": "Normal",
     "stealthTense": "Tegang (deteksi cepat)",
+    "captions": "Takarir Suara",
     "qualityClassic": "PS1 Klasik",
     "qualityRemaster": "Remaster Tajam",
     "masterVolume": "Volume Master",

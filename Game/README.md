@@ -112,6 +112,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v51: model karakter patrol KayKit hanya menyimpan animasi Idle dan Walking_A (3,6 MB menjadi 390 kB), hash ledger diperbarui, 316 tes
 - Polish v52: bara_jauh memakai berkas audio yang sama dengan distant_glow (byte identik), duplikat 36 kB dihapus
 - Polish v53: logika dispose scene dipindah ke src/render/dispose.ts dan diuji (geometri, material, tekstur dilepas; cache dan sprite dipertahankan), 322 tes
+- Polish v54: takarir suara untuk suara penting (langkah, bisikan, telepon) dengan penunjuk arah dan sakelar Aksesibilitas, 330 tes
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru

@@ -1,3 +1,12 @@
+## v54.0.0
+
+Important sounds now appear as captions with a direction indicator, so deaf players or anyone playing muted still get patrol footsteps, whispers and the phone.
+
+## Improvements
+
+- **Sound captions.** AudioManager forwards every played sound (key and spatial position) to listeners; a caption catalog maps gameplay-relevant sounds to ID/EN text, and the HUD shows it briefly with the direction relative to the camera.
+- **Toggle and tests.** Accessibility settings add Sound Captions (on by default), the pure direction math is unit-tested, and the suite totals 330 tests.
+
 ## v53.0.0
 
 Scene teardown now lives in a tested helper, so the dispose path that prevents GPU memory growth between scenes is covered by unit tests.
