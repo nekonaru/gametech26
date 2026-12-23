@@ -1,3 +1,11 @@
+## v59.0.0
+
+Senter pemain kini modul sendiri yang teruji, bukan kode pemasangan inline di main.ts.
+
+## Peningkatan
+
+- **Modul senter.** createFlashlight di src/game/flashlight.ts membangun spotlight, setelan bayangan Remaster, dan kerucut volumetrik, dengan tiga tes unit untuk desktop, sentuh, dan mode klasik.
+
 ## v58.0.0
 
 Berkas builders scene 1858 baris dipecah per keluarga scene, registrinya tinggal peta pendek.
