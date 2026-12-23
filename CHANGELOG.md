@@ -1,3 +1,12 @@
+## v57.0.0
+
+Static scene meshes are merged per material, cutting draw calls by about a third with the visuals verified unchanged.
+
+## Improvements
+
+- **Merged static geometry.** SceneFactory combines direct-child opaque meshes that share a material, excluding colliders, sprites, animated objects, and pickable props near anchors; merged geometry bakes local transforms and the original cached geometry is kept.
+- **Measured.** Draw items across the 19 scenes drop from 8706 to 5709 (34 percent), and visual regression passes on all 12 views.
+
 ## v56.0.0
 
 Continuing an old save now opens with a short recap: the last objective and the three latest journal notes.
