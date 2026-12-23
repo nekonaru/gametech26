@@ -1,3 +1,12 @@
+## v51.0.0
+
+Model karakter patrol membuang 74 animasi yang tidak dipakai, memangkas unduhannya dari 3,6 MB ke 390 kB.
+
+## Peningkatan
+
+- **Model karakter lebih kecil.** kaykit_rogue_hooded.glb hanya menyimpan Idle dan Walking_A (dua klip yang diputar game), dipangkas dengan gltf-transform; skin, joint, mesh, dan tekstur tidak berubah dan hash ledger aset diperbarui.
+- **Terverifikasi.** Lint, 316 tes, audit konten, build, dan regresi visual lulus.
+
 ## v50.0.0
 
 Tekstur eksternal diperkecil ke 512 px, memangkas sekitar 2,5 MB unduhan dengan tampilan PS1 yang sama.

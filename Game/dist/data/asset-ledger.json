@@ -6,8 +6,8 @@
       "author": "Kay Lousberg (KayKit)",
       "license": "CC0-1.0",
       "attribution": "",
-      "sha256": "93E6E25213009952276D9CF34F5D96A243767334C66F280DB0433DDFABB91545",
-      "modified": "Disalin apa adanya, dipakai sebagai figur patrol. Animasi Idle dan Walking_A diputar lewat AnimationMixer."
+      "sha256": "056D1F5CC954FD3E5293F19BFE8DFBDC75EF8112533904CB2DCE495DDFAFA9F0",
+      "modified": "Dipakai sebagai figur patrol. Animasi Idle dan Walking_A diputar lewat AnimationMixer; 74 animasi lain dibuang dengan gltf-transform prune agar unduhan turun dari 3,6 MB ke 390 kB."
     },
     {
       "file": "assets/external/textures/wood_planks_diff_512.jpg",

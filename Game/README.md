@@ -108,6 +108,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v48: bab yang gagal dimuat menawarkan Coba lagi atau Kembali, tidak lagi kembali ke menu diam-diam
 - Polish v49: tingkat stealth (Cerita, Normal, Tegang) mengalikan laju deteksi patrol tanpa mengubah cabang cerita, 316 tes
 - Polish v50: tekstur eksternal Poly Haven diperkecil ke 512 px (2,85 MB menjadi 336 kB) lewat tools/_resize-textures.mjs, hash ledger aset diperbarui, 316 tes
+- Polish v51: model karakter patrol KayKit hanya menyimpan animasi Idle dan Walking_A (3,6 MB menjadi 390 kB), hash ledger diperbarui, 316 tes
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
