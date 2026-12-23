@@ -1,3 +1,11 @@
+## v52.0.0
+
+Two byte-identical audio files are now one: bara_jauh reuses distant_glow, dropping a duplicate from the build.
+
+## Improvements
+
+- **One file, two keys.** AUDIO_SAMPLES aliases bara_jauh to distant_glow (identical bytes), the duplicate mp3 is deleted, and the audio build script and ASSET_SOURCES.md note the alias.
+
 ## v51.0.0
 
 The patrol character model drops 74 unused animations, cutting its download from 3.6 MB to 390 kB.

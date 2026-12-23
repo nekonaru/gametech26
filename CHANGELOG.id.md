@@ -1,3 +1,11 @@
+## v52.0.0
+
+Dua berkas audio yang byte-identik kini satu: bara_jauh memakai distant_glow, menghapus duplikat dari build.
+
+## Peningkatan
+
+- **Satu berkas, dua key.** AUDIO_SAMPLES memetakan bara_jauh ke distant_glow (isi identik), mp3 duplikat dihapus, dan skrip build audio serta ASSET_SOURCES.md mencatat alias itu.
+
 ## v51.0.0
 
 Model karakter patrol membuang 74 animasi yang tidak dipakai, memangkas unduhannya dari 3,6 MB ke 390 kB.
