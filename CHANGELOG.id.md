@@ -1,3 +1,12 @@
+## v65.0.0
+
+Mode demo lomba: ?demo=1 memainkan bab yang dikonfigurasi selama sepuluh menit, menampilkan hitung mundur, dan mengulang otomatis tanpa menyentuh save.
+
+## Peningkatan
+
+- **Paket demo.** public/data/demo.json memilih bab dan durasi (bawaan b01, 10 menit); HUD menampilkan hitung mundur, waktu habis memuat ulang halaman untuk pengunjung berikutnya, dan menyimpan dinonaktifkan supaya sesi lomba tidak menimpa progres asli.
+- **Tes.** Lima tes unit mencakup cadangan parsing konfigurasi, batas menit, dan format hitung mundur.
+
 ## v64.0.0
 
 Papan bukti kini punya deduksi: hubungkan dua petunjuk untuk membuka kesimpulan, yang tersimpan ke jurnal.

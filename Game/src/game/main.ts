@@ -18,6 +18,8 @@ import { captionDirection, captionKeyFor, type CaptionDirection } from './captio
 import { createFlashlight } from './flashlight.js';
 import { conscienceTone } from './conscience.js';
 import { buildContinueRecap, type ContinueRecap } from './recap.js';
+import { assetUrl } from '../core/paths.js';
+import { DemoConfig, formatCountdown, parseDemoConfig } from './demo.js';
 import { gameState } from './state.js';
 import { endingsProfile } from './endingsProfile.js';
 import { scriptRunner, ScriptOperation } from './scriptRunner.js';
@@ -91,6 +93,10 @@ export class Game {
   private lastMusicLevel = -1;
   private flashlight: THREE.SpotLight | null = null;
   private flashlightCone: THREE.Mesh | null = null;
+  /** Mode demo aktif (?demo=1): hitung mundur dan reset otomatis. */
+  private demo: { config: DemoConfig; remaining: number; lastShown: number; ended: boolean } | null = null;
+  /** Konfigurasi demo yang dibaca sebelum boot; null bila bukan mode demo. */
+  private demoConfig: DemoConfig | null = null;
 
   /** Penangan global yang disimpan supaya dispose() benar-benar bisa melepasnya. */
   private readonly boundHandleGlobalKeys = (event: KeyboardEvent): void => this.handleGlobalKeys(event);
@@ -176,7 +182,23 @@ export class Game {
       this.showToast(t('ui.storageFallback'), t('ui.storageFallbackDesc'), 8000);
     }
     this.setupEventListeners();
+    // ?demo=1: baca konfigurasi demo sebelum boot supaya menu bisa dilewati.
+    await this.loadDemoConfig();
     this.startBootSequence();
+  }
+
+  /**
+   * Mode demo / lomba dipasang lewat ?demo=1: bab dan batas waktunya dari
+   * public/data/demo.json (bawaan b01, 10 menit).
+   */
+  private async loadDemoConfig(): Promise<void> {
+    if (new URLSearchParams(location.search).get('demo') !== '1') return;
+    try {
+      const response = await fetch(assetUrl('data/demo.json'));
+      this.demoConfig = parseDemoConfig(response.ok ? await response.json() : null);
+    } catch {
+      this.demoConfig = parseDemoConfig(null);
+    }
   }
 
   /**
@@ -834,6 +856,11 @@ export class Game {
   }
 
   private showMainMenu(): void {
+    // Mode demo: menu dilewati sekali, langsung masuk bab demo.
+    if (this.demoConfig && !this.demo) {
+      void this.startDemo(this.demoConfig);
+      return;
+    }
     this.gameState = 'menu';
     this.overlayActive = false;
     // Quitting from the pause menu has to actually tear gameplay down, otherwise
@@ -848,6 +875,52 @@ export class Game {
     audioManager.stopAll();
     this.mainMenu?.refresh();
     this.showScreen(this.mainMenu!);
+  }
+
+  /** Mulai sesi demo: bab dari konfigurasi, hitung mundur, tanpa menulis save. */
+  private async startDemo(config: DemoConfig): Promise<void> {
+    gameState.reset();
+    this.demo = { config, remaining: config.minutes * 60, lastShown: -1, ended: false };
+    await this.startChapter(config.chapter);
+    if (!this.demo) return;
+    if (gameState.get('currentChapter') !== config.chapter) {
+      // Bab demo tidak bisa dimuat: jangan biarkan timer berjalan di menu.
+      this.demo = null;
+      this.demoConfig = null;
+      this.hud?.setDemoTimer(null);
+      return;
+    }
+    this.hud?.setDemoTimer(formatCountdown(Math.ceil(this.demo.remaining)));
+  }
+
+  /** Hitung mundur demo; dipanggil tiap frame selama bermain. */
+  private updateDemoClock(deltaTime: number): void {
+    const demo = this.demo;
+    if (!demo || demo.ended) return;
+    demo.remaining -= deltaTime;
+    const seconds = Math.max(0, Math.ceil(demo.remaining));
+    if (seconds !== demo.lastShown) {
+      demo.lastShown = seconds;
+      this.hud?.setDemoTimer(formatCountdown(seconds));
+    }
+    if (demo.remaining <= 0) this.endDemo();
+  }
+
+  /**
+   * Waktu demo habis: permainan dihentikan lalu halaman dimuat ulang otomatis
+   * (URL ?demo=1 tetap ada, jadi demo kembali ke awal untuk pengunjung
+   * berikutnya). Save tidak pernah ditulis selama demo.
+   */
+  private endDemo(): void {
+    const demo = this.demo;
+    if (!demo || demo.ended) return;
+    demo.ended = true;
+    this.demoConfig = null;
+    this.hud?.setDemoTimer(null);
+    this.engine?.stop();
+    audioManager.stopAll();
+    this.showToast(t('demo.title'), t('demo.finished'), 6000);
+    window.setTimeout(() => location.reload(), 6500);
   }
 
   /** Warga yang terjadwal di scene ini disapa lewat teks sensorik singkat. */
@@ -922,6 +995,10 @@ export class Game {
   }
 
   private async saveToSlotFromUI(slotId: string): Promise<void> {
+    if (this.demo) {
+      this.showToast(t('demo.title'), t('demo.noSave'), 3000);
+      return;
+    }
     await this.saveFlow?.saveToSlot(slotId);
   }
 
@@ -947,6 +1024,9 @@ export class Game {
 
   /** Autosave per bab (awal & akhir): state penuh ke slot `autosave`. */
   private async performAutoSave(): Promise<void> {
+    // Mode demo tidak menulis save: progres pemain asli di perangkat ini
+    // tidak boleh tertimpa oleh sesi lomba.
+    if (this.demo) return;
     await this.saveFlow?.autoSave();
   }
 
@@ -1146,6 +1226,7 @@ export class Game {
 
     const busy = this.overlayActive || gameState.get('inDialog') || this.qteActive;
     interactionManager.setEnabled(!busy);
+    this.updateDemoClock(deltaTime);
 
     // Animasi pandangan (bangun, menghadap lawan bicara) maju tanpa syarat:
     // momen itu justru terjadi saat dialog mengunci WASD dan menoleh.

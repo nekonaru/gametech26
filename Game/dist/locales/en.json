@@ -33,6 +33,11 @@
     "no": "no",
     "other": "other"
   },
+  "demo": {
+    "title": "Demo Mode",
+    "finished": "Demo time is up. Restarting from the beginning.",
+    "noSave": "Saving is disabled during demo mode."
+  },
   "settings": {
     "title": "Settings",
     "graphics": "Graphics",

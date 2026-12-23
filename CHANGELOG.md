@@ -1,3 +1,12 @@
+## v65.0.0
+
+A competition demo mode: ?demo=1 plays a configured chapter for ten minutes, shows a countdown, and resets automatically without touching saves.
+
+## Improvements
+
+- **Demo package.** public/data/demo.json picks the chapter and duration (default b01, 10 minutes); the HUD shows a countdown, time-up restarts the page for the next visitor, and saving is disabled so a kiosk session never overwrites real progress.
+- **Tests.** Five unit tests cover config parsing fallbacks, minute limits, and countdown formatting.
+
 ## v64.0.0
 
 The evidence board now has deductions: link two clues to open a conclusion, which is saved to the journal.
