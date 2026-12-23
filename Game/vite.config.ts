@@ -1,8 +1,60 @@
-import { defineConfig } from 'vite';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { defineConfig, Plugin } from 'vite';
+
+/**
+ * Service worker ada di public/ sehingga disalin apa adanya tanpa hash Vite.
+ * Suntikkan hash index.html hasil build ke nama cache-nya supaya setiap
+ * deploy memakai cache baru dan tidak mencampur aset lama dan baru.
+ */
+function serviceWorkerVersion(): Plugin {
+  return {
+    name: 'asap-sw-version',
+    apply: 'build',
+    writeBundle(options) {
+      const outDir = options.dir ?? 'dist';
+      const id = createHash('sha256')
+        .update(readFileSync(join(outDir, 'index.html')))
+        .digest('hex')
+        .slice(0, 10);
+      const swPath = join(outDir, 'sw.js');
+      writeFileSync(swPath, readFileSync(swPath, 'utf8').replace(/__BUILD_ID__/g, id));
+    }
+  };
+}
+
+/**
+ * CSP ketat lewat meta. Script inline (catatan protocol file:) diizinkan
+ * lewat hash SHA-256 yang dihitung dari isi aslinya, jadi tidak perlu
+ * 'unsafe-inline' untuk script.
+ */
+function contentSecurityPolicy(): Plugin {
+  return {
+    name: 'asap-csp',
+    transformIndexHtml(html) {
+      const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+        .map(match => `'sha256-${createHash('sha256').update(match[1]).digest('base64')}'`);
+      const csp = [
+        "default-src 'self'",
+        `script-src 'self' ${hashes.join(' ')}`.trim(),
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob:",
+        "media-src 'self' blob:",
+        "connect-src 'self' blob: data:",
+        "worker-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'"
+      ].join('; ');
+      return html.replace('<head>', `<head>\n  <meta http-equiv="Content-Security-Policy" content="${csp}">`);
+    }
+  };
+}
 
 export default defineConfig({
   root: '.',
   publicDir: 'public',
+  plugins: [contentSecurityPolicy(), serviceWorkerVersion()],
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

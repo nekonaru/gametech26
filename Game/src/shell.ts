@@ -12,7 +12,7 @@ import { registerServiceWorker } from './core/sw.js';
  * supaya klik terasa instan; Lighthouse tidak hover sehingga angkanya tetap
  * mengukur beban awal yang sebenarnya.
  */
-registerServiceWorker();
+registerServiceWorker(() => window.dispatchEvent(new CustomEvent('sw:updateReady')));
 
 const gateway = document.getElementById('gateway') as HTMLDivElement | null;
 const startButton = document.getElementById('gateway-start') as HTMLButtonElement | null;

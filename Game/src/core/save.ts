@@ -65,6 +65,8 @@ export interface SaveSlot {
   data: SaveData | null;
   thumbnail?: string;
   timestamp: number;
+  /** Entri tersimpan tapi gagal validasi: tampil di UI sebagai rusak. */
+  corrupt?: boolean;
 }
 
 const SAVE_VERSION = 1;
@@ -96,7 +98,15 @@ export class SaveManager {
       await new Promise<void>((resolve, reject) => {
         const request = indexedDB.open(DB_NAME, DB_VERSION);
         request.onerror = () => reject(request.error);
+        // Versi DB lain menahan upgrade: jangan menggantung, pindah ke fallback.
+        request.onblocked = () => reject(new Error('IndexedDB diblokir tab lain'));
         request.onsuccess = () => {
+          if (this.fallback) {
+            // onblocked sudah menolak promise ini: tutup koneksi yang telat
+            // datang supaya tidak menahan upgrade tab lain selamanya.
+            request.result.close();
+            return;
+          }
           this.db = request.result;
           resolve();
         };
@@ -142,11 +152,31 @@ export class SaveManager {
       const store = transaction.objectStore(STORE_NAME);
       const request = store.getAll();
       request.onsuccess = () => {
-        const saves: SaveSlot[] = request.result.map((save: SaveData) => this.toSaveSlot(save));
-        resolve(saves.sort((a, b) => b.timestamp - a.timestamp));
+        // Validasi sama dengan jalur fallback. Save rusak tidak dibuang
+        // diam-diam: ditandai supaya muncul di UI dan bisa dihapus pemain.
+        const saves = (request.result as SaveData[])
+          .map((save: SaveData) => this.toValidatedSlot(save))
+          .filter((slot): slot is SaveSlot => slot !== null)
+          .sort((a, b) => b.timestamp - a.timestamp);
+        resolve(saves);
       };
       request.onerror = () => reject(request.error);
     });
+  }
+
+  /** SaveData -> SaveSlot; null untuk autosave lama tanpa bab (bukan rusak). */
+  private toValidatedSlot(save: SaveData): SaveSlot | null {
+    // Save lama tanpa bab tidak bisa dilanjutkan, tapi juga bukan rusak:
+    // lewati seperti perilaku lama, jangan tampilkan sebagai "Save rusak".
+    if (!save || !save.currentChapter) return null;
+    if (this.validateSave(save)) return this.toSaveSlot(save);
+    let timestamp = 0;
+    try {
+      timestamp = new Date(save?.createdAt).getTime() || 0;
+    } catch {
+      timestamp = 0;
+    }
+    return { id: save?.id || 'unknown', label: '', data: null, timestamp, corrupt: true };
   }
 
   /** Pemetaan SaveData -> SaveSlot (dipakai jalur IndexedDB dan fallback). */
@@ -175,7 +205,8 @@ export class SaveManager {
         if (!raw) continue;
         try {
           const save = JSON.parse(raw) as SaveData;
-          if (this.validateSave(save)) saves.push(this.toSaveSlot(save));
+          const slot = this.toValidatedSlot(save);
+          if (slot) saves.push(slot);
         } catch { /* save korup: lewati */ }
       }
     } catch { /* storage mati: daftar kosong */ }
@@ -261,9 +292,12 @@ export class SaveManager {
     return new Promise((resolve, reject) => {
       const transaction = this.db!.transaction(STORE_NAME, 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
-      const request = store.put({ ...data, id });
-      request.onsuccess = () => resolve();
-      request.onerror = () => reject(request.error);
+      // Selesai saat transaksi commit, bukan saat request sukses: request
+      // bisa sukses lalu transaksi abort dan datanya hilang.
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error ?? new Error('save transaction failed'));
+      transaction.onabort = () => reject(transaction.error ?? new Error('save transaction aborted'));
+      store.put({ ...data, id });
     });
   }
 

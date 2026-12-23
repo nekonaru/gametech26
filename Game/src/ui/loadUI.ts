@@ -162,6 +162,18 @@ export class LoadGameScreen implements UIElement {
             <button class="ui-btn small delete-btn" data-action="delete" data-i18n="ui.delete"></button>
           </div>
         `;
+      } else if (slot?.corrupt) {
+        // Save tersimpan tapi gagal validasi: jangan tampil seperti slot
+        // kosong, beri label rusak dan biarkan pemain menghapusnya.
+        slotEl.innerHTML = `
+          <div class="slot-info">
+            <div class="slot-label">${escapeHtml(config.label)}</div>
+            <div class="slot-meta">${t('ui.corruptSave')}</div>
+          </div>
+          <div class="slot-actions">
+            <button class="ui-btn small delete-btn" data-action="delete" data-i18n="ui.delete"></button>
+          </div>
+        `;
       } else {
         slotEl.innerHTML = `
           <div class="slot-info">

@@ -7,21 +7,28 @@
  * - Navigasi (index.html): network-first. Reload selalu mencoba versi
  *   terbaru lebih dulu sehingga build baru langsung terdeteksi; fallback ke
  *   cache saat offline atau server tidak terjangkau.
- * - Aset sama-origin lain (JS, CSS, locale, data, audio): stale-while-
- *   revalidate. Respons instan dari cache bila ada, pembaruan berjalan di
- *   belakang layar tanpa memblokir permainan.
+ * - `data/**` dan `locales/**`: network-first juga. Nama file ini TIDAK
+ *   di-hash, jadi stale-while-revalidate bisa menyajikan JSON lama ke JS baru.
+ * - Aset sama-origin lain (JS, CSS, audio, tekstur): stale-while-revalidate.
+ *   Respons instan dari cache bila ada, pembaruan berjalan di belakang layar.
  * - Cache diisi on-demand saat pemain benar-benar memakainya, jadi audio
  *   tidak ikut terunduh sebelum dibutuhkan.
+ *
+ * `__BUILD_ID__` diganti plugin Vite dengan hash index.html hasil build, jadi
+ * setiap deploy memakai nama cache baru dan cache lama dihapus saat activate.
+ * Service worker baru sengaja TIDAK langsung mengambil alih (tanpa
+ * skipWaiting): pemain diberi tahu "versi baru tersedia" lalu memuat ulang
+ * saat siap, bukan reload paksa di tengah permainan.
  *
  * Scope mengikuti lokasi sw.js (root deployment, mis. /gametech26/ di
  * GitHub Pages) sehingga berlaku sama di build lokal dan Pages.
  */
-const CACHE = 'asap-cache-v3';
+const CACHE = 'asap-cache-__BUILD_ID__';
 const PREFIX = 'asap-';
 
 // Inti offline: dokumen + locale dasar + data kecil dimuat saat install
 // supaya permainan tetap bisa dibuka tanpa jaringan. Bab, audio, dan
-// tekstur tetap on-demand lewat stale-while-revalidate di bawah.
+// tekstur tetap on-demand lewat strategi fetch di bawah.
 const PRECACHE = [
   './',
   'index.html',
@@ -37,9 +44,6 @@ const PRECACHE = [
 ];
 
 self.addEventListener('install', (event) => {
-  // Versi baru langsung mengambil alih; aman karena strategi di atas tidak
-  // menyimpan format data yang bisa diubah antar versi.
-  self.skipWaiting();
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     const base = self.registration.scope;
@@ -63,10 +67,16 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  if (new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(navigationFirst(req));
+    return;
+  }
+  // JSON bernama tetap (data bab, locale, katalog): selalu coba jaringan.
+  if (/\/(data|locales)\//.test(url.pathname)) {
+    event.respondWith(networkFirst(req));
     return;
   }
   event.respondWith(staleWhileRevalidate(req));
@@ -95,6 +105,19 @@ async function navigationFirst(req) {
       status: 503,
       headers: { 'Content-Type': 'text/plain; charset=utf-8' }
     });
+  }
+}
+
+/** Network-first untuk JSON yang namanya tidak di-hash. */
+async function networkFirst(req) {
+  const cache = await caches.open(CACHE);
+  try {
+    const res = await fetch(req);
+    if (res && res.ok) cache.put(req, res.clone());
+    return res;
+  } catch {
+    const cached = await cache.match(req);
+    return cached || Response.error();
   }
 }
 

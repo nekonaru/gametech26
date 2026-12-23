@@ -19,6 +19,7 @@ import { interactionManager } from './interaction.js';
 import { journalManager } from './journal.js';
 import { phoneManager, PhoneMessage } from './phone.js';
 import { chapterManager } from './chapter.js';
+import { isUpdateReady } from '../core/sw.js';
 import { tensionDirector } from './tension.js';
 import { ChaseDirector, ChaseStartData } from './chase.js';
 import { StealthDirector } from './stealth.js';
@@ -177,6 +178,11 @@ export class Game {
     } catch (error) {
       console.warn('[game] gagal memigrasikan profil ending:', error);
     }
+  }
+
+  /** SW versi baru sudah menunggu: pemain yang memutuskan kapan reload. */
+  private notifyUpdateAvailable(): void {
+    this.showToast(t('ui.updateAvailable'), t('ui.updateAvailableDesc'), 6000);
   }
 
   private setupGameSystems(): void {
@@ -349,6 +355,11 @@ export class Game {
   }
 
   private setupEventListeners(): void {
+    // Versi service worker baru terpasang: beri tahu pemain, jangan reload
+    // paksa di tengah permainan. Event bisa datang sebelum main dimuat,
+    // jadi status awal diperiksa juga.
+    window.addEventListener('sw:updateReady', () => this.notifyUpdateAvailable());
+    if (isUpdateReady()) this.notifyUpdateAvailable();
     // Autosave per bab: chapter manager hanya memicu event ini; penulisan
     // state penuh (bab + naskah + jurnal + inventori) dilakukan di sini supaya
     // hasilnya selalu bisa dilanjutkan, lengkap dengan indikator singkat.
@@ -967,7 +978,12 @@ export class Game {
     try {
       gameState.deserialize(JSON.stringify(data));
     } catch (error) {
-      console.warn('Failed to deserialize save:', error);
+      // Jangan lanjut dengan state setengah jadi: beri tahu pemain dan
+      // kembali ke menu supaya bisa memilih save lain.
+      console.warn('[game] failed to deserialize save:', error);
+      this.showToast(t('ui.load'), t('ui.loadFailed'), 5000);
+      this.showMainMenu();
+      return;
     }
     if (data.chapterManager) chapterManager.deserialize(data.chapterManager);
     if (data.journal) journalManager.deserialize(data.journal);
