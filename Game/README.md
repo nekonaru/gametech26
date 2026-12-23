@@ -110,6 +110,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v50: tekstur eksternal Poly Haven diperkecil ke 512 px (2,85 MB menjadi 336 kB) lewat tools/_resize-textures.mjs, hash ledger aset diperbarui, 316 tes
 - Polish v51: model karakter patrol KayKit hanya menyimpan animasi Idle dan Walking_A (3,6 MB menjadi 390 kB), hash ledger diperbarui, 316 tes
 - Polish v52: bara_jauh memakai berkas audio yang sama dengan distant_glow (byte identik), duplikat 36 kB dihapus
+- Polish v53: logika dispose scene dipindah ke src/render/dispose.ts dan diuji (geometri, material, tekstur dilepas; cache dan sprite dipertahankan), 322 tes
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
@@ -154,7 +155,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - `tools/validate-locales.mjs` memastikan setiap kunci `text`/`prompt`/`label` di naskah tersedia di bahasa Indonesia dan Inggris, serta kedua bahasa saling simetris, tidak ada kunci mentah yang tampil di layar
 - `tools/audit-objective-guards.mjs` melaporkan operasi `objective` tanpa syarat `if` pada jalur yang bisa diulang pemain; ScriptRunner menolak id yang sudah digantikan supaya objektif maju terus
 - `tools/auto-play.js` adalah harness smoke-test tanpa pointer: memajukan simulasi sendiri, membuka dialog/puzzle, dan kini mengingat pemakaian interaktif per cakupan bab+objektif. Salin ke `dist/tools/` kalau diuji terhadap build
-- `npm test` menjalankan 316 unit test Vitest (state, settings, events, endings, endingsProfile, engine, audio keys, jadwal, crafting, stealth, echo, achievements, chapter, journal, phone, chase, tension, i18n, save, dialogue, interaction, ambience, paths, audio, input, particles, camera, lighting, textures, scenes, postprocess); `npm run test:coverage` melaporkan coverage modul inti dengan ambang baris 96 persen
+- `npm test` menjalankan 322 unit test Vitest (state, settings, events, endings, endingsProfile, engine, audio keys, jadwal, crafting, stealth, echo, achievements, chapter, journal, phone, chase, tension, i18n, save, dialogue, interaction, ambience, paths, audio, input, particles, camera, lighting, textures, scenes, postprocess); `npm run test:coverage` melaporkan coverage modul inti dengan ambang baris 96 persen
 - `tools/visual-regression.mjs` memfoto 12 view kanvas dan membandingkannya dengan baseline JPEG memakai pixelmatch; `UPDATE_BASELINE=1` menulis ulang baseline bila perubahan visual disengaja, `VISUAL_ONLY=<berkas>` membatasi pada satu view
 - `npm run lighthouse` menguji skor kategori + bobot byte terhadap budget (`LH_RUNS=3` di CI)
 - `tools/screenshot-sink.cjs` menerima screenshot in-page (POST base64 ke port 8099) untuk dokumentasi visual

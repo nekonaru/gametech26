@@ -1,3 +1,12 @@
+## v53.0.0
+
+Pembongkaran scene kini di helper yang teruji, jadi jalur dispose yang mencegah pertumbuhan memori GPU antar scene tercakup unit test.
+
+## Peningkatan
+
+- **Pembuangan teruji.** disposeObject3D pindah dari main.ts ke src/render/dispose.ts dengan enam tes: geometri, material, dan tekstur dilepas, sedangkan resource ber-cache dan geometri sprite bersama milik three dipertahankan.
+- **Terverifikasi.** Lint, 322 tes, audit konten, dan build lulus.
+
 ## v52.0.0
 
 Dua berkas audio yang byte-identik kini satu: bara_jauh memakai distant_glow, menghapus duplikat dari build.
