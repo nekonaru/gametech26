@@ -1,3 +1,12 @@
+## v66.0.0
+
+Photos can now uncover hidden traces: photographing a spot up close records a detail into the journal.
+
+## Improvements
+
+- **Photo investigation.** capturePhoto checks the anchors of the current scene against the camera at capture time; a trace within 4 m and 45 degrees of the view is written once to the journal and shown as a toast. public/data/traces.json holds ten observational traces across four scenes, with ID/EN text.
+- **Tests.** Seven unit tests cover scene filtering, distance and angle limits, best-target choice, and loader normalization.
+
 ## v65.0.0
 
 A competition demo mode: ?demo=1 plays a configured chapter for ten minutes, shows a countdown, and resets automatically without touching saves.

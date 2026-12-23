@@ -1,0 +1,74 @@
+{
+  "traces": [
+    {
+      "id": "t_sekring",
+      "scene": "rumah_dimas",
+      "anchor": "kotak_sekring",
+      "text_id": "Kabel di balik kotak sekring ditambal lakban. Kotaknya sering dibuka buru-buru.",
+      "text_en": "The wires behind the fuse box are taped over. The box has been opened in a hurry many times."
+    },
+    {
+      "id": "t_tagihan",
+      "scene": "rumah_dimas",
+      "anchor": "tumpukan_tagihan",
+      "text_id": "Tagihan bertumpuk dari beberapa bulan: penagih datang berulang, bukan sekali.",
+      "text_en": "Bills stacked from several months: the collectors came again and again, not once."
+    },
+    {
+      "id": "t_cermin",
+      "scene": "rumah_dimas",
+      "anchor": "cermin",
+      "text_id": "Debu tebal di cermin, kecuali satu garis bersih setinggi wajah: ada yang sering berdiri di sini.",
+      "text_en": "Thick dust on the mirror except one clean streak at face height: someone stands here often."
+    },
+    {
+      "id": "t_laci",
+      "scene": "rumah_dimas",
+      "anchor": "laci",
+      "text_id": "Rel laci berminyak dan licin: laci ini jauh lebih sering dibuka daripada perabot lain.",
+      "text_en": "The drawer rails are oiled and smooth: this drawer opens far more often than the other furniture."
+    },
+    {
+      "id": "t_meja_rudi",
+      "scene": "kedai_kopi",
+      "anchor": "meja_rudi",
+      "text_id": "Dua gelas di meja Rudi padahal ia datang sendiri: ia menunggu seseorang.",
+      "text_en": "Two glasses at Rudi's table though he came alone: he is waiting for someone."
+    },
+    {
+      "id": "t_foto_kedai",
+      "scene": "kedai_kopi",
+      "anchor": "foto_kedai",
+      "text_id": "Bingkai di dinding miring sedikit, tapi fotonya bersih: sering disentuh.",
+      "text_en": "The wall frame is slightly crooked, but the photo is clean: it gets touched often."
+    },
+    {
+      "id": "t_catatan_raka",
+      "scene": "hutan_api",
+      "anchor": "catatan_raka",
+      "text_id": "Kertas catatan Raka masih segar, tinta belum pudar: ditulis sebelum api padam.",
+      "text_en": "Raka's note is still fresh, the ink not faded: written before the fire died."
+    },
+    {
+      "id": "t_ponsel_raka",
+      "scene": "hutan_api",
+      "anchor": "ponsel_raka",
+      "text_id": "Layar ponsel Raka retak dari sudut, bukan tengah: pernah jatuh saat ia berlari.",
+      "text_en": "Raka's phone screen is cracked from the corner, not the middle: dropped while he was running."
+    },
+    {
+      "id": "t_perancah",
+      "scene": "proyek",
+      "anchor": "perancah",
+      "text_id": "Ikatan perancah dililit rapi, tapi satu simpul terurai: pernah dilepas cepat.",
+      "text_en": "The scaffold lashings are neat, but one knot is loose: someone untied it in a hurry."
+    },
+    {
+      "id": "t_semen",
+      "scene": "proyek",
+      "anchor": "tumpukan_semen",
+      "text_id": "Karung semen paling bawah sobek dan mengeras: tumpukan ini lama tidak disentuh.",
+      "text_en": "The bottom cement sack is torn and hardened: this pile has not been touched in a long time."
+    }
+  ]
+}

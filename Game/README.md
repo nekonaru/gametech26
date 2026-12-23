@@ -124,6 +124,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v63: builder scene menerima cuplikan cerita; foto keluarga jatuh di rumah sesudah konfrontasi dini, 365 tes
 - Polish v64: papan bukti punya deduksi, hubungkan dua petunjuk untuk membuka kesimpulan yang tersimpan di jurnal, 372 tes
 - Polish v65: mode demo lomba lewat ?demo=1 (bab dan durasi dari public/data/demo.json, hitung mundur HUD, reset otomatis, tanpa menulis save), 377 tes
+- Polish v66: foto bisa menyingkap jejak tersembunyi di dekat anchor scene (10 jejak di 4 scene), tercatat di jurnal, 384 tes
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
