@@ -1,3 +1,12 @@
+## v53.0.0
+
+Scene teardown now lives in a tested helper, so the dispose path that prevents GPU memory growth between scenes is covered by unit tests.
+
+## Improvements
+
+- **Tested disposal.** disposeObject3D moved from main.ts to src/render/dispose.ts with six tests: geometry, material and textures are released, while cached resources and three's shared sprite geometry are kept.
+- **Verified.** Lint, 322 tests, content audit, and build pass.
+
 ## v52.0.0
 
 Two byte-identical audio files are now one: bara_jauh reuses distant_glow, dropping a duplicate from the build.
