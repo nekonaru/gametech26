@@ -182,6 +182,72 @@ export function confirmAction(
   });
 }
 
+/**
+ * Pilihan satu dari beberapa opsi (mis. slot tujuan impor save).
+ * Mengembalikan `value` opsi yang dipilih, atau null bila dibatalkan.
+ */
+export function chooseAction(
+  message: string,
+  options: { title?: string; choices: Array<{ label: string; value: string }>; cancelLabel?: string }
+): Promise<string | null> {
+  return new Promise(resolve => {
+    const root = document.createElement('div');
+    root.className = 'confirm-dialog-backdrop';
+    root.innerHTML = `
+      <div class="confirm-dialog" role="dialog" aria-modal="true">
+        <div class="confirm-dialog-title">${escapeHtml(options.title ?? '')}</div>
+        <div class="confirm-dialog-message">${escapeHtml(message)}</div>
+        <div class="confirm-dialog-actions confirm-dialog-choices"></div>
+        <div class="confirm-dialog-actions">
+          <button type="button" class="ui-btn confirm-cancel"></button>
+        </div>
+      </div>
+    `;
+
+    const title = root.querySelector('.confirm-dialog-title') as HTMLElement;
+    if (!options.title) title.remove();
+    const choiceRow = root.querySelector('.confirm-dialog-choices') as HTMLElement;
+    const cancel = root.querySelector('.confirm-cancel') as HTMLButtonElement;
+    cancel.textContent = options.cancelLabel ?? t('ui.cancel');
+
+    let settled = false;
+    const finish = (value: string | null): void => {
+      if (settled) return;
+      settled = true;
+      document.removeEventListener('keydown', onKey, true);
+      root.remove();
+      resolve(value);
+    };
+
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        finish(null);
+      }
+    };
+
+    const buttons = options.choices.map(choice => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ui-btn';
+      btn.textContent = choice.label;
+      btn.addEventListener('click', () => finish(choice.value));
+      choiceRow.appendChild(btn);
+      return btn;
+    });
+
+    cancel.addEventListener('click', () => finish(null));
+    root.addEventListener('click', (e) => {
+      if (e.target === root) finish(null);
+    });
+    document.addEventListener('keydown', onKey, true);
+
+    document.body.appendChild(root);
+    buttons[0]?.focus();
+  });
+}
+
 /** Escape teks dari HTML agar pesan yang disuntikkan tetap aman. */
 export function escapeHtml(value: string): string {
   return value

@@ -179,6 +179,11 @@ export class SaveManager {
     return { id: save?.id || 'unknown', label: '', data: null, timestamp, corrupt: true };
   }
 
+  /** true bila IndexedDB tidak tersedia dan save memakai localStorage. */
+  isUsingFallback(): boolean {
+    return this.fallback;
+  }
+
   /** Pemetaan SaveData -> SaveSlot (dipakai jalur IndexedDB dan fallback). */
   private toSaveSlot(save: SaveData): SaveSlot {
     const raw = save as unknown as Record<string, unknown> & { location?: { hari?: unknown; jam?: unknown } };

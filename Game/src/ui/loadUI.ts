@@ -1,4 +1,4 @@
-import { UIElement, confirmAction, escapeHtml } from './base.js';
+import { UIElement, confirmAction, chooseAction, escapeHtml } from './base.js';
 import { i18n, t } from '../core/i18n.js';
 import { saveManager, SaveSlot } from '../core/save.js';
 
@@ -95,15 +95,29 @@ export class LoadGameScreen implements UIElement {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        void confirmAction(t('ui.importConfirm'), {
-          title: t('ui.import'), confirmLabel: t('ui.yes'), cancelLabel: t('ui.no')
-        }).then(async ok => {
-          if (!ok) return;
+        void (async () => {
+          // Pemain memilih slot tujuan; slot terisi dikonfirmasi dulu supaya
+          // impor tidak pernah menimpa progres secara diam-diam.
+          const choice = await chooseAction(t('ui.importPickSlot'), {
+            title: t('ui.import'),
+            choices: ['slot-1', 'slot-2', 'slot-3', 'slot-4', 'slot-5'].map(id => {
+              const occupied = this.slots.some(s => s.id === id && s.data);
+              const state = occupied ? t('ui.occupied') : t('ui.empty');
+              return { label: `${id.replace('slot-', 'Slot ')} (${state})`, value: id };
+            })
+          });
+          if (!choice) return;
+          if (this.slots.some(s => s.id === choice && s.data)) {
+            const overwrite = await confirmAction(t('ui.importConfirm'), {
+              title: t('ui.import'), confirmLabel: t('ui.yes'), cancelLabel: t('ui.no')
+            });
+            if (!overwrite) return;
+          }
           const status = this.element.querySelector<HTMLElement>('#load-import-status');
-          const imported = await saveManager.importSave(String(reader.result ?? ''), 'slot-1');
+          const imported = await saveManager.importSave(String(reader.result ?? ''), choice);
           if (status) status.textContent = t(imported ? 'ui.importDone' : 'ui.importFailed');
           if (imported) await this.refresh();
-        });
+        })();
       };
       reader.readAsText(file);
     };
