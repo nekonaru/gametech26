@@ -105,6 +105,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v45: audit P0 dan P1 awal diperbaiki (musik Mixkit dihapus, impor save divalidasi dan di-escape, serve.cjs dikurung di dist, kualitas adaptif mengikuti batas FPS, boot tanpa Web Audio, profil ending global, Pilih Babak tanpa save parsial), 311 tes
 - Polish v46: cache service worker berversi dengan notice update, anomali save A-03 sampai A-06, deploy menunggu CI, CSP dengan hash script inline, Actions dipin ke SHA, preconnect font mati dan PixelFont dihapus, 314 tes
 - Polish v47: impor save memilih slot tujuan dengan konfirmasi timpa, peringatan saat penyimpanan jatuh ke localStorage
+- Polish v48: bab yang gagal dimuat menawarkan Coba lagi atau Kembali, tidak lagi kembali ke menu diam-diam
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru

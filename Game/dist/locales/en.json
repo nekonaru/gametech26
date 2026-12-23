@@ -149,6 +149,7 @@
     "storageFallback": "Primary storage unavailable",
     "storageFallbackDesc": "Progress is stored only in this browser's localStorage.",
     "loadFailed": "Save failed to load. Returning to menu.",
+    "retry": "Try again",
     "corruptSave": "Corrupted save, cannot be loaded.",
     "updateAvailable": "A new version is available",
     "updateAvailableDesc": "Reload the page when ready to use the latest version.",

@@ -1,3 +1,11 @@
+## v48.0.0
+
+A failed chapter load now asks the player whether to retry instead of dropping back to the menu silently.
+
+## Improvements
+
+- **Chapter load recovery.** When a chapter fails to load, a dialog offers Try again or Back; retry re-runs the same chapter load and back returns to the main menu.
+
 ## v47.0.0
 
 Save imports now let the player pick the destination slot, and blocked storage is announced instead of silently limiting saves.
