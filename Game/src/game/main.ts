@@ -1106,8 +1106,19 @@ export class Game {
     if (gameState.get('currentChapter') !== chapterId) {
       // loadChapter menelan errornya sendiri; jangan masuk mode bermain tanpa
       // naskah (objektif basi, tanpa interaktif, chapterEnd memicu ending).
-      console.error('[game] gagal memuat bab', chapterId, '- kembali ke menu');
+      console.error('[game] gagal memuat bab', chapterId);
       await TransitionLayer.fadeIn(600);
+      // F-06: jangan kembali ke menu diam-diam. Pemain boleh mencoba lagi
+      // (mis. fetch bab gagal sementara) atau kembali.
+      const retry = await confirmAction(t('ui.loadFailed'), {
+        title: t('ui.load'),
+        confirmLabel: t('ui.retry'),
+        cancelLabel: t('ui.back')
+      });
+      if (retry) {
+        await this.startChapter(chapterId);
+        return;
+      }
       this.showMainMenu();
       return;
     }
