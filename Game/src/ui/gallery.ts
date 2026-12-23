@@ -1,12 +1,15 @@
-import { UIElement, createSelect } from './base.js';
+import { UIElement, createSelect, escapeHtml } from './base.js';
 import { i18n, t } from '../core/i18n.js';
 import { achievementManager } from '../core/achievements.js';
+import { buildChoiceTrail, hasUnlocked, TRAIL_OTHER, type TrailNode } from '../game/choiceTrail.js';
 
 export interface EndingData {
   id: string;
   name: string;
   description: string;
   unlocked: boolean;
+  /** Syarat cabang dari endings.json; dipakai peta jejak pilihan. */
+  requirements?: Record<string, unknown>;
   playthroughDate?: string;
   stats?: {
     playtime: number;
@@ -46,6 +49,10 @@ export class GalleryScreen implements UIElement {
           <span class="gallery-filter-slot"></span>
         </header>
         <div class="gallery-grid" id="gallery-grid"></div>
+        <section class="gallery-trail" id="gallery-trail">
+          <h3 data-i18n="ending.trail"></h3>
+          <div class="trail-tree" id="trail-tree"></div>
+        </section>
         <section class="gallery-achievements" id="gallery-achievements">
           <h3 data-i18n="achievements.title"></h3>
           <div class="achievement-list" id="achievement-list"></div>
@@ -78,6 +85,7 @@ export class GalleryScreen implements UIElement {
     });
     this.renderEndings();
     this.renderAchievements();
+    this.renderTrail();
   }
 
   show(): void {
@@ -86,6 +94,7 @@ export class GalleryScreen implements UIElement {
     this.setupListeners();
     this.renderEndings();
     this.renderAchievements();
+    this.renderTrail();
   }
 
   private renderAchievements(): void {
@@ -147,6 +156,7 @@ export class GalleryScreen implements UIElement {
   setEndings(endings: EndingData[]): void {
     this.endings = endings;
     this.renderEndings();
+    this.renderTrail();
   }
 
   private renderEndings(): void {
@@ -188,9 +198,62 @@ export class GalleryScreen implements UIElement {
     });
   }
 
+  /**
+   * Peta jejak pilihan: pohon cabang dari syarat ending asli. Cabang tanpa
+   * ending terbuka disamarkan supaya galeri tidak membocorkan jalan cerita.
+   */
+  private renderTrail(): void {
+    const host = this.element.querySelector('#trail-tree');
+    const section = this.element.querySelector('#gallery-trail') as HTMLElement | null;
+    if (!host || !section) return;
+    const trail = buildChoiceTrail(this.endings.map(e => ({
+      id: e.id,
+      unlocked: e.unlocked,
+      requirements: e.requirements ?? {}
+    })));
+    if (!trail) {
+      section.classList.add('hidden');
+      host.innerHTML = '';
+      return;
+    }
+    section.classList.remove('hidden');
+    host.innerHTML = `<ul class="trail-children root">${this.trailNodeHtml(trail)}</ul>`;
+  }
+
+  private trailNodeHtml(node: TrailNode): string {
+    const value = node.value !== null
+      ? `<span class="trail-value">${escapeHtml(this.trailValueLabel(node.value))}</span>`
+      : '';
+    if (node.ending) {
+      const unlocked = node.ending.unlocked;
+      const ending = this.endings.find(e => e.id === node.ending?.id);
+      const name = unlocked ? (ending?.name ?? node.ending.id) : '???';
+      return `<li class="trail-node leaf ${unlocked ? 'unlocked' : 'locked'}">
+        ${value}<span class="trail-leaf">${escapeHtml(name)}</span>
+      </li>`;
+    }
+    const unlocked = hasUnlocked(node);
+    const key = node.key
+      ? `<span class="trail-key${unlocked ? '' : ' masked'}">${escapeHtml(unlocked ? node.key : '???')}</span>`
+      : '';
+    const children = node.children.map(child => this.trailNodeHtml(child)).join('');
+    return `<li class="trail-node branch${unlocked ? '' : ' masked'}">
+      ${value}${key}
+      <ul class="trail-children">${children}</ul>
+    </li>`;
+  }
+
+  private trailValueLabel(value: string): string {
+    if (value === 'true') return t('trail.yes');
+    if (value === 'false') return t('trail.no');
+    if (value === TRAIL_OTHER) return t('trail.other');
+    return value;
+  }
+
   private showDetail(ending: EndingData): void {
     this.currentEnding = ending;
     const grid = this.element.querySelector('#gallery-grid') as HTMLElement;
+    const trail = this.element.querySelector('#gallery-trail') as HTMLElement;
     const detail = this.element.querySelector('#gallery-detail') as HTMLElement;
     const name = detail.querySelector('.detail-name');
     const desc = detail.querySelector('.detail-description');
@@ -201,6 +264,7 @@ export class GalleryScreen implements UIElement {
     const date = detail.querySelector('.stat-value.date');
 
     grid?.classList.add('hidden');
+    trail?.classList.add('hidden');
     detail?.classList.remove('hidden');
 
     if (name) name.textContent = ending.name;
@@ -219,8 +283,10 @@ export class GalleryScreen implements UIElement {
 
   private showGrid(): void {
     const grid = this.element.querySelector('#gallery-grid') as HTMLElement;
+    const trail = this.element.querySelector('#gallery-trail') as HTMLElement;
     const detail = this.element.querySelector('#gallery-detail') as HTMLElement;
     grid?.classList.remove('hidden');
+    trail?.classList.remove('hidden');
     detail?.classList.add('hidden');
     this.currentEnding = null;
   }

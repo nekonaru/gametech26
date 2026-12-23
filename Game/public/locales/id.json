@@ -28,6 +28,11 @@
       "right": "kanan"
     }
   },
+  "trail": {
+    "yes": "ya",
+    "no": "tidak",
+    "other": "lainnya"
+  },
   "settings": {
     "title": "Pengaturan",
     "graphics": "Grafik",
@@ -402,6 +407,7 @@
     "locked": "Belum terbuka",
     "filterAll": "Semua",
     "gallery": "Galeri Ending",
+    "trail": "Jejak Pilihan",
     "replay": "Main Ulang",
     "chapterSelect": "Pilih Babak",
     "chaptersDone": "bab selesai",

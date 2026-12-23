@@ -1,3 +1,12 @@
+## v61.0.0
+
+The ending gallery now includes a choice trail map: a branch tree derived from each ending's real requirements, with locked branches masked.
+
+## Improvements
+
+- **Choice trail.** buildChoiceTrail groups the 27 endings by the variables that actually separate them (coverage first, then distinct values), never repeating a key on one path, and the gallery renders it as a nested tree where nodes without an unlocked ending show as masked.
+- **Tests.** 8 unit tests cover splitting, missing variables, determinism, depth limit, and masking, for 356 tests total.
+
 ## v60.0.0
 
 Smoke, screen edge warmth, and whisper volume now drift with the story's conscience and conviction values, with no numbers on screen.

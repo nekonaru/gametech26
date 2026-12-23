@@ -1385,6 +1385,33 @@ input[type="checkbox"].ui-checkbox {
 .ending-icon { font-size: 32px; margin-bottom: 8px; }
 .ending-name { font-size: 14px; font-weight: bold; margin-bottom: 4px; }
 .ending-status { font-size: 10px; color: var(--clr-fg2); }
+/*
+ * Peta jejak pilihan: pohon bersarang dengan garis penghubung. Cabang yang
+ * belum punya ending terbuka ditampilkan samar oleh kelas .masked.
+ */
+.gallery-trail {
+  padding: 16px 24px;
+  border-top: 1px solid var(--clr-border);
+}
+.gallery-trail h3 { font-size: 14px; margin-bottom: 10px; }
+.trail-children { list-style: none; margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--clr-border); }
+.trail-children.root { margin-left: 0; padding-left: 0; border-left: 0; }
+.trail-node { position: relative; padding: 3px 0 3px 12px; font-size: 13px; }
+.trail-node::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 14px;
+  width: 8px;
+  border-top: 1px solid var(--clr-border);
+}
+.trail-children.root > .trail-node { padding-left: 0; }
+.trail-children.root > .trail-node::before { display: none; }
+.trail-key { color: var(--clr-accent); }
+.trail-value { color: var(--clr-fg2); margin-right: 6px; }
+.trail-value::after { content: ':'; }
+.trail-node.masked > .trail-key { color: var(--clr-fg2); opacity: 0.6; }
+.trail-node.leaf.unlocked .trail-leaf { color: var(--clr-success); }
+.trail-node.leaf.locked .trail-leaf { color: var(--clr-fg2); opacity: 0.6; }
 .gallery-detail { padding: 24px; overflow-y: auto; }
 .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
 .stat { background: var(--clr-bg); padding: 8px; border: 1px solid var(--clr-border); }

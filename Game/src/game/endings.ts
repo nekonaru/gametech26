@@ -12,6 +12,8 @@ export interface EndingResult {
   joyFound: boolean;
   cukongInvestigated: boolean;
   epilog: string;
+  /** Syarat cabang dari endings.json, untuk peta jejak pilihan. */
+  requirements?: Record<string, unknown>;
 }
 
 export class EndingManager {
@@ -67,7 +69,10 @@ export class EndingManager {
       rudiFate: pick(item, 'rudiFate'),
       joyFound: !!item.joyFound,
       cukongInvestigated: !!item.cukongInvestigated,
-      epilog: pick(item, 'epilog')
+      epilog: pick(item, 'epilog'),
+      requirements: (item.requirements && typeof item.requirements === 'object')
+        ? item.requirements as Record<string, unknown>
+        : {}
     }));
 
     if (!built.length) return;

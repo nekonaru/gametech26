@@ -1,3 +1,12 @@
+## v61.0.0
+
+Galeri ending kini punya peta jejak pilihan: pohon cabang dari syarat asli tiap ending, dengan cabang yang belum terbuka disamarkan.
+
+## Peningkatan
+
+- **Jejak pilihan.** buildChoiceTrail mengelompokkan 27 ending menurut variabel yang benar-benar membedakan mereka (cakupan dulu, lalu jumlah nilai), tidak pernah mengulang key di satu jalur, dan galeri merendernya sebagai pohon bersarang di mana node tanpa ending terbuka tampil samar.
+- **Tes.** 8 tes unit mencakup pembelahan, variabel yang tidak ada, determinisme, batas kedalaman, dan penyamaran, total 356 tes.
+
 ## v60.0.0
 
 Asap, kehangatan tepi layar, dan volume bisikan kini bergeser mengikuti nilai nurani dan keyakinan cerita, tanpa angka di layar.
