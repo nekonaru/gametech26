@@ -4,6 +4,10 @@ import { settingsManager } from '../core/settings.js';
 import { saveManager, SaveSlot } from '../core/save.js';
 import { gameState } from '../game/state.js';
 import { endingsProfile } from '../game/endingsProfile.js';
+import { assetUrl } from '../core/paths.js';
+
+/** Versi build dari package.json lewat define Vite; kosong di luar build. */
+const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '';
 
 export class MainMenuScreen implements UIElement {
   element: HTMLElement;
@@ -36,8 +40,8 @@ export class MainMenuScreen implements UIElement {
         <div class="menu-overlay"></div>
       </div>
       <div class="menu-content">
-        <h1 class="menu-title" data-i18n="prologue.title">ASAP YANG TAK PADAM</h1>
-        <div class="menu-version">v49.0.0</div>
+        <img class="menu-logo" src="${assetUrl('assets/brand/logo-title.webp')}" alt="Asap yang Tak Padam" width="760" height="1125">
+        <div class="menu-version">${APP_VERSION ? `v${APP_VERSION}` : ''}</div>
         <nav class="menu-nav">
           <button id="menu-start" class="ui-btn menu-item primary" data-i18n="menu.start"></button>
           <button id="menu-continue" class="ui-btn menu-item" data-i18n="menu.continue" disabled></button>

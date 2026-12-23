@@ -1,7 +1,26 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, Plugin } from 'vite';
+
+/**
+ * Versi aplikasi satu sumber: package.json. Disuntik ke bundle sebagai
+ * `__APP_VERSION__` dan ke index.html lewat token `%APP_VERSION%`, jadi
+ * menaikkan versi tidak lagi perlu menyunting HTML dan menu satu per satu.
+ */
+const APP_VERSION = (JSON.parse(
+  readFileSync(fileURLToPath(new URL('package.json', import.meta.url)), 'utf8')
+) as { version: string }).version;
+
+function appVersion(version: string): Plugin {
+  return {
+    name: 'asap-app-version',
+    transformIndexHtml(html) {
+      return html.replaceAll('%APP_VERSION%', version);
+    }
+  };
+}
 
 /**
  * Service worker ada di public/ sehingga disalin apa adanya tanpa hash Vite.
@@ -56,7 +75,10 @@ function contentSecurityPolicy(): Plugin {
 export default defineConfig({
   root: '.',
   publicDir: 'public',
-  plugins: [contentSecurityPolicy(), serviceWorkerVersion()],
+  define: {
+    __APP_VERSION__: JSON.stringify(APP_VERSION)
+  },
+  plugins: [contentSecurityPolicy(), serviceWorkerVersion(), appVersion(APP_VERSION)],
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

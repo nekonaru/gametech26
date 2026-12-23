@@ -1,6 +1,7 @@
 import { UIElement } from './base.js';
 import { i18n, t } from '../core/i18n.js';
 import { settingsManager } from '../core/settings.js';
+import { assetUrl } from '../core/paths.js';
 
 export class BootScreen implements UIElement {
   element: HTMLElement;
@@ -21,7 +22,7 @@ export class BootScreen implements UIElement {
     div.className = 'screen boot-screen';
     div.innerHTML = `
       <div class="boot-content">
-        <div class="boot-title">ASAP YANG TAK PADAM</div>
+        <img class="boot-logo" src="${assetUrl('assets/brand/logo-title.webp')}" alt="Asap yang Tak Padam" width="760" height="1125">
         <div class="boot-subtitle" data-i18n="ui.contentWarning"></div>
         <div class="boot-warning" data-i18n="ui.contentWarningText"></div>
         <div class="boot-buttons">

@@ -1,3 +1,12 @@
+## v68.0.0
+
+Logo kini tampil di tempat yang semestinya, favicon terbaca di 16 px, dan versi diambil dari package.json alih-alih string yang disunting manual.
+
+## Peningkatan
+
+- **Logo di seluruh shell.** Gerbang awal, layar muat, peringatan konten, dan menu utama menampilkan lockup lentera; favicon dan ICO memakai lentera saja di tile gelap membulat supaya tanda terbaca di 16 px.
+- **Satu sumber versi.** Vite menyuntik versi package.json ke index.html (%APP_VERSION%) dan bundle (__APP_VERSION__), menggantikan string manual, termasuk v49 yang basi di menu utama.
+
 ## v67.0.0
 
 Logo baru: lentera dengan asap melengkung jadi tanda tanya menggantikan lilin di ikon, aset PWA, dan layar awal.
