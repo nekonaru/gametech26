@@ -1,3 +1,11 @@
+## v48.0.0
+
+Bab yang gagal dimuat kini menanyakan pemain untuk mencoba lagi alih-alih kembali ke menu diam-diam.
+
+## Peningkatan
+
+- **Pemulihan muat bab.** Saat bab gagal dimuat, dialog menawarkan Coba lagi atau Kembali; coba lagi mengulang muat bab yang sama dan kembali membuka menu utama.
+
 ## v47.0.0
 
 Impor save kini membiarkan pemain memilih slot tujuan, dan penyimpanan yang diblokir diberitahukan alih-alih membatasi save diam-diam.
