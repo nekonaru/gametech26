@@ -224,6 +224,30 @@ describe('AudioManager', () => {
     expect(m.getAudioContext()).toBe(contexts[0]!);
   });
 
+  it('initialize tanpa AudioContext tidak melempar dan permainan tetap tanpa suara', async () => {
+    vi.stubGlobal('window', {});
+    const m = new AudioManager();
+    await expect(m.initialize()).resolves.toBeUndefined();
+    expect(m.getAudioContext()).toBeNull();
+    expect(m.play('wind_low')).toBeNull();
+    expect(m.getState()).toBe('closed');
+  });
+
+  it('konstruktor AudioContext yang melempar ditangani tanpa menggagalkan boot', async () => {
+    vi.stubGlobal('window', {
+      AudioContext: class {
+        constructor() {
+          throw new Error('diblokir');
+        }
+      }
+    });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const m = new AudioManager();
+    await expect(m.initialize()).resolves.toBeUndefined();
+    expect(m.getAudioContext()).toBeNull();
+    expect(warn).toHaveBeenCalled();
+  });
+
   it('loadAudio mengunduh sekali, deduplikasi inflight, dan gagal tanpa buffer', async () => {
     const m = new AudioManager();
     await m.initialize();

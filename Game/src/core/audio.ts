@@ -47,7 +47,16 @@ export class AudioManager {
     if (this.audioContext) return;
     const Ctor = window.AudioContext
       || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    this.audioContext = new (Ctor as typeof AudioContext)();
+    // Browser tanpa Web Audio sama sekali: jangan gagalkan boot, cukup tanpa suara.
+    if (!Ctor) return;
+    try {
+      this.audioContext = new Ctor();
+    } catch (error) {
+      // Konteks bisa diblokir (mis. kebijakan privasi ketat): permainan tetap jalan.
+      console.warn('[audio] Web Audio tidak tersedia, lanjut tanpa suara:', error);
+      this.audioContext = null;
+      return;
+    }
     this.masterGain = this.audioContext.createGain();
     this.masterGain.connect(this.audioContext.destination);
     this.masterGain.gain.value = this.config.masterVolume;
