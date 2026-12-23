@@ -1,3 +1,12 @@
+## v64.0.0
+
+The evidence board now has deductions: link two clues to open a conclusion, which is saved to the journal.
+
+## Improvements
+
+- **Deductive board.** The board lists the player's clues in two pickers; matching pairs from public/data/deductions.json (five conclusions grounded in the clue texts) open a conclusion, while wrong pairs get a short hint. Opened conclusions are written once to the journal, so they survive reloads.
+- **Tests.** Seven unit tests cover unordered pairs, duplicate links, invalid data, loader normalization, and failure paths.
+
 ## v63.0.0
 
 Revisited rooms can now change with the story: scene builders receive a story snapshot, and the house shows a fallen family photo after the early confrontation.

@@ -1178,6 +1178,18 @@ input[type="checkbox"].ui-checkbox {
   cursor: pointer; font-size: 14px;
 }
 .board-actions { display: flex; gap: 8px; padding: 16px; justify-content: flex-end; border-top: 1px solid var(--clr-border); }
+/*
+ * Papan deduksi: dua pilihan clue, tombol hubungkan, dan daftar kesimpulan
+ * yang sudah terbuka. Teks kesimpulan juga masuk ke jurnal sebagai catatan.
+ */
+.deduction-panel { padding: 16px; border-top: 1px solid var(--clr-border); display: flex; flex-direction: column; gap: 8px; }
+.deduction-panel h3 { font-size: 14px; }
+.deduction-hint { font-size: 12px; color: var(--clr-fg2); }
+.deduction-picks { display: flex; gap: 8px; flex-wrap: wrap; }
+.deduction-picks select { flex: 1 1 160px; min-width: 0; }
+.deduction-feedback { min-height: 16px; font-size: 12px; color: var(--clr-danger); }
+.deduction-list { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.deduction-list li { padding: 6px 8px; background: var(--clr-bg); border: 1px solid var(--clr-border); border-left: 3px solid var(--clr-accent); }
 
 /* Papan petunjuk bisa diisi lewat ketuk (drag & drop tidak jalan di sentuhan):
    ketuk petunjuk untuk memilih, ketuk kategori untuk menempel. */

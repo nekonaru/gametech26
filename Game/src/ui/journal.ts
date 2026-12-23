@@ -1,6 +1,7 @@
 import { UIElement, escapeHtml } from './base.js';
 import { i18n, t } from '../core/i18n.js';
 import { eventBus } from '../core/events.js';
+import { DeductionBoard, type Deduction } from '../game/deductions.js';
 
 export class JournalScreen implements UIElement {
   element: HTMLElement;
@@ -240,10 +241,18 @@ export class EvidenceBoardScreen implements UIElement {
   private connections: Map<string, string[]> = new Map();
   private selectedClue: string | null = null;
   private dropzonesBound = false;
+  /** Papan deduksi: pasangan clue yang membuka kesimpulan. */
+  private deductionBoard: DeductionBoard | null = null;
+  private onDeduction: (deduction: Deduction) => void;
 
-  constructor(onClose: () => void, onSolve: (connections: Map<string, string[]>) => void) {
+  constructor(
+    onClose: () => void,
+    onSolve: (connections: Map<string, string[]>) => void,
+    onDeduction: (deduction: Deduction) => void = () => undefined
+  ) {
     this.onClose = onClose;
     this.onSolve = onSolve;
+    this.onDeduction = onDeduction;
     this.element = this.createElement();
     this.updateText();
     i18n.subscribe(() => this.updateText());
@@ -275,6 +284,17 @@ export class EvidenceBoardScreen implements UIElement {
           <button id="board-solve" class="ui-btn primary" data-i18n="ui.confirm"></button>
           <button id="board-reset" class="ui-btn secondary" data-i18n="ui.cancel"></button>
         </div>
+        <div class="deduction-panel">
+          <h3 data-i18n="journal.conclusions"></h3>
+          <p class="deduction-hint" data-i18n="journal.linkHint"></p>
+          <div class="deduction-picks">
+            <select id="deduction-a" data-i18n-aria="journal.pickClue"></select>
+            <select id="deduction-b" data-i18n-aria="journal.pickClue"></select>
+            <button id="deduction-link" class="ui-btn" data-i18n="journal.linkClues"></button>
+          </div>
+          <p id="deduction-feedback" class="deduction-feedback" aria-live="polite"></p>
+          <ul id="deduction-list" class="deduction-list"></ul>
+        </div>
       </div>
     `;
     return div;
@@ -285,6 +305,11 @@ export class EvidenceBoardScreen implements UIElement {
       const key = el.getAttribute('data-i18n');
       if (key) el.textContent = t(key);
     });
+    this.element.querySelectorAll<HTMLElement>('[data-i18n-aria]').forEach(el => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (key) el.setAttribute('aria-label', t(key));
+    });
+    this.renderDeductionList();
   }
 
   show(): void {
@@ -319,6 +344,61 @@ export class EvidenceBoardScreen implements UIElement {
     this.render();
   }
 
+  /**
+   * Pasang data kesimpulan. `foundTexts` adalah teks catatan jurnal yang sudah
+   * dimiliki pemain: kesimpulan yang pernah dibuka (bahkan sebelum reload)
+   * ditandai terbuka lagi supaya tidak dobel.
+   */
+  setDeductions(deductions: Deduction[], foundTexts: string[] = []): void {
+    this.deductionBoard = new DeductionBoard(deductions);
+    const known = new Set(foundTexts);
+    for (const deduction of deductions) {
+      if (known.has(deduction.conclusionId) || known.has(deduction.conclusionEn)) {
+        this.deductionBoard.link(deduction.pair[0], deduction.pair[1]);
+      }
+    }
+    const feedback = this.element.querySelector('#deduction-feedback');
+    if (feedback) feedback.textContent = '';
+    this.renderDeductionList();
+  }
+
+  private linkDeductions = (): void => {
+    const a = (this.element.querySelector('#deduction-a') as HTMLSelectElement | null)?.value ?? '';
+    const b = (this.element.querySelector('#deduction-b') as HTMLSelectElement | null)?.value ?? '';
+    const feedback = this.element.querySelector('#deduction-feedback');
+    const result = this.deductionBoard?.link(a, b) ?? null;
+    if (!result) {
+      if (feedback) feedback.textContent = t('journal.noLink');
+      return;
+    }
+    if (feedback) feedback.textContent = '';
+    if (result.isNew) this.onDeduction(result.deduction);
+    this.renderDeductionList();
+  };
+
+  private renderDeductions(): void {
+    const options = this.clues
+      .map(id => `<option value="${escapeHtml(id)}">${escapeHtml(this.clueTitles.get(id) || id)}</option>`)
+      .join('');
+    for (const sel of ['#deduction-a', '#deduction-b']) {
+      const select = this.element.querySelector(sel) as HTMLSelectElement | null;
+      if (!select) continue;
+      const previous = select.value;
+      select.innerHTML = `<option value="">${escapeHtml(t('journal.pickClue'))}</option>${options}`;
+      if (this.clues.includes(previous)) select.value = previous;
+    }
+    this.renderDeductionList();
+  }
+
+  private renderDeductionList(): void {
+    const list = this.element.querySelector('#deduction-list');
+    if (!list || !this.deductionBoard) return;
+    const english = i18n.getLocale() === 'en';
+    list.innerHTML = this.deductionBoard.getFound()
+      .map(d => `<li>${escapeHtml(english ? d.conclusionEn : d.conclusionId)}</li>`)
+      .join('');
+  }
+
   private onSolveClick = (): void => {
     this.selectedClue = null;
     this.updateSelection();
@@ -334,6 +414,7 @@ export class EvidenceBoardScreen implements UIElement {
     closeBtn?.addEventListener('click', this.onClose);
     solveBtn?.addEventListener('click', this.onSolveClick);
     resetBtn?.addEventListener('click', this.onResetClick);
+    this.element.querySelector('#deduction-link')?.addEventListener('click', this.linkDeductions);
   }
 
   private removeListeners(): void {
@@ -344,6 +425,7 @@ export class EvidenceBoardScreen implements UIElement {
     closeBtn?.removeEventListener('click', this.onClose);
     solveBtn?.removeEventListener('click', this.onSolveClick);
     resetBtn?.removeEventListener('click', this.onResetClick);
+    this.element.querySelector('#deduction-link')?.removeEventListener('click', this.linkDeductions);
   }
 
   private resetBoard(): void {
@@ -381,6 +463,7 @@ export class EvidenceBoardScreen implements UIElement {
 
     this.updateSelection();
     this.setupDragDrop();
+    this.renderDeductions();
   }
 
   private updateSelection(): void {

@@ -1,3 +1,12 @@
+## v64.0.0
+
+Papan bukti kini punya deduksi: hubungkan dua petunjuk untuk membuka kesimpulan, yang tersimpan ke jurnal.
+
+## Peningkatan
+
+- **Papan deduktif.** Papan menampilkan petunjuk pemain di dua pemilih; pasangan yang cocok dari public/data/deductions.json (lima kesimpulan yang bersandar pada teks petunjuk) membuka kesimpulan, sedangkan pasangan salah diberi petunjuk singkat. Kesimpulan yang dibuka ditulis sekali ke jurnal, jadi bertahan sesudah reload.
+- **Tes.** Tujuh tes unit mencakup pasangan tak berurutan, tautan ganda, data rusak, normalisasi loader, dan jalur gagal.
+
 ## v63.0.0
 
 Ruang yang dikunjungi ulang kini bisa berubah mengikuti cerita: builder scene menerima cuplikan cerita, dan rumah menampilkan foto keluarga yang jatuh sesudah konfrontasi dini.

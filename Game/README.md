@@ -122,6 +122,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v61: peta jejak pilihan 27 ending di galeri, diturunkan dari syarat endings.json, cabang terkunci disamarkan, 356 tes
 - Polish v62: alur save/load dipindah ke src/game/saveFlow.ts dengan dependensi yang bisa diganti dan delapan tes unit, main.ts turun 65 baris, 364 tes
 - Polish v63: builder scene menerima cuplikan cerita; foto keluarga jatuh di rumah sesudah konfrontasi dini, 365 tes
+- Polish v64: papan bukti punya deduksi, hubungkan dua petunjuk untuk membuka kesimpulan yang tersimpan di jurnal, 372 tes
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru

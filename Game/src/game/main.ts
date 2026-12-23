@@ -31,6 +31,7 @@ import { ChaseDirector, ChaseStartData } from './chase.js';
 import { StealthDirector } from './stealth.js';
 import { CraftingDirector } from './crafting.js';
 import { loadEchoes, EchoEntry } from './echo.js';
+import { loadDeductions, Deduction } from './deductions.js';
 import { loadSchedules, isWithinHours, ScheduleEntry } from './schedule.js';
 import { QteScreen } from '../ui/qte.js';
 import { CreditsScreen } from '../ui/credits.js';
@@ -82,6 +83,8 @@ export class Game {
   private stealthDirector: StealthDirector | null = null;
   private craftingDirector: CraftingDirector | null = null;
   private echoData: Record<string, EchoEntry> = {};
+  /** Katalog kesimpulan papan deduksi (public/data/deductions.json). */
+  private deductions: Deduction[] = [];
   private schedules: ScheduleEntry[] = [];
   private perceptionTimer = 0;
   private musicDuckTimer = 0;
@@ -234,6 +237,7 @@ export class Game {
       this.refreshPhoneEchoes();
     });
     void loadSchedules().then(entries => { this.schedules = entries; });
+    void loadDeductions().then(list => { this.deductions = list; });
 
     // Senter: sinar lebih terang dan menjangkau lebih jauh dari versi lama
     // (intensitas 2,6 / jarak 16 / decay 1,3) supaya lorong gelap terbaca
@@ -303,7 +307,8 @@ export class Game {
     this.inventoryScreen = new InventoryScreen(() => this.returnFromOverlay());
     this.evidenceBoard = new EvidenceBoardScreen(
       () => this.hideEvidenceBoard(),
-      (connections) => this.submitEvidenceBoard(connections)
+      (connections) => this.submitEvidenceBoard(connections),
+      (deduction) => this.handleDeduction(deduction)
     );
 
     this.phoneScreen = new PhoneScreen(
@@ -1536,6 +1541,10 @@ export class Game {
   private showEvidenceBoard(): void {
     const clues = journalManager.getAllClues().map(c => c.id);
     this.evidenceBoard?.setClues(clues, id => journalManager.getClue(id)?.title || id);
+    // Kesimpulan yang sudah pernah dibuka tetap tampil terbuka sesudah
+    // reload: catatan jurnal adalah sumber kebenarannya.
+    const notes = journalManager.getNotes().map(note => note.text);
+    this.evidenceBoard?.setDeductions(this.deductions, notes);
     this.showScreen(this.evidenceBoard!);
   }
 
@@ -1573,6 +1582,20 @@ export class Game {
       this.showToast(t('journal.evidenceBoard'), message, complete ? 5000 : 4000);
     }
     this.returnFromOverlay();
+  }
+
+  /**
+   * Kesimpulan baru dibuka di papan: catat di jurnal (sekali) dan beri tahu
+   * pemain. Catatan jurnal ikut tersimpan di save, jadi kesimpulan tidak
+   * hilang saat reload.
+   */
+  private handleDeduction(deduction: Deduction): void {
+    const english = i18n.getLocale() === 'en';
+    const text = english ? deduction.conclusionEn : deduction.conclusionId;
+    if (!journalManager.getNotes().some(note => note.text === text)) {
+      journalManager.addNote(text, 'deduksi');
+    }
+    this.showToast(t('journal.conclusions'), text, 5000);
   }
 
   /**
