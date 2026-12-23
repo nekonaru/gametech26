@@ -1,3 +1,11 @@
+## v55.0.0
+
+Peta bayangan senter turun ke 512 di perangkat sentuh, menjaga tampilan Remaster tetap ringan di GPU ponsel.
+
+## Peningkatan
+
+- **Bayangan lebih ringan di ponsel.** Resolusi bayangan 1024 hanya di Remaster desktop; perangkat pointer kasar memakai 512.
+
 ## v54.0.0
 
 Suara penting kini muncul sebagai takarir dengan penunjuk arah, jadi pemain tuli atau yang bermain tanpa suara tetap tahu ada langkah patrol, bisikan, dan telepon.

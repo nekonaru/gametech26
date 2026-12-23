@@ -1,3 +1,11 @@
+## v55.0.0
+
+The flashlight shadow map drops to 512 on touch devices, keeping the Remaster look affordable on phone GPUs.
+
+## Improvements
+
+- **Lighter shadows on mobile.** Shadow resolution is 1024 only on desktop Remaster; coarse-pointer devices use 512.
+
 ## v54.0.0
 
 Important sounds now appear as captions with a direction indicator, so deaf players or anyone playing muted still get patrol footsteps, whispers and the phone.
