@@ -9,6 +9,18 @@ import { BOOT_AUDIO_SAMPLES } from './audioSamples.js';
 import { PostProcessManager } from '../render/postprocess.js';
 
 
+/**
+ * Keputusan tangga resolusi adaptif: turun saat FPS di bawah 75 persen target,
+ * naik saat di atas 93 persen target. Target mengikuti batas FPS pemain supaya
+ * layar yang memang dikunci 30 FPS tidak terus diturunkan sampai 240p.
+ */
+export function nextAdaptiveIndex(fps: number, index: number, maxIndex: number, maxFps: number): number {
+  const target = maxFps > 0 ? maxFps : 60;
+  if (fps < target * 0.75 && index < maxIndex) return index + 1;
+  if (fps > target * 0.93 && index > 0) return index - 1;
+  return index;
+}
+
 export class Engine {
   public readonly canvas: HTMLCanvasElement;
   public readonly renderer: THREE.WebGLRenderer;
@@ -262,19 +274,24 @@ export class Engine {
   }
 
   private sampleAdaptiveFps(deltaTime: number): void {
-    if (!this.settings.get('graphics').adaptiveQuality) return;
+    const gfx = this.settings.get('graphics');
+    if (!gfx.adaptiveQuality) {
+      // Opsi dimatikan: buang riwayat tangga supaya saat dinyalakan lagi
+      // mulai dari resolusi setelan, bukan sisa penurunan lama.
+      this.adaptiveIndex = 0;
+      this.adaptiveFrames = 0;
+      this.adaptiveTime = 0;
+      return;
+    }
     this.adaptiveFrames++;
     this.adaptiveTime += deltaTime;
     if (this.adaptiveTime < 2) return;
     const fps = this.adaptiveFrames / Math.max(0.001, this.adaptiveTime);
     this.adaptiveFrames = 0;
     this.adaptiveTime = 0;
-    const maxIndex = Engine.ADAPTIVE_STEPS.length;
-    if (fps < 45 && this.adaptiveIndex < maxIndex) {
-      this.adaptiveIndex++;
-      this.applyResolution();
-    } else if (fps > 57 && this.adaptiveIndex > 0) {
-      this.adaptiveIndex--;
+    const next = nextAdaptiveIndex(fps, this.adaptiveIndex, Engine.ADAPTIVE_STEPS.length, gfx.maxFps);
+    if (next !== this.adaptiveIndex) {
+      this.adaptiveIndex = next;
       this.applyResolution();
     }
   }

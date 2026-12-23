@@ -25,3 +25,13 @@ karena repo ini publik dan `dist/` ikut dikomit.
 Detail hash, penulis, dan modifikasi ada di ledger JSON. Kredit CC BY, bila
 kelak ada, ditambahkan ke kolom `attribution` pada ledger dan ditampilkan di
 layar Kredit game.
+
+## Audio
+
+- `public/assets/audio/` berisi 33 rekaman SFX dan ambience dari Mixkit Sound
+  Effects (Mixkit Sound Effects Free License, tanpa atribusi wajib).
+- Musik latar (`music_trek_*`) memakai sintesis prosedural di `audio.ts`. Tiga
+  rekaman Stock Music Mixkit dihapus karena halaman lisensi resmi Mixkit
+  menyatakan musiknya tidak boleh dipakai di video game.
+- Teks lengkap lisensi SFX Mixkit belum berhasil diambil otomatis; konfirmasi
+  ulang di https://mixkit.co/license/ sebelum distribusi komersial.

@@ -68,6 +68,8 @@ export interface SaveSlot {
 }
 
 const SAVE_VERSION = 1;
+/** Batas ukuran JSON impor save (karakter) agar file raksasa ditolak awal. */
+const MAX_IMPORT_BYTES = 1_000_000;
 const DB_NAME = 'AsapYangTakPadam';
 const STORE_NAME = 'saves';
 const THUMBNAIL_STORE = 'thumbnails';
@@ -215,6 +217,7 @@ export class SaveManager {
   /** Impor save dari JSON dengan validasi struktur dan checksum. */
   async importSave(json: string, slotId: string): Promise<boolean> {
     try {
+      if (json.length > MAX_IMPORT_BYTES) return false;
       const data = JSON.parse(json) as SaveData;
       if (!this.isValidSaveData(data)) return false;
       await this.put(slotId, data);
@@ -295,12 +298,41 @@ export class SaveManager {
   }
 
   private validateSave(save: SaveData): boolean {
-    if (!save || save.saveVersion !== SAVE_VERSION) return false;
+    if (!save || typeof save !== 'object') return false;
+    if (save.saveVersion !== SAVE_VERSION) return false;
     if (typeof save.createdAt !== 'string') return false;
     const raw = save as unknown as Record<string, unknown>;
-    if (!raw.currentChapter || !Array.isArray(raw.clues) || !Array.isArray(raw.inventory)) return false;
+    if (typeof raw.currentChapter !== 'string' || raw.currentChapter.length === 0) return false;
+    if (!this.isStringArray(raw.clues) || !this.isStringArray(raw.inventory)) return false;
+    // Field tampilan (dipakai layar Muat lewat innerHTML) harus bertipe aman:
+    // file save bisa datang dari mana saja, jadi isinya tidak dipercaya.
+    if (raw.pov !== undefined && raw.pov !== 'dimas' && raw.pov !== 'raka') return false;
+    if (raw.hari !== undefined && !this.isFiniteNumber(raw.hari)) return false;
+    if (raw.jam !== undefined && !this.isShortString(raw.jam)) return false;
+    const location = raw.location;
+    if (location !== undefined) {
+      if (typeof location !== 'object' || location === null) return false;
+      const loc = location as Record<string, unknown>;
+      if (loc.hari !== undefined && !this.isFiniteNumber(loc.hari)) return false;
+      if (loc.jam !== undefined && !this.isShortString(loc.jam)) return false;
+      if (loc.pos !== undefined && !(Array.isArray(loc.pos) && loc.pos.length === 3 && loc.pos.every(p => this.isFiniteNumber(p)))) {
+        return false;
+      }
+    }
     if (!this.verifyChecksum(save)) return false;
     return true;
+  }
+
+  private isStringArray(value: unknown): value is string[] {
+    return Array.isArray(value) && value.every(item => typeof item === 'string');
+  }
+
+  private isFiniteNumber(value: unknown): value is number {
+    return typeof value === 'number' && Number.isFinite(value);
+  }
+
+  private isShortString(value: unknown): value is string {
+    return typeof value === 'string' && value.length <= 16;
   }
 
   /**

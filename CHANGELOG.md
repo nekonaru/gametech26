@@ -1,3 +1,22 @@
+## v45.0.0
+
+The audit's release blockers are fixed: unlicensed music is gone, imported saves can no longer inject HTML, and the local server stays inside dist.
+
+## Bug fixes
+
+- **Unlicensed music removed.** Mixkit Stock Music is not permitted in video games, so the three music recordings were deleted and music_trek_* now plays through the existing procedural synthesis.
+- **Save import hardened.** Imported saves are size limited and validated field by field (day, hour, point of view, clue and inventory arrays, position), and slot text is escaped before rendering, closing a confirmed XSS path.
+- **Local server contained.** serve.cjs now only serves dist, rejects path traversal and malformed URLs without crashing, and no longer exposes project files.
+- **Adaptive quality respects the FPS cap.** Resolution no longer collapses to 240p when the player caps FPS at 30, and the ladder resets when adaptive quality is turned off.
+- **Boot survives missing Web Audio.** The game starts silently instead of hanging when AudioContext is unavailable or blocked.
+- **Endings persist globally.** Unlocked endings now live in a profile outside save slots, so the gallery and New Game Plus survive reload and a new game, and old saves are migrated at boot.
+- **Chapter select no longer writes a partial save.** The chapter-select slot could be picked by Continue with missing journal and script state; selectChapter now only loads the chapter and relies on the chapter autosave.
+
+## Improvements
+
+- **Coverage scope widened again.** endingsProfile.ts joins the gate at 100 percent measured, while thresholds stay at 96 percent lines and 96 percent functions. Measured coverage is 97.95 percent lines and 97.17 percent functions.
+- **Fifteen new tests.** They cover adaptive ladder decisions, audio init without Web Audio, the endings profile, and the chapter select save behavior, for 311 tests total.
+
 ## v44.0.0
 
 The stealth director rises from partial to near-full coverage, with thresholds unchanged over the wider scope.

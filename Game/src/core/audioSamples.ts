@@ -28,8 +28,8 @@ const FILES = [
   'ambience_forest', 'ambience_hutan', 'ambience_forest_night', 'ambience_fire',
   'ambience_fire_distant', 'ambience_bus', 'ambience_cafe', 'ambience_warung',
   'ambience_hall', 'ambience_village', 'ambience_house',
-  // Musik latar trek (loop)
-  'music_trek_petang', 'music_trek_hujan', 'music_trek_pulang',
+  // Musik latar trek memakai sintesis prosedural di audio.ts: rekaman Mixkit
+  // Stock Music tidak boleh dipakai di video game, jadi tidak ada file musik.
   // SFX one-shot
   'footstep', 'langkah_kering', 'footstep_wet', 'run_fast', 'heartbeat', 'breath',
   'whisper', 'static', 'radio_berita', 'dog_bark', 'phone_ring', 'journal_note',

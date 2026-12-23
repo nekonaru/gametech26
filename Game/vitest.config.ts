@@ -15,6 +15,7 @@ export default defineConfig({
       include: [
         'src/game/state.ts',
         'src/game/endings.ts',
+        'src/game/endingsProfile.ts',
         'src/game/chapter.ts',
         'src/game/journal.ts',
         'src/game/phone.ts',
