@@ -118,6 +118,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v57: mesh statis scene digabung per material, draw item 8706 menjadi 5709 (34 persen), regresi visual lulus
 - Polish v58: builders scene 1858 baris dipecah ke src/render/scenes/builders/ (rumah, hutan, desa, interior, shared), registri tinggal 40 baris
 - Polish v59: rig senter dipindah ke src/game/flashlight.ts dan diuji (bayangan 1024 desktop, 512 sentuh/klasik, kerucut volumetrik), 344 tes
+- Polish v60: asap, kehangatan tepi layar, dan bisikan mengikuti variabel nurani dan keyakinan lewat conscienceTone, tanpa angka di layar, 348 tes
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru

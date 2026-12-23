@@ -105,7 +105,8 @@ const vignetteShader = {
     tDiffuse: { value: null },
     uIntensity: { value: 0.5 },
     uSmoothness: { value: 0.6 },
-    uTension: { value: 0.0 }
+    uTension: { value: 0.0 },
+    uWarmth: { value: 0.25 }
   },
   vertexShader: `
     varying vec2 vUv;
@@ -119,6 +120,7 @@ const vignetteShader = {
     uniform float uIntensity;
     uniform float uSmoothness;
     uniform float uTension;
+    uniform float uWarmth;
     varying vec2 vUv;
     void main() {
       vec4 color = texture2D(tDiffuse, vUv);
@@ -128,8 +130,9 @@ const vignetteShader = {
       // sepersekian: kesan jantung berdebar tanpa mengubah warna dunia.
       float vignette = smoothstep(uSmoothness, 1.0, dist) * (uIntensity + uTension * 0.3);
       color.rgb *= (1.0 - vignette);
-      color.r *= 1.0 + uTension * 0.07;
-      color.b *= 1.0 - uTension * 0.05;
+      color.r *= 1.0 + uTension * 0.07 + uWarmth * 0.05;
+      color.g *= 1.0 + uWarmth * 0.01;
+      color.b *= 1.0 - uTension * 0.05 - uWarmth * 0.04;
       gl_FragColor = color;
     }
   `
@@ -332,6 +335,16 @@ export class PostProcessManager {
    */
   setTension(value: number): void {
     this.tension = Number.isFinite(value) ? THREE.MathUtils.clamp(value, 0, 1) : 0;
+  }
+
+  /**
+   * Kehangatan tepi layar dari cermin nurani (0..1). Bukan setelan pemain:
+   * murni respons atmosfer terhadap keputusan cerita.
+   */
+  setConscience(warmth: number): void {
+    this.vignettePass.uniforms.uWarmth.value = Number.isFinite(warmth)
+      ? THREE.MathUtils.clamp(warmth, 0, 1)
+      : 0.25;
   }
 
   setBrightness(value: number): void {

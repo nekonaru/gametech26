@@ -1,3 +1,11 @@
+## v60.0.0
+
+Asap, kehangatan tepi layar, dan volume bisikan kini bergeser mengikuti nilai nurani dan keyakinan cerita, tanpa angka di layar.
+
+## Peningkatan
+
+- **Cermin nurani.** conscienceTone memetakan nurani (0..4) dan keyakinan (0..9) ke skala opasitas kabut, kehangatan vignette, dan volume bisikan; shader vignette mendapat uniform kehangatan dan ambience director hanya menskalakan lapisan bisikan.
+
 ## v59.0.0
 
 Senter pemain kini modul sendiri yang teruji, bukan kode pemasangan inline di main.ts.

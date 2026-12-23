@@ -135,6 +135,9 @@ export class ParticleSystem {
 
     const points = new THREE.Points(geometry, material);
     points.userData = { isFog: true, area: options.area, density: options.density };
+    // Opasitas dasar disimpan: skala cermin nurani mengalikannya, bukan
+    // menimpanya, supaya nilai per scene tetap dihormati.
+    material.userData.baseOpacity = options.opacity;
 
     this.particles.set(id, points);
     this.geometries.set(id, geometry);
@@ -207,6 +210,18 @@ export class ParticleSystem {
     this.scene.add(points);
 
     return points;
+  }
+
+  /**
+   * Skala opasitas semua kabut/asap (cermin nurani). 1 = apa adanya.
+   * Material non-kabut tidak punya baseOpacity sehingga tidak terpengaruh.
+   */
+  setFogOpacityScale(scale: number): void {
+    const s = Number.isFinite(scale) ? Math.max(0, Math.min(2, scale)) : 1;
+    this.materials.forEach((material) => {
+      const base = material.userData.baseOpacity;
+      if (typeof base === 'number') material.opacity = base * s;
+    });
   }
 
   update(deltaTime: number): void {

@@ -1,3 +1,11 @@
+## v60.0.0
+
+Smoke, screen edge warmth, and whisper volume now drift with the story's conscience and conviction values, with no numbers on screen.
+
+## Improvements
+
+- **Conscience mirror.** conscienceTone maps nurani (0..4) and keyakinan (0..9) to a fog opacity scale, vignette warmth, and whisper volume; the vignette shader gains a warmth uniform and the ambience director scales only the whisper layer.
+
 ## v59.0.0
 
 The player flashlight is now its own tested module instead of inline setup code in main.ts.
