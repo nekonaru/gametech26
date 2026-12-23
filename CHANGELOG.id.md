@@ -1,3 +1,22 @@
+## v45.0.0
+
+Blocker rilis dari audit sudah beres: musik tanpa lisensi dihapus, save impor tidak bisa lagi menyuntik HTML, dan server lokal tetap di dalam dist.
+
+## Perbaikan bug
+
+- **Musik tanpa lisensi dihapus.** Mixkit Stock Music tidak diizinkan untuk video game, jadi tiga rekaman musik dihapus dan music_trek_* kini dimainkan lewat sintesis prosedural yang sudah ada.
+- **Impor save diperketat.** Save impor dibatasi ukurannya dan divalidasi per field (hari, jam, sudut pandang, array clue dan inventaris, posisi), dan teks slot di-escape sebelum dirender, menutup jalur XSS yang terbukti.
+- **Server lokal dikurung.** serve.cjs kini hanya menyajikan dist, menolak path traversal dan URL rusak tanpa crash, dan tidak lagi membocorkan file proyek.
+- **Kualitas adaptif mengikuti batas FPS.** Resolusi tidak lagi jatuh ke 240p saat pemain membatasi FPS di 30, dan tangganya direset saat opsi adaptif dimatikan.
+- **Boot tetap jalan tanpa Web Audio.** Permainan mulai tanpa suara alih-alih menggantung saat AudioContext tidak tersedia atau diblokir.
+- **Ending bertahan global.** Ending yang terbuka kini disimpan di profil di luar slot save, jadi galeri dan New Game Plus bertahan setelah reload dan game baru, dan save lama dimigrasikan saat boot.
+- **Pilih Babak tidak lagi menulis save parsial.** Slot chapter-select bisa terpilih tombol Lanjutkan dengan state jurnal dan naskah yang hilang; selectChapter kini hanya memuat bab dan mengandalkan autosave bab.
+
+## Peningkatan
+
+- **Ruang lingkup coverage melebar lagi.** endingsProfile.ts bergabung ke gerbang dengan 100 persen terukur, sementara ambang tetap 96 persen baris dan 96 persen fungsi. Coverage terukur 97,95 persen baris dan 97,17 persen fungsi.
+- **Lima belas tes baru.** Mencakup keputusan tangga adaptif, init audio tanpa Web Audio, profil ending, dan perilaku save Pilih Babak, untuk total 311 tes.
+
 ## v44.0.0
 
 Direktur stealth naik dari cakupan sebagian ke hampir penuh, dengan ambang tetap pada ruang lingkup lebih luas.
