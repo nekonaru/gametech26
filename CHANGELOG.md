@@ -1,3 +1,11 @@
+## v58.0.0
+
+The 1858-line scene builders file is split by scene family, with the registry left as a short map.
+
+## Improvements
+
+- **Builders split.** The house, forest, village, and interior builders now live in src/render/scenes/builders/ (rumah, hutan, desa, interior) with shared helpers in shared.ts; public exports through scenes.ts are unchanged.
+
 ## v57.0.0
 
 Static scene meshes are merged per material, cutting draw calls by about a third with the visuals verified unchanged.
