@@ -1,3 +1,20 @@
+## v46.0.0
+
+Update offline kini aman antar versi, jalur save dan data diperketat, dan deploy hanya mempublikasikan build yang lolos CI.
+
+## Perbaikan bug
+
+- **Cache service worker berversi.** Nama cache membawa hash index.html hasil build, data dan locales memakai network-first, cache lama dibuang saat activate, dan worker baru menunggu sampai pemain diberi tahu versi baru tersedia alih-alih reload di tengah permainan.
+- **Kasus tepi save manager.** getAllSaves memvalidasi entri IndexedDB seperti jalur fallback, slot rusak ditandai di layar muat alih-alih hilang, put selesai saat transaksi commit dan menolak saat abort, open IndexedDB yang blocked jatuh ke fallback dengan bersih, dan deserialize gagal membatalkan muat dengan pesan alih-alih melanjutkan dengan state setengah jadi.
+- **Deploy menunggu CI.** Workflow Pages kini hanya berjalan setelah workflow CI di main sukses, jadi build merah tidak pernah dipublikasikan.
+
+## Peningkatan
+
+- **Rantai pasok dipin.** Setiap GitHub Action dipin ke SHA commit.
+- **Rujukan mati dihapus.** Preconnect Google Fonts dan keluarga PixelFont yang tidak dipakai hilang.
+- **Content security policy ditambahkan.** CSP ketat disuntik saat build, dengan hash SHA-256 untuk satu script inline dan tanpa unsafe-inline untuk script.
+- **Tiga tes save baru.** Mencakup IndexedDB blocked, abort transaksi, dan penandaan slot rusak, untuk total 314 tes.
+
 ## v45.0.0
 
 Blocker rilis dari audit sudah beres: musik tanpa lisensi dihapus, save impor tidak bisa lagi menyuntik HTML, dan server lokal tetap di dalam dist.

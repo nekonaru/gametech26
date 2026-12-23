@@ -1,3 +1,20 @@
+## v46.0.0
+
+Offline updates are now version-safe, the save and data paths are hardened, and the deployment only publishes builds that passed CI.
+
+## Bug fixes
+
+- **Service worker cache is versioned.** The cache name carries a hash of the built index.html, data and locales use network-first, old caches are dropped on activate, and a new worker waits until the player is told a new version is available instead of reloading mid-game.
+- **Save manager edge cases.** getAllSaves validates IndexedDB entries like the fallback, corrupt slots are marked in the load screen instead of vanishing, put resolves on transaction commit and rejects on abort, a blocked IndexedDB open falls back cleanly, and a failed deserialize aborts the load with a message instead of continuing on a half state.
+- **Deployment gated by CI.** The Pages workflow now runs only after the CI workflow on main succeeds, so a red build is never published.
+
+## Improvements
+
+- **Supply chain pinned.** Every GitHub Action is pinned to a commit SHA.
+- **Dead references removed.** The Google Fonts preconnect and the unused PixelFont family are gone.
+- **Content security policy added.** A strict CSP is injected at build time, with a SHA-256 hash for the one inline script and no unsafe-inline for scripts.
+- **Three new save tests.** They cover blocked IndexedDB, transaction abort, and corrupt slot marking, for 314 tests total.
+
 ## v45.0.0
 
 The audit's release blockers are fixed: unlicensed music is gone, imported saves can no longer inject HTML, and the local server stays inside dist.
