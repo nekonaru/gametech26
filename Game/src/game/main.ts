@@ -1892,7 +1892,16 @@ export class Game {
       this.propMeshes = [];
     }
 
-    const built = sceneFactory.build(sceneId);
+    // Cuplikan cerita untuk builder: ruang yang dikunjungi ulang berubah
+    // sesuai keputusan (mis. foto keluarga jatuh sesudah konfrontasi dini).
+    const storyVars = gameState.get('variables');
+    const built = sceneFactory.build(sceneId, {
+      konfrontasiDini: storyVars.konfrontasiDini,
+      joyDitemui: storyVars.joyDitemui,
+      nurani: storyVars.nurani,
+      keyakinan: storyVars.keyakinan,
+      percayaDimas: storyVars.percayaDimas
+    });
     this.engine.scene.add(built.group);
     this.builtScene = built;
     if (this.pendingChase) {

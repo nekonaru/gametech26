@@ -1,3 +1,11 @@
+## v63.0.0
+
+Ruang yang dikunjungi ulang kini bisa berubah mengikuti cerita: builder scene menerima cuplikan cerita, dan rumah menampilkan foto keluarga yang jatuh sesudah konfrontasi dini.
+
+## Peningkatan
+
+- **Scene sadar cerita.** SceneFactory.build menerima cuplikan StoryView (konfrontasi, Joy, nurani, keyakinan, kepercayaan) dari variabel permainan; builder yang peduli memakainya untuk detail kecil tanpa menyentuh naskah atau save. buildRumah meletakkan foto keluarga tertelungkup di meja bila konfrontasiDini aktif, dengan tes scene yang memastikan variasi itu.
+
 ## v62.0.0
 
 Alur save/load pindah dari kelas Game 2900 baris ke modul sendiri yang teruji.

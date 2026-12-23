@@ -1,3 +1,11 @@
+## v63.0.0
+
+Revisited rooms can now change with the story: scene builders receive a story snapshot, and the house shows a fallen family photo after the early confrontation.
+
+## Improvements
+
+- **Story-aware scenes.** SceneFactory.build accepts a StoryView snapshot (confrontation, Joy, conscience, conviction, trust) taken from the game variables; builders that opt in use it for small details without touching the script or saves. buildRumah lays the family photo face down on the table when konfrontasiDini is set, with a scene test asserting the variant.
+
 ## v62.0.0
 
 The save/load flow moves out of the 2900-line Game class into its own tested module.
