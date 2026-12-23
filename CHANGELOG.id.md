@@ -1,3 +1,12 @@
+## v67.0.0
+
+Logo baru: lentera dengan asap melengkung jadi tanda tanya menggantikan lilin di ikon, aset PWA, dan layar awal.
+
+## Peningkatan
+
+- **Master merek baru.** brand/Main@2x.png kini satu-satunya sumber; simbol, varian mono, ikon aplikasi, ikon maskable, lockup bertumpuk, favicon (16/32/48 plus ico), ikon PWA 192/512, Apple touch icon, og-image 1200x630, dan judul transparan untuk gerbang awal dibuat darinya.
+- **Terpasang.** Gerbang awal menampilkan logo alih-alih teks biasa, index.html dan manifest menunjuk favicon PNG, dan brand/README.md mendokumentasikan master, palet, serta aturannya.
+
 ## v66.0.0
 
 Foto kini bisa menyingkap jejak tersembunyi: memotret dari jarak dekat mencatat detail ke jurnal.

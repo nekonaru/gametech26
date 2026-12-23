@@ -125,6 +125,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v64: papan bukti punya deduksi, hubungkan dua petunjuk untuk membuka kesimpulan yang tersimpan di jurnal, 372 tes
 - Polish v65: mode demo lomba lewat ?demo=1 (bab dan durasi dari public/data/demo.json, hitung mundur HUD, reset otomatis, tanpa menulis save), 377 tes
 - Polish v66: foto bisa menyingkap jejak tersembunyi di dekat anchor scene (10 jejak di 4 scene), tercatat di jurnal, 384 tes
+- Polish v67: logo baru (lentera dengan asap tanda tanya) menggantikan lilin di seluruh aset merek, ikon PWA, favicon, og-image, dan gerbang awal, 384 tes
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
@@ -159,7 +160,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 
 - Tidak ada file audio per babak. 33 rekaman umum dipakai lintas babak, dimuat malas per bab di latar; sintesis prosedural dipakai untuk musik dan sebagai fallback bila unduhan gagal atau belum tiba
 - Aset 3D dan tekstur eksternal berlisensi CC0 ada di `public/assets/external/` (model KayKit dan tekstur Poly Haven), semuanya tercatat di `public/data/asset-ledger.json` dan divalidasi CI; folder `assets/audio/` hanya berisi audio Mixkit. Font eksternal belum dipakai, UI memakai font sistem monospace
-- Ikon PWA lengkap: `favicon.svg` + `favicon.ico` (16/32/48), PNG 192 dan 512 untuk purpose any maupun maskable, Apple touch icon 180 px, serta `og-image.png` 1200x630 untuk pratinjau tautan. Sumber vektor di folder `brand/` pada repo root
+- Ikon PWA lengkap: `favicon-32.png` + `favicon.ico` (16/32/48), PNG 192 dan 512 untuk purpose any maupun maskable, Apple touch icon 180 px, serta `og-image.png` 1200x630 untuk pratinjau tautan. Sumber gambar di folder `brand/` pada repo root (`Main@2x.png` adalah master)
 - Konfirmasi dan pilihan destruktif memakai dialog dalam game (`confirmAction`), bukan dialog bawaan browser
 - Pencapaian global memakai profil localStorage, belum tersinkron antar perangkat
 

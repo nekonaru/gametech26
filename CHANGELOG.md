@@ -1,3 +1,12 @@
+## v67.0.0
+
+New logo: a lantern whose smoke curls into a question mark replaces the candle across icons, PWA assets, and the start screen.
+
+## Improvements
+
+- **New brand master.** brand/Main@2x.png is now the single source; the symbol, mono variants, app icon, maskable icon, stacked lockups, favicons (16/32/48 plus ico), PWA icons 192/512, Apple touch icon, og-image 1200x630, and a transparent title for the gateway are generated from it.
+- **Wired up.** The gateway shows the logo instead of plain text, index.html and the manifest point at the PNG favicons, and brand/README.md documents the master, palette, and rules.
+
 ## v66.0.0
 
 Photos can now uncover hidden traces: photographing a spot up close records a detail into the journal.

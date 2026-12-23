@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="brand/app-icon.svg" width="120" alt="Logo Asap yang Tak Padam: lilin tak padam" />
+  <img src="brand/app-icon.png" width="120" alt="Logo Asap yang Tak Padam: lentera menyala dengan asap membentuk tanda tanya" />
   <h1>Asap yang Tak Padam</h1>
   <p><b>Game horor naratif psikologis 3D yang berjalan di browser.<br/>
   Api bisa padam. Rasa bersalah tidak.</b></p>
