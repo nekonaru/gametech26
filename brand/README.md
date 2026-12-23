@@ -1,48 +1,42 @@
 # Logo Asap yang Tak Padam
 
-**Lilin Tak Padam**: lilin pemakaman dengan api yang tidak pernah padam. Api yang bisa padam, rasa bersalah yang tidak. Dipilih karena terbaca di semua ukuran, tegas di favicon, dan paling dekat dengan naskah.
+**Lentera dan asap tanda tanya**: lentera minyak menyala dengan asap yang melengkung menjadi tanda tanya. Api bisa padam, pertanyaannya tidak. Terbaca di semua ukuran dan tetap jujur pada judul.
 
 Dibuat oleh BD Games, 2026.
+
+## Master
+
+`Main@2x.png` (2000 x 2000, latar batu bara) adalah satu-satunya sumber. Semua berkas di bawah dibuat darinya, jadi jangan mengubah turunan satu per satu: ganti master lalu buat ulang.
 
 ## File
 
 | Berkas | Isi |
 |---|---|
-| `symbol-dark.svg` | Simbol, untuk latar gelap |
-| `symbol-light.svg` | Simbol, untuk latar terang |
-| `symbol-mono.svg` | Simbol monokrom hitam, untuk cetakan satu warna |
-| `symbol-mono-white.svg` | Simbol monokrom putih, untuk latar gelap pekat |
-| `app-icon.svg` | Ikon aplikasi (tile gelap, gradien api) |
-| `app-icon-maskable.svg` | Ikon maskable Android (glyph di zona aman 80%) |
-| `lockup-horizontal-dark.svg` | Simbol + wordmark, latar gelap |
-| `lockup-horizontal-light.svg` | Simbol + wordmark, latar terang |
-| `lockup-stacked-dark.svg` | Simbol di atas wordmark, latar gelap |
-| `lockup-stacked-light.svg` | Simbol di atas wordmark, latar terang |
+| `Main@2x.png` | Master logo lengkap (simbol + wordmark + tagline) |
+| `symbol-dark.png` | Simbol transparan, untuk latar gelap |
+| `symbol-light.png` | Simbol transparan gelap, untuk latar terang |
+| `symbol-mono.png` | Simbol monokrom hitam, untuk cetakan satu warna |
+| `symbol-mono-white.png` | Simbol monokrom putih, untuk latar gelap pekat |
+| `app-icon.png` | Ikon aplikasi (tile batu bara, simbol di tengah) |
+| `app-icon-maskable.png` | Ikon maskable Android (simbol di zona aman 80%) |
+| `lockup-stacked-dark.png` | Simbol + wordmark + tagline, latar gelap |
+| `lockup-stacked-light.png` | Versi latar terang (wordmark jadi arang, api tetap) |
 
-Ikon PWA dan favicon sudah terpasang di `Game/public/` (`favicon.svg`, `favicon.ico`, `icon-192.png`, `icon-512.png`, `maskable-192.png`, `maskable-512.png`, `apple-touch-icon-180.png`). `og-image.png` (1200 x 630) ada di `Game/public/assets/brand/`.
+Ikon PWA dan favicon sudah terpasang di `Game/public/` (`favicon-32.png`, `favicon-16.png`, `favicon-48.png`, `favicon.ico`, `icon-192.png`, `icon-512.png`, `maskable-192.png`, `maskable-512.png`, `apple-touch-icon-180.png`). `og-image.png` (1200 x 630) dan `logo-title.webp` (judul untuk gerbang awal) ada di `Game/public/assets/brand/`.
 
 ## Warna
 
 | Nama | HEX | Pakai |
 |---|---|---|
-| Bara | `#ff6b35` | Api (dasar) |
-| Bara terang | `#ff8c1a` | Api (tengah gradien) |
-| Emas | `#ffcc00` | Api (ujung gradien) |
-| Bara gelap | `#d9481f` | Api di latar terang |
-| Batu bara | `#0a0a0a` | Latar tile |
-| Tulang | `#e0ddd5` | Badan lilin di latar gelap |
-| Arang | `#141414` | Badan lilin di latar terang |
-
-Gradien api hanya untuk ikon aplikasi. Cetakan dan satu warna memakai `symbol-mono.svg`.
+| Tulang | `#e0e0d8` | Badan lentera dan wordmark |
+| Bara | `#ff6838` | Api bagian luar |
+| Bara terang | `#ff9018` | Api bagian tengah |
+| Emas | `#ffd000` | Api bagian dalam |
+| Batu bara | `#0a0a0a` | Latar tile dan pratinjau tautan |
 
 ## Aturan singkat
 
-- **Ruang bersih**: jarak minimum di sekeliling simbol selebar badan lilin (±1/4 tinggi simbol).
-- **Ukuran minimum**: 16 px untuk simbol monokrom, 32 px untuk simbol berwarna.
-- **Latar**: simbol terang di latar gelap, simbol gelap di latar terang. Jangan taruh simbol bara di atas latar jingga.
-- **Wordmark**: `ASAP` tebal (Courier New Bold) + `YANG TAK PADAM` berjarak lebar. Jangan mengganti font, jangan menulis ulang dengan font lain.
-- **Jangan**: memutar, meregangkan, menaruh simbol di dalam bentuk lain, mengganti warna gradien, atau menambah efek bayangan/glow.
-
-## Catatan teknis
-
-Wordmark memakai `<text>` dengan Courier New; untuk produksi cetak, konversi teks menjadi outline. Semua simbol adalah `viewBox 0 0 256 256`, tanpa `<text>`, tanpa raster, tanpa filter.
+- **Ruang bersih**: jarak minimum di sekeliling simbol setinggi sepersepuluh simbol.
+- **Ukuran minimum**: 16 px untuk ikon monokrom, 32 px untuk simbol berwarna, 96 px untuk wordmark.
+- **Latar**: logo penuh di latar batu bara (gelap) atau tulang (terang). Jangan menaruh wordmark di atas foto tanpa peredup.
+- **Jangan**: memutar, meregangkan, mengganti warna api, menambah bayangan atau glow, atau memisahkan tanda tanya dari asapnya.

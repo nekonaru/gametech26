@@ -28,7 +28,7 @@
        (src/main.ts) sehingga ikut chunk tunda-muat. Gerbang awal memakai
        gaya inline di bawah supaya first paint tanpa menunggu apa pun. -->
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
   <style>
@@ -175,6 +175,11 @@
       letter-spacing: 6px;
       color: #ff6b35;
     }
+    .gateway-logo {
+      width: min(280px, 64vw);
+      height: auto;
+      display: block;
+    }
     .gateway-sub {
       font-size: 12px;
       letter-spacing: 3px;
@@ -244,11 +249,11 @@
 </head>
 <body>
   <div id="gateway">
-    <div class="gateway-title">ASAP YANG TAK PADAM</div>
+    <img class="gateway-logo" src="assets/brand/logo-title.webp" alt="Asap yang Tak Padam" width="760" height="1125">
     <div class="gateway-sub">PSYCHOLOGICAL HORROR NARRATIVE GAME</div>
     <button id="gateway-start" type="button">MULAI / START</button>
     <div class="gateway-note">Ketuk MULAI untuk mengunduh dan menjalankan game. Progres tersimpan di perangkat ini.</div>
-    <div class="version">v66.0.0</div>
+    <div class="version">v67.0.0</div>
   </div>
   <div id="loading-screen" class="hidden" role="status" aria-live="polite">
     <div class="loading-text">ASAP YANG TAK PADAM</div>
@@ -256,7 +261,7 @@
       <div class="loading-bar-fill" id="loading-bar-fill"></div>
     </div>
     <div class="loading-text" id="loading-status">Memuat aset...</div>
-    <div class="version">v66.0.0</div>
+    <div class="version">v67.0.0</div>
   </div>
   <div id="app">
     <canvas id="game-canvas"></canvas>
