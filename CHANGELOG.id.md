@@ -1,3 +1,12 @@
+## v49.0.0
+
+Kesulitan stealth kini bisa diatur: Cerita, Normal, atau Tegang mengalikan kecepatan meter deteksi patrol tanpa mengubah cabang cerita.
+
+## Peningkatan
+
+- **Setelan tingkat stealth.** Tab aksesibilitas menawarkan kecepatan deteksi Cerita (0,5x), Normal (1x), dan Tegang (1,5x), divalidasi saat muat dan impor sehingga nilai asing kembali ke Normal.
+- **Tingkat teruji.** Tes stealth memastikan selisih deteksi per tingkat dan tes settings memastikan sanitasi enum, untuk total 316 tes.
+
 ## v48.0.0
 
 Bab yang gagal dimuat kini menanyakan pemain untuk mencoba lagi alih-alih kembali ke menu diam-diam.
