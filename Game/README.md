@@ -116,6 +116,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v55: peta bayangan senter 512 di perangkat sentuh, 1024 hanya di Remaster desktop
 - Polish v56: rekap "Sebelumnya" saat Lanjutkan dari save lama (objektif dan tiga catatan jurnal terakhir), 335 tes
 - Polish v57: mesh statis scene digabung per material, draw item 8706 menjadi 5709 (34 persen), regresi visual lulus
+- Polish v58: builders scene 1858 baris dipecah ke src/render/scenes/builders/ (rumah, hutan, desa, interior, shared), registri tinggal 40 baris
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru

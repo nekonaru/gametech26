@@ -1,3 +1,11 @@
+## v58.0.0
+
+Berkas builders scene 1858 baris dipecah per keluarga scene, registrinya tinggal peta pendek.
+
+## Peningkatan
+
+- **Builders dipecah.** Builder rumah, hutan, desa, dan interior kini di src/render/scenes/builders/ (rumah, hutan, desa, interior) dengan helper bersama di shared.ts; ekspor publik lewat scenes.ts tidak berubah.
+
 ## v57.0.0
 
 Mesh statis scene digabung per material, memangkas draw call sekitar sepertiga dengan tampilan yang terverifikasi tidak berubah.
