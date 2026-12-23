@@ -273,6 +273,11 @@
   },
   "journal": {
     "title": "Clue Journal",
+    "conclusions": "Conclusions",
+    "linkHint": "Pick two clues that support each other, then link them.",
+    "pickClue": "Pick a clue",
+    "linkClues": "Link",
+    "noLink": "Those two clues do not connect yet.",
     "clues": "Clues",
     "notes": "Notes",
     "missions": "Missions",

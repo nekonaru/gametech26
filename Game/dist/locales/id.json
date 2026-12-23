@@ -272,6 +272,11 @@
   },
   "journal": {
     "title": "Jurnal Clue",
+    "conclusions": "Kesimpulan",
+    "linkHint": "Pilih dua petunjuk yang saling mendukung, lalu hubungkan.",
+    "pickClue": "Pilih petunjuk",
+    "linkClues": "Hubungkan",
+    "noLink": "Dua petunjuk itu belum nyambung.",
     "clues": "Petunjuk",
     "notes": "Catatan",
     "missions": "Misi",

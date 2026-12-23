@@ -1,0 +1,34 @@
+{
+  "deductions": [
+    {
+      "id": "d_utang",
+      "pair": ["c1", "c5"],
+      "conclusion_id": "Kwitansi di rumah dan struk robek di jaket menunjuk utang yang sama: 87 juta ke PT Mandiri Lestari.",
+      "conclusion_en": "The receipt at home and the torn slip in the jacket point to the same debt: 87 million to PT Mandiri Lestari."
+    },
+    {
+      "id": "d_cukong",
+      "pair": ["c5", "c7"],
+      "conclusion_id": "PT Mandiri Lestari ada di balik utang Dimas sekaligus kartu nama di jaketnya: pinjol dan cukong satu jaringan.",
+      "conclusion_en": "PT Mandiri Lestari sits behind Dimas's debt and the business card in his jacket: the loan sharks and the mastermind are one network."
+    },
+    {
+      "id": "d_kebakaran",
+      "pair": ["c3", "c6"],
+      "conclusion_id": "Kebakaran berulang di jam yang sama cocok dengan jam Dimas pulang telat dari kerja.",
+      "conclusion_en": "The repeated fires at the same hour match Dimas's late returns from work."
+    },
+    {
+      "id": "d_dua_kebakaran",
+      "pair": ["c2a", "c4"],
+      "conclusion_id": "Kebakaran yang dibicarakan warga terjadi bulan lalu, sedangkan Joy hilang sejak kebakaran besar: dua peristiwa berbeda.",
+      "conclusion_en": "The fire villagers talked about happened last month, while Joy has been missing since the big fire: two different events."
+    },
+    {
+      "id": "d_joy",
+      "pair": ["c2b", "c4"],
+      "conclusion_id": "Joy, penjaga ladang di pondok dekat hutan, hilang sejak malam kebakaran besar dan dikenali dari kalung bulan sabitnya.",
+      "conclusion_en": "Joy, the field guardian at the hut near the forest, has been missing since the big fire night and is recognized by her crescent necklace."
+    }
+  ]
+}
