@@ -1,3 +1,11 @@
+## v59.0.0
+
+The player flashlight is now its own tested module instead of inline setup code in main.ts.
+
+## Improvements
+
+- **Flashlight module.** createFlashlight in src/game/flashlight.ts builds the spotlight, the Remaster shadow settings, and the volumetric cone, with three unit tests for desktop, touch, and classic mode.
+
 ## v58.0.0
 
 The 1858-line scene builders file is split by scene family, with the registry left as a short map.

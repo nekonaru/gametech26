@@ -14,6 +14,7 @@ import { sceneFactory, BuiltScene, updateFigures, updateDynamics, setDrawerOpen,
 import { getSoftDotTexture, getDiamondTexture, getGoalDiamondTexture, getWallDiamondTexture, getBeamTexture } from '../render/textures.js';
 import { disposeObject3D } from '../render/dispose.js';
 import { captionDirection, captionKeyFor, type CaptionDirection } from './captions.js';
+import { createFlashlight } from './flashlight.js';
 import { buildContinueRecap, type ContinueRecap } from './recap.js';
 import { gameState } from './state.js';
 import { endingsProfile } from './endingsProfile.js';
@@ -236,51 +237,16 @@ export class Game {
 
     // Senter: sinar lebih terang dan menjangkau lebih jauh dari versi lama
     // (intensitas 2,6 / jarak 16 / decay 1,3) supaya lorong gelap terbaca
-    // tanpa pemain harus menempelkan hidung ke dinding.
-    this.flashlight = new THREE.SpotLight(0xfff3da, 0, 26, Math.PI / 3.6, 0.42, 1.05);
-    this.flashlight.position.set(0.18, -0.12, 0);
-    this.flashlight.target.position.set(0.18, -0.12, -3);
-    this.flashlight.visible = false;
-    // Bayangan senter hanya di Remaster supaya mode Klasik tetap ringan dan
-    // deterministik untuk regresi visual.
-    const remaster = settingsManager.get('graphics').quality === 'remaster';
-    this.flashlight.castShadow = remaster;
-    // Ponsel memakai 512: bayangan 1024 terlalu mahal untuk GPU sentuh.
-    const shadowSize = remaster && !this.isCoarsePointer() ? 1024 : 512;
-    this.flashlight.shadow.mapSize.set(shadowSize, shadowSize);
-    this.flashlight.shadow.bias = -0.0004;
+    // tanpa pemain harus menempelkan hidung ke dinding. Rig-nya sendiri ada di
+    // flashlight.ts: bayangan Remaster/klasik dan kerucut volumetrik teruji.
+    const flashlightRig = createFlashlight({
+      remaster: settingsManager.get('graphics').quality === 'remaster',
+      coarsePointer: this.isCoarsePointer()
+    });
+    this.flashlight = flashlightRig.light;
+    this.flashlightCone = flashlightRig.cone;
     this.engine.camera.add(this.flashlight);
     this.engine.camera.add(this.flashlight.target);
-
-    // Kerucut volumetrik palsu untuk Remaster: shader aditif memudar dari
-    // sumber cahaya ke ujung kerucut. Mode Klasik tidak pernah menampilkannya.
-    const coneLen = 9;
-    const coneGeo = new THREE.ConeGeometry(2.4, coneLen, 24, 1, true);
-    coneGeo.rotateX(Math.PI / 2);
-    const coneMat = new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      side: THREE.DoubleSide,
-      uniforms: { uLen: { value: coneLen } },
-      vertexShader: `
-        uniform float uLen;
-        varying float vFade;
-        void main() {
-          vFade = clamp(position.z / uLen + 0.5, 0.0, 1.0);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }`,
-      fragmentShader: `
-        varying float vFade;
-        void main() {
-          float alpha = vFade * vFade * 0.11;
-          gl_FragColor = vec4(vec3(1.0, 0.93, 0.72), alpha);
-        }`
-    });
-    this.flashlightCone = new THREE.Mesh(coneGeo, coneMat);
-    this.flashlightCone.position.set(0.18, -0.12, -coneLen / 2);
-    this.flashlightCone.visible = false;
-    this.flashlightCone.renderOrder = 5;
     this.engine.camera.add(this.flashlightCone);
 
     interactionManager.setCamera(this.engine.camera);
