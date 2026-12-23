@@ -10,7 +10,7 @@ karena repo ini publik dan `dist/` ikut dikomit.
 
 | Berkas | Sumber | Lisensi |
 |--------|--------|---------|
-| `models/kaykit_rogue_hooded.glb` | KayKit Adventurers Character Pack 1.0 (GitHub) | CC0-1.0 |
+| `models/kaykit_rogue_hooded.glb` | KayKit Adventurers Character Pack 1.0 (GitHub), animasi dipangkas | CC0-1.0 |
 | `textures/wood_planks_diff_512.jpg` | Poly Haven `wood_planks` 1K, diperkecil ke 512 px | CC0-1.0 |
 | `textures/wood_planks_nor_gl_512.jpg` | Poly Haven `wood_planks` 1K, diperkecil ke 512 px | CC0-1.0 |
 | `textures/wood_planks_rough_512.jpg` | Poly Haven `wood_planks` 1K, diperkecil ke 512 px | CC0-1.0 |

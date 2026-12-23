@@ -1,3 +1,12 @@
+## v51.0.0
+
+The patrol character model drops 74 unused animations, cutting its download from 3.6 MB to 390 kB.
+
+## Improvements
+
+- **Smaller character model.** kaykit_rogue_hooded.glb keeps only Idle and Walking_A (the two clips the game plays), pruned with gltf-transform; skin, joints, meshes and texture are unchanged and the asset ledger hash is updated.
+- **Verified.** Lint, 316 tests, content audit, build, and visual regression pass.
+
 ## v50.0.0
 
 External textures are downscaled to 512 px, cutting about 2.5 MB of download for the same PS1 look.
