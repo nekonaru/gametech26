@@ -1,3 +1,12 @@
+## v57.0.0
+
+Mesh statis scene digabung per material, memangkas draw call sekitar sepertiga dengan tampilan yang terverifikasi tidak berubah.
+
+## Peningkatan
+
+- **Geometri statis digabung.** SceneFactory menggabungkan mesh opaque anak langsung yang berbagi material, mengecualikan collider, sprite, benda bergerak, dan prop yang bisa diambil di dekat anchor; geometri gabungan memakai transform lokal dan geometri cache asli tetap disimpan.
+- **Terukur.** Draw item di 19 scene turun dari 8706 ke 5709 (34 persen), dan regresi visual lulus di 12 view.
+
 ## v56.0.0
 
 Melanjutkan save lama kini diawali rekap singkat: objektif terakhir dan tiga catatan jurnal terbaru.

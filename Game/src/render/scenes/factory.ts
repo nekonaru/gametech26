@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { BuiltScene, Kit, palette, floor, wall, lampAt } from './kit.js';
 import { resetFigures, resetDynamics } from './dynamics.js';
 import { builders } from './builders.js';
+import { mergeStaticMeshes } from './mergeStatic.js';
 
 export class SceneFactory {
   build(sceneId: string): BuiltScene {
@@ -37,6 +38,12 @@ export class SceneFactory {
       console.warn(`SceneFactory: unknown scene "${sceneId}", using fallback room`);
     }
 
+    // Gabungkan mesh statis per material: ratusan kotak kecil berbagi
+    // material dan tekstur yang sama, dan satu draw call per material jauh
+    // lebih murah daripada satu per mesh. Aturan kelayakannya ada di
+    // mergeStaticMeshes (collider, prop yang bisa diambil, dan benda bergerak
+    // tidak ikut digabung).
+
     // Prop statis: matriks lokal disusun sekali lalu dibekukan, karena
     // ratusan mesh per scene tidak perlu menyusun ulang matriks sendiri
     // tiap frame (hemat CPU, terasa di perangkat kelas menengah). Grup tetap
@@ -56,6 +63,8 @@ export class SceneFactory {
       obj.updateMatrix();
       obj.matrixAutoUpdate = false;
     });
+
+    mergeStaticMeshes(kit.group, kit.colliders, kit.anchors);
 
     return {
       group: kit.group,
