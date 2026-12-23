@@ -92,6 +92,11 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
+    .loading-logo {
+      width: min(170px, 46vw);
+      height: auto;
+      margin-bottom: 18px;
+    }
     .version {
       font-size: 10px;
       /* Sama seperti gateway-note: #555 tidak lolos kontras di atas hitam. */
@@ -253,15 +258,15 @@
     <div class="gateway-sub">PSYCHOLOGICAL HORROR NARRATIVE GAME</div>
     <button id="gateway-start" type="button">MULAI / START</button>
     <div class="gateway-note">Ketuk MULAI untuk mengunduh dan menjalankan game. Progres tersimpan di perangkat ini.</div>
-    <div class="version">v67.0.0</div>
+    <div class="version">v%APP_VERSION%</div>
   </div>
   <div id="loading-screen" class="hidden" role="status" aria-live="polite">
-    <div class="loading-text">ASAP YANG TAK PADAM</div>
+    <img class="loading-logo" src="assets/brand/logo-title.webp" alt="Asap yang Tak Padam" width="760" height="1125">
     <div class="loading-bar">
       <div class="loading-bar-fill" id="loading-bar-fill"></div>
     </div>
     <div class="loading-text" id="loading-status">Memuat aset...</div>
-    <div class="version">v67.0.0</div>
+    <div class="version">v%APP_VERSION%</div>
   </div>
   <div id="app">
     <canvas id="game-canvas"></canvas>

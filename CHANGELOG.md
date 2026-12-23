@@ -1,3 +1,12 @@
+## v68.0.0
+
+The logo now appears everywhere it belongs, favicons are legible at 16 px, and the version comes from package.json instead of hand-edited strings.
+
+## Improvements
+
+- **Logo in the shell.** The start gateway, loading screen, content warning, and main menu show the lantern lockup; the favicon and ICO use the lantern alone on a rounded dark tile so the mark reads at 16 px.
+- **One version source.** Vite injects the package.json version into index.html (%APP_VERSION%) and the bundle (__APP_VERSION__), replacing the hardcoded strings, including a stale v49 in the main menu.
+
 ## v67.0.0
 
 New logo: a lantern whose smoke curls into a question mark replaces the candle across icons, PWA assets, and the start screen.

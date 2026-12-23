@@ -126,6 +126,7 @@ Mobile: joystick sentuh di sisi kiri untuk bergerak (dorong ke tepi = lari), ges
 - Polish v65: mode demo lomba lewat ?demo=1 (bab dan durasi dari public/data/demo.json, hitung mundur HUD, reset otomatis, tanpa menulis save), 377 tes
 - Polish v66: foto bisa menyingkap jejak tersembunyi di dekat anchor scene (10 jejak di 4 scene), tercatat di jurnal, 384 tes
 - Polish v67: logo baru (lentera dengan asap tanda tanya) menggantikan lilin di seluruh aset merek, ikon PWA, favicon, og-image, dan gerbang awal, 384 tes
+- Polish v68: logo tampil di gerbang, layar muat, peringatan konten, dan menu; favicon lentera di tile gelap; versi disuntik dari package.json (satu sumber)
 - Bab B24 dengan puzzle radio Morse dan keypad telepon, dilengkapi ending 15
 - Layar Muat bisa mengimpor save tervalidasi, dan HUD memiliki tombol Pengaturan cepat
 - Bab B23 dengan rekaman echo yang diputar lewat tab Rekaman di ponsel, efek persepsi keyakinan rendah, dan dua ending baru
