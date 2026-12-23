@@ -1,4 +1,4 @@
-import { UIElement, confirmAction } from './base.js';
+import { UIElement, confirmAction, escapeHtml } from './base.js';
 import { i18n, t } from '../core/i18n.js';
 import { saveManager, SaveSlot } from '../core/save.js';
 
@@ -149,8 +149,8 @@ export class LoadGameScreen implements UIElement {
         const clueCount = Array.isArray(raw.clues) ? raw.clues.length : 0;
         slotEl.innerHTML = `
           <div class="slot-info">
-            <div class="slot-label">${config.label}</div>
-            <div class="slot-meta">${t('ui.day')} ${hari} - ${jam} (${pov})</div>
+            <div class="slot-label">${escapeHtml(config.label)}</div>
+            <div class="slot-meta">${t('ui.day')} ${escapeHtml(String(hari))} - ${escapeHtml(String(jam))} (${escapeHtml(pov)})</div>
             <div class="slot-meta">${playtime} | ${clueCount} ${t('journal.clues')} | ${date}</div>
           </div>
           <div class="slot-actions">

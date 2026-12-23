@@ -183,6 +183,24 @@ describe('SaveManager (fallback localStorage)', () => {
     expect(m.isValidSaveData(legacy)).toBe(true);
   });
 
+  it('menolak save dengan field tampilan bertipe berbahaya atau terlalu besar', async () => {
+    const m = new SaveManager();
+    await m.saveToSlot('slot-1', payload());
+    const exported = JSON.parse((await m.exportSave('slot-1'))!) as SaveData;
+    // Payload XSS di layar Muat: hari dirender lewat innerHTML.
+    const legacy = { ...exported } as Record<string, unknown>;
+    delete legacy.checksum;
+    expect(m.isValidSaveData({ ...legacy, hari: '<img src=x onerror="window.__pwned=1">' })).toBe(false);
+    expect(m.isValidSaveData({ ...legacy, location: { ...exported.location, jam: { toString: () => 'x' } } })).toBe(false);
+    expect(m.isValidSaveData({ ...legacy, location: { ...exported.location, pos: [0, 0] } })).toBe(false);
+    expect(m.isValidSaveData({ ...legacy, pov: 'admin' })).toBe(false);
+    expect(m.isValidSaveData({ ...legacy, clues: [1, 2] })).toBe(false);
+    expect(m.isValidSaveData({ ...legacy, inventory: 'ponsel' })).toBe(false);
+    // Save lama bertipe benar tetap diterima.
+    expect(m.isValidSaveData(legacy)).toBe(true);
+    expect(await m.importSave('x'.repeat(1_000_001), 'slot-2')).toBe(false);
+  });
+
   it('deleteSlot fallback menghapus entri', async () => {
     const m = new SaveManager();
     await m.saveToSlot('slot-1', payload());

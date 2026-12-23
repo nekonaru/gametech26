@@ -682,13 +682,13 @@ export class DaySummaryScreen implements UIElement {
     const missedList = this.element.querySelector('.missed-list') as HTMLElement;
     if (this.data.cluesMissed.length > 0) {
       missedSection?.classList.remove('hidden');
-      missedList.innerHTML = this.data.cluesMissed.map(c => `<li>${c}</li>`).join('');
+      missedList.innerHTML = this.data.cluesMissed.map(c => `<li>${escapeHtml(c)}</li>`).join('');
     } else {
       missedSection?.classList.add('hidden');
     }
 
     const notesList = this.element.querySelector('.notes-list') as HTMLElement;
-    notesList.innerHTML = this.data.importantNotes.map(n => `<li>${n}</li>`).join('');
+    notesList.innerHTML = this.data.importantNotes.map(n => `<li>${escapeHtml(n)}</li>`).join('');
   }
 
   private setupListeners(): void {
