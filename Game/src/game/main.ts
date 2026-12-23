@@ -34,6 +34,7 @@ import { StealthDirector } from './stealth.js';
 import { CraftingDirector } from './crafting.js';
 import { loadEchoes, EchoEntry } from './echo.js';
 import { loadDeductions, Deduction } from './deductions.js';
+import { findPhotoTrace, loadPhotoTraces, PhotoTrace } from './traces.js';
 import { loadSchedules, isWithinHours, ScheduleEntry } from './schedule.js';
 import { QteScreen } from '../ui/qte.js';
 import { CreditsScreen } from '../ui/credits.js';
@@ -87,6 +88,8 @@ export class Game {
   private echoData: Record<string, EchoEntry> = {};
   /** Katalog kesimpulan papan deduksi (public/data/deductions.json). */
   private deductions: Deduction[] = [];
+  /** Jejak yang bisa disingkap lewat foto (public/data/traces.json). */
+  private photoTraces: PhotoTrace[] = [];
   private schedules: ScheduleEntry[] = [];
   private perceptionTimer = 0;
   private musicDuckTimer = 0;
@@ -260,6 +263,7 @@ export class Game {
     });
     void loadSchedules().then(entries => { this.schedules = entries; });
     void loadDeductions().then(list => { this.deductions = list; });
+    void loadPhotoTraces().then(list => { this.photoTraces = list; });
 
     // Senter: sinar lebih terang dan menjangkau lebih jauh dari versi lama
     // (intensitas 2,6 / jarak 16 / decay 1,3) supaya lorong gelap terbaca
@@ -1720,10 +1724,37 @@ export class Game {
       gameState.set('photos', photos);
       this.phoneScreen?.setPhotos(photos);
       achievementManager.unlock('photo_first');
-      this.showToast(t('ui.photo'), t('ui.photoSaved'), 2500);
+      const trace = this.revealPhotoTrace();
+      this.showToast(t('ui.photo'), trace ?? t('ui.photoSaved'), trace ? 5000 : 2500);
     } catch (error) {
       console.warn('[phone] gagal mengambil foto:', error);
     }
+  }
+
+  /**
+   * Foto bisa menyingkap jejak yang tidak terlihat mata: detail di dekat anchor
+   * scene ini yang hanya tercatat saat difoto dari jarak dekat dan menghadap ke
+   * arahnya. Jejak disimpan sebagai catatan jurnal, jadi tidak hilang saat
+   * reload. Mengembalikan teks jejak bila ada yang terbidik.
+   */
+  private revealPhotoTrace(): string | null {
+    if (!this.builtScene || !this.engine) return null;
+    this.engine.camera.getWorldPosition(_camWorldPos);
+    this.engine.camera.getWorldDirection(_camWorldDir);
+    const trace = findPhotoTrace(
+      this.photoTraces,
+      gameState.get('location').sceneId,
+      this.builtScene.anchors,
+      { x: _camWorldPos.x, y: _camWorldPos.y, z: _camWorldPos.z },
+      { x: _camWorldDir.x, y: _camWorldDir.y, z: _camWorldDir.z }
+    );
+    if (!trace) return null;
+    const text = i18n.getLocale() === 'en' ? trace.textEn : trace.textId;
+    if (!text) return null;
+    if (!journalManager.getNotes().some(note => note.text === text)) {
+      journalManager.addNote(text, 'foto');
+    }
+    return text;
   }
 
   private refreshPhoneEchoes(): void {

@@ -1,3 +1,12 @@
+## v66.0.0
+
+Foto kini bisa menyingkap jejak tersembunyi: memotret dari jarak dekat mencatat detail ke jurnal.
+
+## Peningkatan
+
+- **Investigasi foto.** capturePhoto memeriksa anchor scene saat ini terhadap kamera ketika foto diambil; jejak dalam 4 m dan 45 derajat dari pandangan ditulis sekali ke jurnal dan ditampilkan sebagai toast. public/data/traces.json berisi sepuluh jejak pengamatan di empat scene, dengan teks ID/EN.
+- **Tes.** Tujuh tes unit mencakup filter scene, batas jarak dan sudut, pemilihan target terbaik, dan normalisasi loader.
+
 ## v65.0.0
 
 Mode demo lomba: ?demo=1 memainkan bab yang dikonfigurasi selama sepuluh menit, menampilkan hitung mundur, dan mengulang otomatis tanpa menyentuh save.

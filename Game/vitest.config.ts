@@ -16,6 +16,7 @@ export default defineConfig({
         'src/game/state.ts',
         'src/game/saveFlow.ts',
         'src/game/deductions.ts',
+        'src/game/traces.ts',
         'src/game/endings.ts',
         'src/game/endingsProfile.ts',
         'src/game/chapter.ts',
