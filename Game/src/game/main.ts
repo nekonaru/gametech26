@@ -1092,6 +1092,7 @@ export class Game {
       name: e.name,
       description: e.description,
       unlocked: gameState.hasEnding(e.id),
+      requirements: e.requirements,
       playthroughDate: undefined,
       stats: undefined
     }));

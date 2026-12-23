@@ -28,6 +28,11 @@
       "right": "right"
     }
   },
+  "trail": {
+    "yes": "yes",
+    "no": "no",
+    "other": "other"
+  },
   "settings": {
     "title": "Settings",
     "graphics": "Graphics",
@@ -403,6 +408,7 @@
     "locked": "Locked",
     "filterAll": "All",
     "gallery": "Ending Gallery",
+    "trail": "Choice Trail",
     "replay": "Replay",
     "chapterSelect": "Chapter Select",
     "chaptersDone": "chapters done",
