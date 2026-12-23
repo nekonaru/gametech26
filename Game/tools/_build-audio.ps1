@@ -46,7 +46,8 @@ $map = @(
   'whisper_wind|1157|4|0|sfx'
   'heat_wave|1267|4|0|sfx'
   'distant_glow|1330|3|0|sfx'
-  'bara_jauh|1330|3|0|sfx'
+  # bara_jauh tidak diunduh terpisah: isinya byte-identik dengan distant_glow,
+  # jadi AUDIO_SAMPLES memetakan key itu ke berkas yang sama.
 )
 
 $errors = @()
