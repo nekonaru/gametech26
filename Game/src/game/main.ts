@@ -163,6 +163,11 @@ export class Game {
 
     this.setupGameSystems();
     this.setupUI();
+    // IndexedDB diblokir (mode privat/kuota): pemain harus tahu progres
+    // hanya tersimpan di localStorage dan bisa hilang.
+    if (saveManager.isUsingFallback()) {
+      this.showToast(t('ui.storageFallback'), t('ui.storageFallbackDesc'), 8000);
+    }
     this.setupEventListeners();
     this.startBootSequence();
   }

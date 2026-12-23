@@ -273,6 +273,7 @@ describe('SaveManager (IndexedDB palsu)', () => {
 
     const saves = await m.getAllSaves();
     expect(saves).toHaveLength(1);
+    expect(m.isUsingFallback()).toBe(false);
     expect(saves[0]?.label).toContain('(RAKA)');
     expect((await m.getContinueSave())?.id).toBe('slot-1');
 
@@ -308,6 +309,7 @@ describe('SaveManager (IndexedDB palsu)', () => {
     await m.saveToSlot('slot-1', payload());
     expect((await m.getAllSaves()).map(s => s.id)).toEqual(['slot-1']);
     expect(localStorage.getItem('asap_save_slot-1')).toBeTruthy();
+    expect(m.isUsingFallback()).toBe(true);
   });
 
   it('open yang blocked jatuh ke fallback dan koneksi telat ditutup', async () => {

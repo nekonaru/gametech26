@@ -1,3 +1,13 @@
+## v47.0.0
+
+Impor save kini membiarkan pemain memilih slot tujuan, dan penyimpanan yang diblokir diberitahukan alih-alih membatasi save diam-diam.
+
+## Peningkatan
+
+- **Pemilih slot impor.** Dialog impor mendaftar slot 1 sampai 5 beserta status kosong atau terisi, meminta konfirmasi sebelum menimpa slot terisi, dan tidak lagi selalu menulis ke slot 1.
+- **Peringatan storage fallback.** Saat IndexedDB diblokir, permainan menampilkan toast bahwa progres hanya tersimpan di localStorage browser ini.
+- **Status fallback teruji.** Tes save memastikan isUsingFallback pada jalur IndexedDB maupun localStorage.
+
 ## v46.0.0
 
 Update offline kini aman antar versi, jalur save dan data diperketat, dan deploy hanya mempublikasikan build yang lolos CI.
