@@ -1,3 +1,12 @@
+## v50.0.0
+
+Tekstur eksternal diperkecil ke 512 px, memangkas sekitar 2,5 MB unduhan dengan tampilan PS1 yang sama.
+
+## Peningkatan
+
+- **Tekstur lebih kecil.** Enam JPG Poly Haven kini 512 px (total 336 kB, sebelumnya 2,85 MB), dibuat ulang oleh tools/_resize-textures.mjs; hash ledger aset dan ASSET_SOURCES.md ikut diperbarui.
+- **Terverifikasi.** Lint, 316 tes, audit konten, dan build lulus.
+
 ## v49.0.0
 
 Kesulitan stealth kini bisa diatur: Cerita, Normal, atau Tegang mengalikan kecepatan meter deteksi patrol tanpa mengubah cabang cerita.

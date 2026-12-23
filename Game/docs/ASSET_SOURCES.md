@@ -11,12 +11,12 @@ karena repo ini publik dan `dist/` ikut dikomit.
 | Berkas | Sumber | Lisensi |
 |--------|--------|---------|
 | `models/kaykit_rogue_hooded.glb` | KayKit Adventurers Character Pack 1.0 (GitHub) | CC0-1.0 |
-| `textures/wood_planks_diff_1k.jpg` | Poly Haven `wood_planks` 1K | CC0-1.0 |
-| `textures/wood_planks_nor_gl_1k.jpg` | Poly Haven `wood_planks` 1K | CC0-1.0 |
-| `textures/wood_planks_rough_1k.jpg` | Poly Haven `wood_planks` 1K | CC0-1.0 |
-| `textures/concrete_diff_1k.jpg` | Poly Haven `concrete_floor_02` 1K | CC0-1.0 |
-| `textures/concrete_nor_gl_1k.jpg` | Poly Haven `concrete_floor_02` 1K | CC0-1.0 |
-| `textures/concrete_rough_1k.jpg` | Poly Haven `concrete_floor_02` 1K | CC0-1.0 |
+| `textures/wood_planks_diff_512.jpg` | Poly Haven `wood_planks` 1K, diperkecil ke 512 px | CC0-1.0 |
+| `textures/wood_planks_nor_gl_512.jpg` | Poly Haven `wood_planks` 1K, diperkecil ke 512 px | CC0-1.0 |
+| `textures/wood_planks_rough_512.jpg` | Poly Haven `wood_planks` 1K, diperkecil ke 512 px | CC0-1.0 |
+| `textures/concrete_diff_512.jpg` | Poly Haven `concrete_floor_02` 1K, diperkecil ke 512 px | CC0-1.0 |
+| `textures/concrete_nor_gl_512.jpg` | Poly Haven `concrete_floor_02` 1K, diperkecil ke 512 px | CC0-1.0 |
+| `textures/concrete_rough_512.jpg` | Poly Haven `concrete_floor_02` 1K, diperkecil ke 512 px | CC0-1.0 |
 | `models/kenney-lounge-sofa.glb` | Kenney Furniture Kit | CC0-1.0 |
 | `models/kenney-chair-modern.glb` | Kenney Furniture Kit | CC0-1.0 |
 | `models/kenney-lamp-floor.glb` | Kenney Furniture Kit | CC0-1.0 |

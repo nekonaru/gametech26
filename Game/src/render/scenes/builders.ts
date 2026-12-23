@@ -819,7 +819,7 @@ function loadPbrMaterial(diffFile: string, norFile: string, roughFile: string): 
 /** Material kayu PBR CC0 (Poly Haven) dipakai bersama semua peti jalan. */
 function getWoodPbrMaterial(): THREE.MeshStandardMaterial {
   if (!woodPbrMaterial) {
-    woodPbrMaterial = loadPbrMaterial('wood_planks_diff_1k.jpg', 'wood_planks_nor_gl_1k.jpg', 'wood_planks_rough_1k.jpg');
+    woodPbrMaterial = loadPbrMaterial('wood_planks_diff_512.jpg', 'wood_planks_nor_gl_512.jpg', 'wood_planks_rough_512.jpg');
   }
   return woodPbrMaterial;
 }
@@ -827,7 +827,7 @@ function getWoodPbrMaterial(): THREE.MeshStandardMaterial {
 /** Material beton PBR CC0 (Poly Haven) untuk panel dinding balai. */
 function getConcretePbrMaterial(): THREE.MeshStandardMaterial {
   if (!concretePbrMaterial) {
-    concretePbrMaterial = loadPbrMaterial('concrete_diff_1k.jpg', 'concrete_nor_gl_1k.jpg', 'concrete_rough_1k.jpg');
+    concretePbrMaterial = loadPbrMaterial('concrete_diff_512.jpg', 'concrete_nor_gl_512.jpg', 'concrete_rough_512.jpg');
   }
   return concretePbrMaterial;
 }
