@@ -1,3 +1,12 @@
+## v49.0.0
+
+Stealth difficulty is now a setting: Story, Normal, or Tense scales how fast patrol detection builds without changing story branches.
+
+## Improvements
+
+- **Stealth level setting.** The accessibility tab offers Story (0.5x), Normal (1x), and Tense (1.5x) detection speed, validated on load and import so an unknown value falls back to Normal.
+- **Levels tested.** Stealth tests assert the detection delta per level and settings tests assert the enum sanitize, for 316 tests total.
+
 ## v48.0.0
 
 A failed chapter load now asks the player whether to retry instead of dropping back to the menu silently.
