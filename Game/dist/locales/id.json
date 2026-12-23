@@ -33,6 +33,11 @@
     "no": "tidak",
     "other": "lainnya"
   },
+  "demo": {
+    "title": "Mode Demo",
+    "finished": "Waktu demo habis. Permainan diulang dari awal.",
+    "noSave": "Menyimpan nonaktif selama mode demo."
+  },
   "settings": {
     "title": "Pengaturan",
     "graphics": "Grafik",

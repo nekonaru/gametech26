@@ -20,6 +20,7 @@ export class HUD implements UIElement {
   private sensoryElement: HTMLElement | null = null;
   private captionElement: HTMLElement | null = null;
   private captionTimer: number | null = null;
+  private demoElement: HTMLElement | null = null;
   private vignetteElement: HTMLElement | null = null;
   private hotbarSlotsElement: HTMLElement | null = null;
   private hotbarItems: string[] = [];
@@ -86,6 +87,7 @@ export class HUD implements UIElement {
       <div id="day-indicator" class="day-indicator hidden">
         <span class="day-text"></span>
       </div>
+      <div id="demo-timer" class="demo-timer hidden" aria-label="demo"></div>
       <div id="detection" class="detection hidden" aria-live="polite">
         <span class="detection-label" data-i18n="ui.detection"></span>
         <div class="detection-bar"><div class="detection-fill"></div></div>
@@ -226,6 +228,7 @@ export class HUD implements UIElement {
     this.pointerHintElement = this.element.querySelector('#pointer-hint');
     this.sensoryElement = this.element.querySelector('#sensory-text');
     this.captionElement = this.element.querySelector('#sound-caption');
+    this.demoElement = this.element.querySelector('#demo-timer');
     this.hotbarSlotsElement = this.element.querySelector('.hotbar-slots');
     this.hotbarPopupElement = this.element.querySelector('#hotbar-popup');
     this.keyHintsElement = this.element.querySelector('#key-hints');
@@ -517,6 +520,13 @@ export class HUD implements UIElement {
       this.captionElement?.classList.add('hidden');
       this.captionTimer = null;
     }, 2600);
+  }
+
+  /** Hitung mundur mode demo; null menyembunyikannya. */
+  setDemoTimer(text: string | null): void {
+    if (!this.demoElement) return;
+    this.demoElement.classList.toggle('hidden', text === null);
+    if (text !== null) this.demoElement.textContent = text;
   }
 
   /**
