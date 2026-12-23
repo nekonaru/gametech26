@@ -3,6 +3,7 @@ import { i18n, t } from '../core/i18n.js';
 import { settingsManager } from '../core/settings.js';
 import { ITEM_ICON } from './inventory.js';
 import { eventBus } from '../core/events.js';
+import type { CaptionDirection } from '../game/captions.js';
 
 /** Kompas HUD: piksel per derajat (tampilan ±90 derajat pada lebar 260px). */
 const COMPASS_PX_PER_DEG = 1.4;
@@ -17,6 +18,8 @@ export class HUD implements UIElement {
   private interactionPromptElement: HTMLElement | null = null;
   private pointerHintElement: HTMLElement | null = null;
   private sensoryElement: HTMLElement | null = null;
+  private captionElement: HTMLElement | null = null;
+  private captionTimer: number | null = null;
   private vignetteElement: HTMLElement | null = null;
   private hotbarSlotsElement: HTMLElement | null = null;
   private hotbarItems: string[] = [];
@@ -120,6 +123,10 @@ export class HUD implements UIElement {
         <button type="button" class="touch-btn" data-action="pause" aria-label="pause"></button>
       </div>
       <div id="sensory-text" class="sensory-text hidden"></div>
+      <div id="sound-caption" class="sound-caption hidden" role="status" aria-live="polite">
+        <span class="caption-dir"></span>
+        <span class="caption-text"></span>
+      </div>
       <div id="horror-vignette" class="horror-vignette"></div>
       <button id="quick-settings" class="ui-btn small quick-settings" data-i18n="menu.settings"></button>
     `;
@@ -198,6 +205,7 @@ export class HUD implements UIElement {
 
   destroy(): void {
     if (this.sensoryTimer !== null) window.clearTimeout(this.sensoryTimer);
+    if (this.captionTimer !== null) window.clearTimeout(this.captionTimer);
     if (this.flickerTimer !== null) window.clearTimeout(this.flickerTimer);
     if (this.hotbarPopupTimer !== null) window.clearTimeout(this.hotbarPopupTimer);
     this.element.querySelector('#quick-settings')?.removeEventListener('click', this.onQuickSettings);
@@ -217,6 +225,7 @@ export class HUD implements UIElement {
     this.interactionPromptElement = this.element.querySelector('#interaction-prompt');
     this.pointerHintElement = this.element.querySelector('#pointer-hint');
     this.sensoryElement = this.element.querySelector('#sensory-text');
+    this.captionElement = this.element.querySelector('#sound-caption');
     this.hotbarSlotsElement = this.element.querySelector('.hotbar-slots');
     this.hotbarPopupElement = this.element.querySelector('#hotbar-popup');
     this.keyHintsElement = this.element.querySelector('#key-hints');
@@ -490,6 +499,24 @@ export class HUD implements UIElement {
         this.sensoryTimer = null;
       }, 700);
     }, Math.max(800, durationMs));
+  }
+
+  /**
+   * Takarir suara singkat: teks sudah dilokalkan pemanggil, `direction`
+   * diisi hanya untuk suara yang punya posisi spasial.
+   */
+  showCaption(text: string, direction?: CaptionDirection): void {
+    if (!this.captionElement || !text) return;
+    if (this.captionTimer !== null) window.clearTimeout(this.captionTimer);
+    const dirEl = this.captionElement.querySelector('.caption-dir');
+    const textEl = this.captionElement.querySelector('.caption-text');
+    if (dirEl) dirEl.textContent = direction ? `[${t(`caption.dir.${direction}`)}]` : '';
+    if (textEl) textEl.textContent = text;
+    this.captionElement.classList.remove('hidden');
+    this.captionTimer = window.setTimeout(() => {
+      this.captionElement?.classList.add('hidden');
+      this.captionTimer = null;
+    }, 2600);
   }
 
   /**

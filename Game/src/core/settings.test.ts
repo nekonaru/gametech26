@@ -81,6 +81,13 @@ describe('SettingsManager', () => {
     expect(s.get('accessibility').colorVision).toBe('normal');
   });
 
+  it('takarir suara: bawaan aktif dan nilai asing kembali ke bawaan', () => {
+    const s = new SettingsManager();
+    expect(s.get('accessibility').captions).toBe(true);
+    expect(s.importSettings(JSON.stringify({ accessibility: { captions: 'ya' } }))).toBe(true);
+    expect(s.get('accessibility').captions).toBe(true);
+  });
+
   it('export/import round-trip mempertahankan setelan', () => {
     const s = new SettingsManager();
     s.update('text', { fontSize: 22 });

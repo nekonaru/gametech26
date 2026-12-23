@@ -27,6 +27,11 @@ export class AudioManager {
   private sources: Map<string, { source: AudioBufferSourceNode; gain: GainNode; category: AudioCategory }> = new Map();
   private config: AudioConfig;
   private listeners: Set<(config: AudioConfig) => void> = new Set();
+  /**
+   * Pendengar takarir: dipanggil tiap suara benar-benar diputar, lengkap
+   * dengan posisi spasial bila ada. Penyaringan key penting milik konsumen.
+   */
+  private captionListeners: Set<(key: string, position?: [number, number, number]) => void> = new Set();
   /** Handler terikat untuk blur/focus/gesture: wajib referensi sama saat remove. */
   private boundOnBlur: (() => void) | null = null;
   private boundOnFocus: (() => void) | null = null;
@@ -193,6 +198,7 @@ export class AudioManager {
       this.audioContext.resume();
     }
     source.start(0);
+    this.emitCaption(key, options.position);
     return sourceId;
   }
 
@@ -733,6 +739,7 @@ export class AudioManager {
     source.onended = () => this.sources.delete(sourceId);
     if (options.loop) source.loop = true;
     source.start(0);
+    this.emitCaption(type, options.position);
     return sourceId;
   }
 
@@ -755,6 +762,19 @@ export class AudioManager {
   subscribe(listener: (config: AudioConfig) => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
+  }
+
+  /**
+   * Dengar setiap suara yang diputar (key dan posisi spasialnya).
+   * Mengembalikan fungsi untuk berhenti mendengar.
+   */
+  onCaption(listener: (key: string, position?: [number, number, number]) => void): () => void {
+    this.captionListeners.add(listener);
+    return () => this.captionListeners.delete(listener);
+  }
+
+  private emitCaption(key: string, position?: [number, number, number]): void {
+    this.captionListeners.forEach(l => l(key, position));
   }
 
   getConfig(): Readonly<AudioConfig> {

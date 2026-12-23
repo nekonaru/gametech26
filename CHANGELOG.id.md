@@ -1,3 +1,12 @@
+## v54.0.0
+
+Suara penting kini muncul sebagai takarir dengan penunjuk arah, jadi pemain tuli atau yang bermain tanpa suara tetap tahu ada langkah patrol, bisikan, dan telepon.
+
+## Peningkatan
+
+- **Takarir suara.** AudioManager meneruskan setiap suara yang diputar (key dan posisi spasial) ke pendengar; katalog takarir memetakan suara penting ke teks ID/EN, dan HUD menampilkannya singkat dengan arah relatif kamera.
+- **Sakelar dan tes.** Pengaturan Aksesibilitas menambah Takarir Suara (aktif bawaan), matematika arah diuji unit, dan total suite 330 tes.
+
 ## v53.0.0
 
 Pembongkaran scene kini di helper yang teruji, jadi jalur dispose yang mencegah pertumbuhan memori GPU antar scene tercakup unit test.

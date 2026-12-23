@@ -12,6 +12,22 @@
     "credits": "Credits",
     "language": "Language"
   },
+  "caption": {
+    "footstep": "Footsteps",
+    "whisper": "Whisper",
+    "phone": "Phone ringing",
+    "dog": "Dog barking",
+    "static": "Static",
+    "radio": "Radio",
+    "heartbeat": "Heartbeat",
+    "animal": "Animal fleeing",
+    "dir": {
+      "front": "front",
+      "back": "back",
+      "left": "left",
+      "right": "right"
+    }
+  },
   "settings": {
     "title": "Settings",
     "graphics": "Graphics",
@@ -53,6 +69,7 @@
     "stealthStory": "Story (slow detection)",
     "stealthNormal": "Normal",
     "stealthTense": "Tense (fast detection)",
+    "captions": "Sound Captions",
     "qualityClassic": "Classic PS1",
     "qualityRemaster": "Sharp Remaster",
     "masterVolume": "Master Volume",

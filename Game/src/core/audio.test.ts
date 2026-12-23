@@ -192,6 +192,23 @@ describe('AudioManager', () => {
     expect(m.has('wind_low')).toBe(false);
   });
 
+  it('meneruskan takarir key dan posisi ke pendengar onCaption', async () => {
+    const m = new AudioManager();
+    await m.initialize();
+    const heard: Array<{ key: string; position?: [number, number, number] }> = [];
+    const off = m.onCaption((key, position) => heard.push({ key, position }));
+
+    m.play('whisper', { position: [1, 2, 3] });
+    m.playProcedural('footstep', { spatial: true, position: [4, 5, 6] });
+    off();
+    m.play('whisper');
+
+    expect(heard).toEqual([
+      { key: 'whisper', position: [1, 2, 3] },
+      { key: 'footstep', position: [4, 5, 6] }
+    ]);
+  });
+
   it('initialize membuat master dan gain kategori, blur/focus menghormati setelan', async () => {
     const m = new AudioManager({ masterVolume: 0.5, sfxVolume: 0.3 });
     await m.initialize();
