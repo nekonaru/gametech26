@@ -242,8 +242,11 @@ export class Game {
     this.flashlight.visible = false;
     // Bayangan senter hanya di Remaster supaya mode Klasik tetap ringan dan
     // deterministik untuk regresi visual.
-    this.flashlight.castShadow = settingsManager.get('graphics').quality === 'remaster';
-    this.flashlight.shadow.mapSize.set(1024, 1024);
+    const remaster = settingsManager.get('graphics').quality === 'remaster';
+    this.flashlight.castShadow = remaster;
+    // Ponsel memakai 512: bayangan 1024 terlalu mahal untuk GPU sentuh.
+    const shadowSize = remaster && !this.isCoarsePointer() ? 1024 : 512;
+    this.flashlight.shadow.mapSize.set(shadowSize, shadowSize);
     this.flashlight.shadow.bias = -0.0004;
     this.engine.camera.add(this.flashlight);
     this.engine.camera.add(this.flashlight.target);
