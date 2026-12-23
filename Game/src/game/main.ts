@@ -15,6 +15,7 @@ import { getSoftDotTexture, getDiamondTexture, getGoalDiamondTexture, getWallDia
 import { disposeObject3D } from '../render/dispose.js';
 import { captionDirection, captionKeyFor, type CaptionDirection } from './captions.js';
 import { createFlashlight } from './flashlight.js';
+import { conscienceTone } from './conscience.js';
 import { buildContinueRecap, type ContinueRecap } from './recap.js';
 import { gameState } from './state.js';
 import { endingsProfile } from './endingsProfile.js';
@@ -1273,14 +1274,22 @@ export class Game {
     // Tick dinamis scene: daun pintu yang berayun, awan yang melintas,
     // pohon yang menggoyang tajuk, burung yang menyeberang jendela.
     updateDynamics(performance.now() / 1000);
+    // Cermin nurani: asap, tepi layar, dan bisikan bergeser mengikuti
+    // keputusan cerita tanpa satu angka pun di layar.
+    const storyVars = gameState.get('variables');
+    const tone = conscienceTone(storyVars.nurani, storyVars.keyakinan);
+    this.particles?.setFogOpacityScale(tone.smoke);
     // Lapisan "dunia di luar sana": suara jauh acak, gema 30 Hz, dan detak
     // jantung yang merapat saat tegangan tinggi.
     ambienceDirector.update(deltaTime, {
       quiet: busy || this.isAnyScreenVisible(),
-      tension: tensionNow
+      tension: tensionNow,
+      conscience: tone.whisper
     });
-    // Vignette/aberrasi/grain menebal mengikuti tegangan.
+    // Vignette/aberrasi/grain menebal mengikuti tegangan, dan tepi layar
+    // menghangat mengikuti nurani.
     this.engine?.postProcess.setTension(tensionNow);
+    this.engine?.postProcess.setConscience(tone.warmth);
   }
 
   /**

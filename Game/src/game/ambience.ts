@@ -34,6 +34,8 @@ export interface AmbienceUpdateOptions {
   quiet: boolean;
   /** Tegangan 0..1 dari TensionDirector. */
   tension: number;
+  /** Pengali lapisan bisikan dari cermin nurani (conscience.ts). 1 = bawaan. */
+  conscience?: number;
 }
 
 class AmbienceDirector {
@@ -59,7 +61,7 @@ class AmbienceDirector {
     this.distantTimer -= deltaTime;
     if (this.distantTimer <= 0) {
       this.distantTimer = 19 + Math.random() * 22;
-      this.playDistantEvent();
+      this.playDistantEvent(options.conscience ?? 1);
     }
 
     // --- Gema rendah 30 Hz ----------------------------------------------
@@ -95,11 +97,16 @@ class AmbienceDirector {
     }
   }
 
-  private playDistantEvent(): void {
+  private playDistantEvent(conscience = 1): void {
     const event = DISTANT_EVENTS[Math.floor(Math.random() * DISTANT_EVENTS.length)];
+    // Bisikan angin satu-satunya lapisan yang mengikuti nurani: suara jauh
+    // lain tetap hiasan tetap supaya tidak terasa seperti volume global.
+    const scale = event.key === 'whisper_wind'
+      ? Math.max(0.4, Math.min(1.6, Number.isFinite(conscience) ? conscience : 1))
+      : 1;
     audioManager.play(event.key, {
       category: event.category,
-      volume: event.volume * (0.75 + Math.random() * 0.5)
+      volume: event.volume * (0.75 + Math.random() * 0.5) * scale
     });
   }
 }
