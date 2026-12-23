@@ -1,3 +1,11 @@
+## v56.0.0
+
+Melanjutkan save lama kini diawali rekap singkat: objektif terakhir dan tiga catatan jurnal terbaru.
+
+## Peningkatan
+
+- **Rekap Lanjutkan.** Bila save lebih tua dari enam jam, pemuatan scene pertama menampilkan toast "Sebelumnya" berisi objektif dan maksimal tiga catatan terbaru, disusun helper murni (src/game/recap.ts) dengan tes unit.
+
 ## v55.0.0
 
 Peta bayangan senter turun ke 512 di perangkat sentuh, menjaga tampilan Remaster tetap ringan di GPU ponsel.

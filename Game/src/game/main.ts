@@ -14,6 +14,7 @@ import { sceneFactory, BuiltScene, updateFigures, updateDynamics, setDrawerOpen,
 import { getSoftDotTexture, getDiamondTexture, getGoalDiamondTexture, getWallDiamondTexture, getBeamTexture } from '../render/textures.js';
 import { disposeObject3D } from '../render/dispose.js';
 import { captionDirection, captionKeyFor, type CaptionDirection } from './captions.js';
+import { buildContinueRecap, type ContinueRecap } from './recap.js';
 import { gameState } from './state.js';
 import { endingsProfile } from './endingsProfile.js';
 import { scriptRunner, ScriptOperation } from './scriptRunner.js';
@@ -585,6 +586,9 @@ export class Game {
       // Aktifkan lagi interaksi; kalau tidak, permainan tetap nonaktif sampai
       // frame berikutnya (dan tidak ada frame sama sekali bila tab tersembunyi).
       interactionManager.setEnabled(!this.overlayActive && !gameState.get('inDialog'));
+      // Rekap "Sebelumnya" baru ditampilkan setelah scene siap, supaya toast
+      // tidak tertutup kartu bab atau hilang saat transisi.
+      this.showContinueRecap();
     });
     // Interaktif naskah dipakai (baik oleh pemain maupun penggerak otomatis):
     // pintu scene di dekat titik itu ikut terbuka: pintu depan berayun saat
@@ -925,6 +929,9 @@ export class Game {
     // Sumber yang sama dengan label tombol di menu utama.
     const latest = await saveManager.getContinueSave();
     if (latest?.data) {
+      // Rekap dihitung dari payload sebelum dimuat: sesudahnya jurnal dan
+      // objektif sudah menyatu dengan state sesi baru.
+      this.pendingRecap = buildContinueRecap(latest.data as unknown as Record<string, unknown>, Date.now());
       await this.loadSaveData(latest.data);
     } else {
       await this.newGame();
@@ -1032,6 +1039,23 @@ export class Game {
 
   private readonly toastQueue: Array<{ label: string; message: string; durationMs: number }> = [];
   private toastActive = false;
+  /** Rekap "Sebelumnya" yang menunggu scene pertama selesai dimuat. */
+  private pendingRecap: ContinueRecap | null = null;
+
+  /**
+   * Tampilkan rekap sekali sesudah Lanjutkan dari save lama: objektif dan tiga
+   * petunjuk terakhir, supaya pemain ingat sedang di mana tanpa membuka jurnal.
+   */
+  private showContinueRecap(): void {
+    const recap = this.pendingRecap;
+    if (!recap) return;
+    this.pendingRecap = null;
+    const lines = [
+      ...(recap.objective ? [`${t('ui.recapObjective')}: ${recap.objective}`] : []),
+      ...recap.notes.map(note => `- ${note}`)
+    ];
+    this.showToast(t('ui.recapTitle'), lines.join('\n'), 9000);
+  }
 
   /** Satu toast dalam sekali jalan: pesan tidak pernah bertumpuk di layar. */
   private pumpToastQueue(): void {

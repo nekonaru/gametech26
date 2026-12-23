@@ -1,3 +1,11 @@
+## v56.0.0
+
+Continuing an old save now opens with a short recap: the last objective and the three latest journal notes.
+
+## Improvements
+
+- **Continue recap.** When the save is older than six hours, the first scene load shows a "Previously" toast with the objective and up to three recent notes, built by a pure helper (src/game/recap.ts) with unit tests.
+
 ## v55.0.0
 
 The flashlight shadow map drops to 512 on touch devices, keeping the Remaster look affordable on phone GPUs.
