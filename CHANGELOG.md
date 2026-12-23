@@ -1,3 +1,13 @@
+## v47.0.0
+
+Save imports now let the player pick the destination slot, and blocked storage is announced instead of silently limiting saves.
+
+## Improvements
+
+- **Import slot picker.** The import dialog lists slots 1 to 5 with their empty or used state, asks before overwriting a used slot, and no longer always writes to slot 1.
+- **Storage fallback warning.** When IndexedDB is blocked, the game shows a toast that progress is stored only in this browser's localStorage.
+- **Fallback state tested.** Save tests assert isUsingFallback in both the IndexedDB and localStorage paths.
+
 ## v46.0.0
 
 Offline updates are now version-safe, the save and data paths are hardened, and the deployment only publishes builds that passed CI.
