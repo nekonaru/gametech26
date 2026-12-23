@@ -33,8 +33,10 @@ function contentSecurityPolicy(): Plugin {
   return {
     name: 'asap-csp',
     transformIndexHtml(html) {
+      // Parser HTML menormalkan CRLF ke LF sebelum script dieksekusi, jadi
+      // hash harus dihitung dari isi yang sudah dinormalkan (Windows CRLF).
       const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
-        .map(match => `'sha256-${createHash('sha256').update(match[1]).digest('base64')}'`);
+        .map(match => `'sha256-${createHash('sha256').update(match[1].replace(/\r\n/g, '\n')).digest('base64')}'`);
       const csp = [
         "default-src 'self'",
         `script-src 'self' ${hashes.join(' ')}`.trim(),
