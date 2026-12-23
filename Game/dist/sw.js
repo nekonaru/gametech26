@@ -14,7 +14,7 @@
  * - Cache diisi on-demand saat pemain benar-benar memakainya, jadi audio
  *   tidak ikut terunduh sebelum dibutuhkan.
  *
- * `aae9d50f9b` diganti plugin Vite dengan hash index.html hasil build, jadi
+ * `54ddb24a1a` diganti plugin Vite dengan hash index.html hasil build, jadi
  * setiap deploy memakai nama cache baru dan cache lama dihapus saat activate.
  * Service worker baru sengaja TIDAK langsung mengambil alih (tanpa
  * skipWaiting): pemain diberi tahu "versi baru tersedia" lalu memuat ulang
@@ -23,7 +23,7 @@
  * Scope mengikuti lokasi sw.js (root deployment, mis. /gametech26/ di
  * GitHub Pages) sehingga berlaku sama di build lokal dan Pages.
  */
-const CACHE = 'asap-cache-aae9d50f9b';
+const CACHE = 'asap-cache-54ddb24a1a';
 const PREFIX = 'asap-';
 
 // Inti offline: dokumen + locale dasar + data kecil dimuat saat install
