@@ -74,6 +74,19 @@ describe('SceneFactory', () => {
     expect(built.bounds).toMatchObject({ x0: -7, x1: 7, z0: -6, z1: 6 });
   });
 
+  it('variasi cerita mengubah detail scene rumah', () => {
+    const factory = new SceneFactory();
+    const count = (story?: Parameters<SceneFactory['build']>[1]): number => {
+      let n = 0;
+      factory.build('rumah_dimas', story).group.traverse(obj => {
+        if (obj.userData.storyVariant === 'konfrontasi') n++;
+      });
+      return n;
+    };
+    expect(count()).toBe(0);
+    expect(count({ konfrontasiDini: true, joyDitemui: false, nurani: 0, keyakinan: 0, percayaDimas: 3 })).toBe(1);
+  });
+
   it('tick dinamis scene berjalan dan berubah mengikuti waktu', () => {
     const factory = new SceneFactory();
     const built = factory.build('kedai_kopi');

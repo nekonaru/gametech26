@@ -6,10 +6,16 @@ import * as THREE from 'three';
 import { BuiltScene, Kit, palette, floor, wall, lampAt } from './kit.js';
 import { resetFigures, resetDynamics } from './dynamics.js';
 import { builders } from './builders.js';
+import { DEFAULT_STORY_VIEW, StoryView } from './storyView.js';
 import { mergeStaticMeshes } from './mergeStatic.js';
 
 export class SceneFactory {
-  build(sceneId: string): BuiltScene {
+  /**
+   * Bangun scene. `story` adalah cuplikan variabel cerita: builder yang peduli
+   * (mis. rumah Dimas) memakainya untuk detail yang berubah sesuai keputusan,
+   * builder lain mengabaikannya.
+   */
+  build(sceneId: string, story: StoryView = DEFAULT_STORY_VIEW): BuiltScene {
     // Registri figur scene lama ikut dibuang: figur yang tidak lagi ada di
     // scene baru tak boleh terus dianimasikan oleh updateFigures tiap frame.
     // Tick dinamis (pintu bergerak, awan, burung) dibuang demi alasan sama:
@@ -27,7 +33,7 @@ export class SceneFactory {
     const builder = builders[sceneId];
 
     if (builder) {
-      builder(kit);
+      builder(kit, story);
     } else {
       floor(kit, 14, 12, palette.floorWood);
       wall(kit, 14, 3, 0.2, 0, -6);

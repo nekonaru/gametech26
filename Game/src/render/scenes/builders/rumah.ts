@@ -6,8 +6,9 @@ import * as THREE from 'three';
 import { Kit, setSceneBounds, palette, mat, anchor, boxGeo, cylGeo, coneGeo, box, cylinder, wall, lampAt, table, chair, shelf, poster, bed, rug, sofa, wardrobe, fridge, stove, kitchenCounter, tvSet, radioBox, calendarSheet, mirrorPanel, pictureFrame, wallClock, envelope, wallet, plate, cup, screwdriver, fuseBox, hangingLamp, doorPanel, chestOfDrawers, phoneDevice, shoesPair } from '../kit.js';
 import { bush, groundDisc, distantBackdrop, roofHip, doorwayOnX, roomShell, sealPerimeter } from '../props.js';
 import { addDynamicTick } from '../dynamics.js';
+import { DEFAULT_STORY_VIEW, type StoryView } from '../storyView.js';
 
-export function buildRumah(kit: Kit): void {
+export function buildRumah(kit: Kit, story: StoryView = DEFAULT_STORY_VIEW): void {
   // Jendela rumah kini lubang tembus + diorama pemandangan (windowPortal):
   // kamar dan ruang tamu menghadap utara (-z), teras menghadap selatan (+z).
   // Posisi bawaan shell (±1,32) jatuh di jalur partisi dan di belakang rak,
@@ -121,6 +122,17 @@ export function buildRumah(kit: Kit): void {
   // benda kecil diturunkan supaya benar-benar menempel, bukan melayang.
   envelope(kit, 2.0, 0.828, -2.7, 0.15);                               // amplop
   wallet(kit, 3.1, 0.835, -2.7, -0.2);                                 // dompet
+  // Keputusan cerita mengubah ruang: sesudah konfrontasi dini dengan Rudi,
+  // foto keluarga tidak lagi tergantung rapi melainkan tergeletak
+  // tertelungkup di meja. Tanpa penanda interaksi: detail yang dirasakan,
+  // bukan UI.
+  if (story.konfrontasiDini) {
+    const fallenPhoto = box(kit, 0.5, 0.02, 0.36, palette.woodDark, 2.2, 0.83, -2.1, false);
+    fallenPhoto.rotation.y = 0.4;
+    fallenPhoto.userData.storyVariant = 'konfrontasi';
+    const glass = box(kit, 0.42, 0.005, 0.28, 0x9fb6c4, 2.2, 0.845, -2.1, false);
+    glass.rotation.y = 0.4;
+  }
   // Struk robek jadi dua helai yang merosak: sobekannya yang bikin benda
   // ini terbaca sebagai bukti, bukan sekadar kertas datar.
   const strukA = box(kit, 0.24, 0.012, 0.14, palette.paper, 2.56, 0.826, -2.24, false);
